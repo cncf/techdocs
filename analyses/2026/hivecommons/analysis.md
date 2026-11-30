@@ -12,27 +12,28 @@ author: Hive Commons Hive (@hivecommons-hive), Nate W (@nate-double-u)
 
 This document is an analysis of the effectiveness and completeness of the [Hive
 Commons][project-website] open source software (OSS) project's documentation and
-website. It is funded by the Cloud Native Computing Foundation (CNCF) as part of
-its overall effort to incubate, grow, and graduate open source cloud native
-software projects.
+website. It was requested by the project itself, as part of the Cloud Native
+Computing Foundation (CNCF)'s overall effort to incubate, grow, and graduate
+open source cloud native software projects.
 
 According to CNCF best practices guidelines, effective documentation is a
 prerequisite for program graduation. The documentation analysis is the first
 step of a CNCF process aimed at assisting projects with their documentation
 efforts.
 
-### Pilot of the AI-assisted assessment workflow
+### Pilot of the AI-assisted analysis workflow
 
 This analysis is a **pilot run** of the `cncf-techdocs-assessment` AI-assisted
-assessment workflow model (see [cncf/techdocs#395][issue-395]). This is a pilot
-of the assessment _process_, not a question of CNCF membership: Hive Commons is
-already a CNCF Sandbox project (see [cncf/sandbox#545][sandbox-545]), and the
-project volunteered to be the first end-to-end test case for the intake → accept
-→ draft → verify → stakeholder review → approval loop, before the workflow is
-run against other CNCF projects undergoing a documentation assessment. Hive
-Commons' own maintainers are also the authors of the workflow model being
-piloted (see `hivecommons/hive:src/docs/workflows/techdocs-assessment.md`), so
-this assessment doubles as dogfooding of their own tooling.
+analysis workflow model (see [cncf/techdocs#395][issue-395]). This is a pilot of
+the analysis _process_, not a question of CNCF membership: Hive Commons is
+already a CNCF Sandbox project (see [cncf/sandbox#516][sandbox-516], its
+acceptance issue; **Hive** is its flagship), and the project volunteered to be
+the first end-to-end test case for the intake → accept → draft → verify →
+stakeholder review → approval loop, before the workflow is run against other
+CNCF projects undergoing a documentation analysis. Hive Commons' own maintainers
+are also the authors of the workflow model being piloted (see
+`hivecommons/hive:src/docs/workflows/techdocs-assessment.md`), so this analysis
+doubles as dogfooding of their own tooling.
 
 ### AI assisted analysis
 
@@ -64,13 +65,13 @@ This document:
 - Analyzes the current Hive Commons technical documentation and website.
 - Compares existing documentation against the CNCF's standards for a
   **Sandbox**-level project (the project's current maturity level, per the
-  assessment request).
+  analysis request).
 - Recommends a program of key improvements with the largest return on
   investment.
 
-### Assessment method
+### Analysis method
 
-This assessment is a documentation and site review: reading the published docs,
+This analysis is a documentation and site review: reading the published docs,
 their canonical sources, and the sites that render them, supplemented by
 targeted `curl`/HTML checks (for example, confirming analytics markers or
 redirect behavior) where a claim could be verified that way. It is not a
@@ -86,12 +87,13 @@ example,
 
 ### Scope of analysis
 
-Hive Commons is a family of open source tools for working with AI coding agents.
-The flagship project, **Hive**, is a CNCF Sandbox project; **Crux** (the agent
-runtime extracted from Hive) and several smaller sibling tools (hotshot, pluk,
-rationguard, promptargs, dibs, Spektacular) share the same documentation site
-and organization but are out of scope for this analysis except where
-`docs.hivecommons.dev` links into them.
+Hive Commons is a family of open source tools for working with AI coding agents,
+and is itself the CNCF Sandbox project (see [cncf/sandbox#516][sandbox-516]).
+**Hive** is its flagship, the orchestration system and UI/delivery surface;
+**Crux** (the agent runtime extracted from Hive) and several smaller sibling
+tools (hotshot, pluk, rationguard, promptargs, dibs, Spektacular) share the same
+documentation site and organization but are out of scope for this analysis
+except where `docs.hivecommons.dev` links into them.
 
 The documentation site (`docs.hivecommons.dev`) is a Next.js + Nextra site,
 deployed on Netlify, with content for the Hive project synced at build time from
@@ -175,7 +177,7 @@ to legal requirements such as copyright and licensing issues.
 
 ## Project documentation
 
-Hive Commons is assessed here against **Sandbox** criteria, as requested in
+Hive Commons is analyzed here against **Sandbox** criteria, as requested in
 [cncf/techdocs#395][issue-395]. Sandbox is CNCF's lightest-weight maturity
 level, and its
 [minimal website requirements](../../../docs/analysis/criteria.md#minimal-website-requirements)
@@ -184,14 +186,14 @@ have two parts: that a majority of the
 corporate sponsorship, copyright/trademark, community standards) are satisfied,
 and that there is rudimentary **project documentation**, or a placeholder or
 substitute (acceptable even as a link to documentation not yet integrated into
-the website). This assessment, per its [Assessment method](#assessment-method),
-evaluated the second part and confirmed it is substantially exceeded; the first
-part - the Website guidelines majority - was out of scope for this pass and is
-rated "partially assessed" in
-[Website and infrastructure](#website-and-infrastructure) rather than assumed.
-The ratings below for **documentation content** should be read as exceeding the
-Sandbox (and, in most areas, the _Incubating_) bar; they are not a claim that
-the project as a whole clears every Sandbox requirement, since the
+the website). This analysis, per its [Analysis method](#analysis-method),
+evaluated the second part and confirmed it is met; the first part - the Website
+guidelines majority - was out of scope for this pass and is rated "partially
+assessed" in [Website and infrastructure](#website-and-infrastructure) rather
+than assumed. The ratings below for **documentation content** are mixed rather
+than uniformly strong: most criteria meet or exceed the Sandbox bar, but New
+user content is rated 2 (Needs improvement). They are not a claim that the
+project as a whole clears every Sandbox requirement, since the
 Website-guidelines half remains unverified.
 
 | Criterion                  | Rating (1-5)                   |
@@ -204,7 +206,7 @@ Website-guidelines half remains unverified.
 
 ### Comments
 
-The following sections contain brief assessments of each element of the Project
+The following sections contain brief comments on each element of the Project
 Documentation rubric, based on the Hive (flagship) project's documentation,
 which makes up the great majority of the content on `docs.hivecommons.dev`.
 
@@ -221,7 +223,7 @@ which makes up the great majority of the content on `docs.hivecommons.dev`.
   at `hivecommons/hive:src/docs/api-reference.md`) establishes that Hive's
   documentation is deep, but page and nav-entry counts alone do not establish
   that every feature has corresponding task documentation, as opposed to
-  conceptual mentions only; this assessment did not check that page by page. For
+  conceptual mentions only; this analysis did not check that page by page. For
   the sibling projects (Crux, hotshot, pluk, rationguard, promptargs, dibs,
   Spektacular), coverage is thin: each has only 1-4 pages on the docs site,
   effectively stub-level next to Hive's ~100+ pages. These are out of scope for
@@ -232,7 +234,7 @@ which makes up the great majority of the content on `docs.hivecommons.dev`.
   starting points, not four user roles: no hive and seeking hosting, no hive and
   self-operating, or an existing dashboard URL. Its "First-session route" states
   a sequence: connect the App, authenticate and set limits, set cadences, then
-  read findings. This assessment did not follow that route end to end. For a
+  read findings. This analysis did not follow that route end to end. For a
   self-hosting operator, the table links to a deployment quickstart, but its
   "Continue when" condition says only that the container is running and the
   dashboard opens. The Docker Compose quickstart does not link back to Step 0 or
@@ -290,7 +292,7 @@ which makes up the great majority of the content on `docs.hivecommons.dev`.
   quickstart places several required configuration changes inside comments
   within one large shell command block (lines 25-53) rather than as separate
   numbered steps, which does not fully meet the criteria's "numbered
-  step-by-step instructions" bar; a Flatcar assessment flagged the same pattern.
+  step-by-step instructions" bar; a Flatcar analysis flagged the same pattern.
 - **Are different types of installation documented if necessary?** Yes, Docker
   Compose, Podman (explicitly described as "a parallel supported choice, not an
   experiment"), Kubernetes, and hosted are all first-class options, giving
@@ -358,9 +360,10 @@ which makes up the great majority of the content on `docs.hivecommons.dev`.
   ownership and maintainership (five maintainers: `@clubanderson`, `@hanthor`,
   `@Danathar`, `@nicholasjackson`, `@kellyaa`). `hivecommons/docs`'s `OWNERS`
   names only `@clubanderson` (a bus-factor risk), while its `CODEOWNERS` also
-  names `@KPRoche`, who is not on the maintainer roster and whose entry is
-  currently rejected by GitHub's CODEOWNERS validator. `hivecommons.github.io`
-  has two owners (`@clubanderson`, `@kellyaa`), both of whom are on the roster.
+  carries an entry for a user who is not on the maintainer roster and does not
+  have write access to the repository, so GitHub's CODEOWNERS validator
+  currently rejects that entry. `hivecommons.github.io` has two owners
+  (`@clubanderson`, `@kellyaa`), both of whom are on the roster.
 - **Does the website have a clear owner/maintainer?** Documented, though
   concentrated in one or two individuals for the docs/website repos
   specifically, and those files need reconciling against the official
@@ -418,9 +421,10 @@ step-by-step instructions before treating this area as gap-free.
 
 - Reconcile `hivecommons/docs`'s `CODEOWNERS` and `OWNERS` with
   `hivecommons/.project/maintainers.yaml` (the source of truth for project
-  ownership): either replace `@KPRoche` (not on the maintainer roster, and
-  currently rejected by GitHub's CODEOWNERS validator) with a maintainer from
-  the roster, or add `@KPRoche` to the roster if that reflects an intended
+  ownership): the `CODEOWNERS` entry for the user without write access and not
+  on the maintainer roster is currently rejected by GitHub's CODEOWNERS
+  validator, so either replace it with a maintainer from the roster, or grant
+  that user write access and add them to the roster if that reflects an intended
   docs-review responsibility. Either way, align the files with the official
   roster rather than simply adding a second approver.
 - Add a lightweight CI check (even a `grep`-based one) that fails if
@@ -457,8 +461,7 @@ documented and cross-linked via short, memorable redirect URLs
 `/code`, `/github`, `/twitch`, `/youtube`), generated programmatically from a
 single source list rather than hand-maintained in multiple places. A published,
 RFC 9116-compliant `security.txt` with an annually renewed `Expires:` field is a
-further sign of mature communications hygiene uncommon even among Incubating
-projects.
+further sign of mature communications hygiene.
 
 #### Beginner friendly issue backlog
 
@@ -466,7 +469,7 @@ The `good first issue` and `help wanted` labels are actively documented, with
 direct search links from contributor-onboarding docs in all three in-scope
 repositories, and a bespoke bot-driven mechanism that applies these labels and
 posts a welcome comment pointing to a "contributor relay" claim flow. However,
-**at assessment time, zero open issues carry the `good first issue` label in any
+**at analysis time, zero open issues carry the `good first issue` label in any
 of the three in-scope repositories** (`hivecommons/docs`, `hivecommons/hive`,
 `hivecommons.github.io`), and `hivecommons/docs` and `hivecommons.github.io`
 currently have zero open issues of any kind. `hivecommons/hive` has 10 open
@@ -501,12 +504,14 @@ responsible human; every merge needs a human approver). A documented consistency
 mechanism requires the maintainer roster recorded in three different places (org
 `MAINTAINERS.md`, root `OWNERS`, and `hive`'s `GOVERNANCE.md`) to agree,
 explicitly calling drift between them "a governance bug" - and the three were
-found consistent at assessment time. `hivecommons/docs` and
+found consistent at analysis time. `hivecommons/docs` and
 `hivecommons.github.io` do not duplicate a `GOVERNANCE.md` of their own; they
-defer to the org-level document, which is a reasonable choice for support
-repositories but is not stated explicitly in either repo's own README - a reader
-starting from one of those two repos has to infer that governance applies
-org-wide.
+defer to the org-level document. `hivecommons/docs:README.md` now states this
+directly, with a link to `hivecommons/.github:GOVERNANCE.md` in its Contributing
+section. `hivecommons.github.io:README.md` states it only indirectly: its
+Contributing section links the org-wide `CONTRIBUTING.md`, which in turn links
+`GOVERNANCE.md` - a reader starting from that repo has to follow one extra hop
+rather than finding a direct governance link.
 
 ### Recommendations
 
@@ -532,12 +537,11 @@ No significant gaps identified.
 
 #### Project governance documentation
 
-- Add one sentence to the top of `hivecommons/docs:README.md` and
-  `hivecommons.github.io:README.md` stating that project governance is defined
-  at the organization level (with a link to
-  `hivecommons/.github:GOVERNANCE.md`), so a reader who starts from either
-  support repository does not have to discover this indirectly through
-  cross-references in `hive`'s own `GOVERNANCE.md`.
+`hivecommons/docs:README.md` already links `GOVERNANCE.md` directly, so no
+further action is needed there. For `hivecommons.github.io:README.md`, consider
+adding a direct link to `hivecommons/.github:GOVERNANCE.md` (rather than only
+the indirect path through its own `CONTRIBUTING.md`) so a reader who starts from
+that repository does not need an extra hop to find it.
 
 ## Website and infrastructure
 
@@ -598,8 +602,8 @@ website-requirement coverage.
 
 #### Usability, accessibility and devices
 
-Not assessed. No scan was performed or supplied for this assessment, and neither
-a live mobile-viewport check nor a formal accessibility audit (contrast ratios,
+Not assessed. No scan was performed or supplied for this analysis, and neither a
+live mobile-viewport check nor a formal accessibility audit (contrast ratios,
 screen-reader pass, keyboard-only navigation) was performed. The docs site uses
 Tailwind CSS 4 (a responsive-by-default utility framework) and the marketing
 site's hand-written CSS includes `prefers-color-scheme` media queries, but these
@@ -714,9 +718,9 @@ The following gaps were found:
 - No directive pointing agents to `llms.txt` was found near the top of the HTML
   or Markdown-equivalent content on sampled docs pages.
 - The docs `llms.txt` file itself is small (under 3 KB for the whole file at
-  assessment time), well within an agent's context window; this assessment did
-  not separately check individual page size or how tabbed components and code
-  fences serialize to Markdown, since no Markdown mirror exists to check.
+  analysis time), well within an agent's context window; this analysis did not
+  separately check individual page size or how tabbed components and code fences
+  serialize to Markdown, since no Markdown mirror exists to check.
 - No CLOMonitor or `afdocs check` run against `docs.hivecommons.dev` was found
   wired into CI; the only score available at review time was an independently
   run, one-off `afdocs check` (see below), not a CI-enforced gate.
@@ -724,21 +728,25 @@ The following gaps were found:
 The CLOMonitor Agent-readiness score cited during review
 (https://clomonitor.io/projects/cncf/hive#hive_agent_readiness) scans the hosted
 Hive application (`hive.hivecommons.dev`), not the documentation site in scope
-for this assessment (`docs.hivecommons.dev`); it should not be used as evidence
-for this criterion. An independent `afdocs check`-style scorecard run against
-`docs.hivecommons.dev` during review reported an overall score of 70/100 (C),
-with Content Discoverability at 59/100 (F), consistent with the gaps above. This
-criterion is rated against `docs.hivecommons.dev` directly rather than carried
-over from a CLOMonitor score scoped to a different domain.
+for this analysis (`docs.hivecommons.dev`); it should not be used as evidence
+for this criterion. The TechDocs reviewer ran an independent
+`afdocs check`-style scorecard against `docs.hivecommons.dev` and reported an
+overall score of 70/100 (C), with Content Discoverability at 59/100 (F),
+consistent with the gaps above; this analysis did not independently reproduce
+that run, and credits it to the reviewer rather than asserting it as its own
+finding. This criterion is rated against `docs.hivecommons.dev` directly rather
+than carried over from a CLOMonitor score scoped to a different domain.
 
 #### HTTPS access & HTTP redirect
 
 Both domains serve HTTPS with confirmed HTTP→HTTPS redirects (301). The docs
 site additionally sends an HSTS header
-(`strict-transport-security: max-age=31536000`); the marketing site's HSTS
-header was not observed in the sample captured during this pass, which may be a
-CDN/edge-cache sampling artifact rather than a true absence and is worth a
-direct re-check against origin.
+(`strict-transport-security: max-age=31536000`); the marketing site sends no
+HSTS header. This is not a practical gap, though: `.dev` is a Google-operated
+TLD that is entirely on browsers' built-in HSTS preload list, so every
+`hivecommons.dev` request is upgraded to HTTPS by the browser itself regardless
+of any header the origin sends. Sending the header directly would still be good
+defense-in-depth practice, independent of the preload list.
 
 ### Recommendations
 
@@ -753,7 +761,7 @@ project family grows.
 
 - Assess the project against the full [Website guidelines
   checklist][website-guidelines] (licensing, community, copyright, trademark,
-  branding) item by item, as the KubeVirt assessment does, rather than inferring
+  branding) item by item, as the KubeVirt analysis does, rather than inferring
   majority satisfaction from documentation depth alone.
 
 #### Usability, accessibility and devices
@@ -791,7 +799,8 @@ documentation-structure fix.
 
 - Reconcile `hivecommons/docs`'s code-ownership files against the maintainer
   roster (see Content creation processes recommendation above) to resolve the
-  rejected `@KPRoche` CODEOWNERS entry and the single-owner `OWNERS` file.
+  rejected CODEOWNERS entry for the user without write access and the
+  single-owner `OWNERS` file.
 
 #### AI Agent Readiness
 
@@ -827,5 +836,5 @@ The numeric rating values used in this document are as follows:
 [implementation]: ./implementation.md
 [issues list]: ./issues.md
 [issue-395]: https://github.com/cncf/techdocs/issues/395
-[sandbox-545]: https://github.com/cncf/sandbox/issues/545
+[sandbox-516]: https://github.com/cncf/sandbox/issues/516
 [project-website]: https://hivecommons.dev

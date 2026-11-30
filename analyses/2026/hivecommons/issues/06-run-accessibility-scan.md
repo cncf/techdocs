@@ -6,11 +6,11 @@ repo: https://github.com/hivecommons/hivecommons.github.io/issues
 
 ## Description
 
-Audience: Project maintainers; informs a future documentation re-assessment.
+Audience: Project maintainers; informs a future documentation re-analysis.
 
 Type: Task.
 
-No scan was performed or supplied for this assessment to confirm the "Usability,
+No scan was performed or supplied for this analysis to confirm the "Usability,
 accessibility and devices" rating in [analysis.md](../analysis.md) for either
 `hivecommons.dev` or `docs.hivecommons.dev`. An automated scan alone cannot
 confirm the full rating: run axe-core or Lighthouse against both sites, and also

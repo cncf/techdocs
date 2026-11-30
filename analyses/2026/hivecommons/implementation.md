@@ -23,13 +23,14 @@ reviewers. Borrowing terminology from the lexicon of [RFCs][rfc-keywords], the
 changes described here should be understood as "recommended" or "should" at the
 strongest, and "optional" or "may" in many cases.
 
-Hive Commons' documentation content already exceeds the Sandbox-level bar in
-nearly every area evaluated (see [analysis.md](analysis.md)); whether the
-project overall clears the full Sandbox bar also depends on the
+Hive Commons' documentation content is mixed against the Sandbox-level bar: most
+criteria meet or exceed it, but two areas (New user content, Beginner friendly
+issue backlog) are rated 2, Needs improvement (see [analysis.md](analysis.md));
+whether the project overall clears the full Sandbox bar also depends on the
 Website-guidelines majority, which that analysis rates "partially assessed," not
 confirmed. This plan is deliberately small: a handful of targeted, independent,
 low-effort actions rather than a large restructuring program, plus the
-assessment-scope follow-ups in action 4 below. The top-level actions are:
+analysis-scope follow-ups in action 4 below. The top-level actions are:
 
 1. **Close the newcomer-backlog gap.** The labeling pipeline and contributor
    onboarding docs for a beginner-friendly issue backlog are in place, but no
@@ -43,7 +44,7 @@ assessment-scope follow-ups in action 4 below. The top-level actions are:
 3. **Close small, self-contained documentation/navigation gaps.** A missing
    CLI-reference landing page, an unstated cross-repo governance pointer, and an
    unconfirmed accessibility rating are each independent, quick fixes.
-4. **Follow up on the two areas this draft assessment flagged but did not fully
+4. **Follow up on the two areas this draft analysis flagged but did not fully
    evaluate.** A full CNCF Website Guidelines checklist pass (only the
    documentation-depth half of the Sandbox website bar was assessed here) and a
    docs-domain-specific AI Agent Readiness pass (the current CLOMonitor score
@@ -55,16 +56,16 @@ assessment-scope follow-ups in action 4 below. The top-level actions are:
 ### Issue 1
 
 File the small, self-contained documentation issues from the accompanying
-[issues list](issues.md) - the CLI reference landing page and the
-governance-pointer additions - each pre-labeled `good first issue` and
+[issues list](issues.md) - the CLI reference landing page and the website
+governance-pointer issue - each pre-labeled `good first issue` and
 `documentation`, with prerequisites and completion criteria stated per issue, so
 first-time contributors have something they can claim immediately without
-maintainer-level context.
+maintainer-level context. The docs-README governance pointer is already resolved
+upstream and does not need filing (see [issues.md](issues.md)).
 
-File the governance-pointer issues directly in `hivecommons/docs` and
-`hivecommons.github.io`, matching [cncf/techdocs#395][issue-395]'s primary
-destination, since each README edited is native to that repository (not synced
-content).
+File the website governance-pointer issue directly in `hivecommons.github.io`,
+matching [cncf/techdocs#395][issue-395]'s primary destination, since the README
+edited is native to that repository (not synced content).
 
 File the CLI reference landing page in `hivecommons/hive` instead, as an
 explicit exception to issue-395's default destination: the page content itself
@@ -92,9 +93,9 @@ criteria.
 
 Reconcile `hivecommons/docs`'s `CODEOWNERS` and `OWNERS` files against
 `hivecommons/.project/maintainers.yaml` (the source of truth for project
-maintainership): add a roster maintainer as a second approver/reviewer, or add
-the currently non-roster `@KPRoche` to the roster if they hold an intended
-docs-review responsibility.
+maintainership): add a roster maintainer as a second approver/reviewer, or grant
+the currently non-roster, write-access-less `CODEOWNERS` entry write access and
+add it to the roster if it reflects an intended docs-review responsibility.
 
 ### Issue 2
 
@@ -127,8 +128,10 @@ this; the page must actually resolve on the docs site.
 
 ### Issue 2
 
-Add a one-sentence pointer to the org-level `GOVERNANCE.md` at the top of
-`hivecommons/docs:README.md` and `hivecommons.github.io:README.md`.
+`hivecommons/docs:README.md` already links `GOVERNANCE.md` directly; add a
+direct pointer to the org-level `GOVERNANCE.md` in
+`hivecommons.github.io:README.md` too, rather than only the indirect path
+through its own `CONTRIBUTING.md`.
 
 ### Issue 3
 
@@ -147,28 +150,28 @@ Rewrite the Docker Compose quickstart's
 configuration changes as numbered, step-by-step instructions; they are currently
 embedded as comments inside one large shell command block, which does not meet
 the documentation criteria's step-by-step-instructions bar (the same gap the
-Flatcar assessment flagged).
+Flatcar analysis flagged).
 
 [usability-criteria]:
   https://github.com/cncf/techdocs/blob/main/docs/analysis/criteria.md#usability-accessibility-and-devices
 
-## High-level action 4: Close assessment-scope follow-ups
+## High-level action 4: Close analysis-scope follow-ups
 
-This assessment's [method](analysis.md#assessment-method) was a documentation
-and site review, not an independent task-completion test or a full checklist
+This analysis's [method](analysis.md#analysis-method) was a documentation and
+site review, not an independent task-completion test or a full checklist
 walkthrough of every Sandbox requirement. Two recommendations from the analysis
 fall outside what this draft could complete and are deferred here as their own
-follow-up tasks rather than folded into the "exceeds Sandbox" conclusion.
+follow-up tasks rather than folded into the overall ratings.
 
 ### Issue 1
 
 Assess Hive Commons against the full [Website Guidelines
 checklist][website-guidelines] (licensing, community, copyright, trademark,
-branding) item by item, as the KubeVirt assessment does
+branding) item by item, as the KubeVirt analysis does
 ([analyses/2026/kubevirt/analysis.md](../kubevirt/analysis.md)), to confirm or
 correct the "partially assessed" minimal-website-requirements rating in
-[analysis.md](analysis.md). This assessment only evaluated the
-documentation-depth half of that requirement.
+[analysis.md](analysis.md). This analysis only evaluated the documentation-depth
+half of that requirement.
 
 ### Issue 2
 

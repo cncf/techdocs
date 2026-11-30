@@ -14,7 +14,7 @@ Type: Instructional / Information architecture.
 required configuration changes as comments inside one large shell command block
 rather than presenting them as numbered, step-by-step instructions, which does
 not meet the documentation criteria's step-by-step bar - the same gap a Flatcar
-assessment flagged (see
+analysis flagged (see
 [analyses/2026/flatcar/analysis.md](../../flatcar/analysis.md#comments)). Revise
 that section into clearly numbered steps.
 

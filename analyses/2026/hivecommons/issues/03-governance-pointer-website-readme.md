@@ -1,5 +1,5 @@
 ---
-title: State the org-level governance pointer in the website README
+title: Link the org-level governance document directly from the website README
 labels: [good first issue, documentation]
 repo: https://github.com/hivecommons/hivecommons.github.io/issues
 ---
@@ -11,10 +11,13 @@ rather than `hivecommons/hive`.
 
 Type: Conceptual / Governance.
 
-`hivecommons.github.io:README.md` does not state that project governance is
-defined at the organization level. A reader has to infer this indirectly via
-cross-references in `hive`'s own `GOVERNANCE.md`. Add one sentence to the top of
-the README linking to `hivecommons/.github:GOVERNANCE.md`.
+`hivecommons.github.io:README.md`'s Contributing section links the org-wide
+`CONTRIBUTING.md` (added 2026-11-11), which in turn links
+`hivecommons/.github:GOVERNANCE.md`. A reader starting from this README can
+already reach governance information, but only after one extra hop through
+`CONTRIBUTING.md`. Add a direct link to `hivecommons/.github:GOVERNANCE.md`
+alongside the existing `CONTRIBUTING.md` link so governance is one click away
+rather than two.
 
 This issue tracks recommended changes resulting from an analysis of the Hive
 Commons documentation requested in [cncf/techdocs#395][issue-395].

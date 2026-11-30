@@ -11,9 +11,9 @@ Audience: Project maintainers.
 Type: Task / Reference accuracy.
 
 The CLOMonitor Agent Readiness score this analysis cites is scoped to
-`hive.hivecommons.dev`, not `docs.hivecommons.dev`; a one-off, developer-machine
-Agent-Friendly Docs scorecard run against the docs domain during this assessment
-put it at 70/100 (C), with specific, addressable gaps. Close them:
+`hive.hivecommons.dev`, not `docs.hivecommons.dev`; the TechDocs reviewer ran a
+one-off, developer-machine Agent-Friendly Docs scorecard against the docs domain
+and reported 70/100 (C), with specific, addressable gaps. Close them:
 
 - [ ] Add the blockquoted summary this project's criteria call for to `llms.txt`
       (llmstxt.org itself only requires the H1, but this project's own criteria

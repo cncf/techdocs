@@ -12,8 +12,8 @@ Type: Process / Reference accuracy.
 
 `src/docs/api-reference.md` states "There is no generator; update this page in
 the same change that adds or renames a route," and no automated enforcement of
-that convention was found within `src/docs/` (the scope of this assessment);
-this analysis did not review `hivecommons/hive`'s source or tests outside
+that convention was found within `src/docs/` (the scope of this analysis); this
+analysis did not review `hivecommons/hive`'s source or tests outside
 `src/docs/`, so it cannot assert that no enforcement exists anywhere in the
 repository. A comparable drift guard already exists for the sibling
 `dashboard/openapi.json` spec: `src/pkg/dashboard/openapi_route_parity_test.go`

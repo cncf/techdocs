@@ -1,6 +1,6 @@
 ---
 title: Add a CLI reference landing page
-labels: [documentation]
+labels: [good first issue, documentation]
 repo: https://github.com/hivecommons/hive/issues
 ---
 
