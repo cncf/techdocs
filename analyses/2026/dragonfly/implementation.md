@@ -92,24 +92,28 @@ a P2P-served pull, for example via the Grafana/observability dashboard
 referenced under Operations > Observability). Link to it from the end of Quick
 Start as a "Next steps" callout.
 
-### Issue 4: Close existing reference-gap issues
+### Issue 4: Review and merge the open docs-reference pull requests
 
-Resolve [#481](https://github.com/dragonflyoss/d7y.io/issues/481) (injector
-configuration reference),
-[#428](https://github.com/dragonflyoss/d7y.io/issues/428) (namespace-level
-injection and config reference), and
-[#359](https://github.com/dragonflyoss/d7y.io/issues/359) (digest option for
-`dfget`) by adding the missing reference content to
-`docs/reference/configuration/` and `docs/reference/commands/` respectively.
+[#481](https://github.com/dragonflyoss/d7y.io/pull/481) (injector configuration
+reference), [#428](https://github.com/dragonflyoss/d7y.io/pull/428)
+(namespace-level injection and config reference), and
+[#359](https://github.com/dragonflyoss/d7y.io/pull/359) (digest option for
+`dfget`) are open pull requests that already add the missing reference content
+to `docs/reference/configuration/` and `docs/reference/commands/` respectively.
+Review them, request any changes needed, and merge so the reference content
+ships.
 
 ## High-level action 3: Make the docs backlog beginner-friendly
 
 ### Issue 1: Triage and label existing docs-repo issues
 
-Add effort/expertise labels (`good first issue`, `help wanted`, or similar) to
-the currently open docs-content issues (`#481`, `#428`, `#359`), and add a short
-body to each describing the affected page(s), what's missing, and a suggested
-remedy, following the project's existing issue template conventions.
+Add an effort/expertise label (`good first issue`, `help wanted`, or similar) to
+[#348](https://github.com/dragonflyoss/d7y.io/issues/348) (Netlify build image
+update), the docs repo's only open issue without a triage label.
+[#427](https://github.com/dragonflyoss/d7y.io/issues/427) is already labeled
+`bug`. `#481`, `#428`, and `#359` are open pull requests, not issues; they
+already have descriptive bodies and need maintainer review, not triage (see
+action 2, issue 4).
 
 ### Issue 2: Surface "how to contribute to these docs" from the live site
 

@@ -202,10 +202,11 @@ of the Manager web console) without a clear persona map.
   contributor task).
 - Content freshness: the sidebar is organized under `docs/next` (unreleased)
   with a versioned dropdown (v2.5.0 down to v2.0.2 in `versions.json`), so the
-  versioning mechanism exists, but several doc issues currently open in the repo
-  (`#481`, `#428`, `#359`) are requests to document existing but undocumented
-  configuration (injector config, namespace-level injection, `dfget` digest
-  flag), suggesting reference content lags code changes.
+  versioning mechanism exists, but three docs pull requests are open and
+  awaiting maintainer review (`#481`, `#428`, `#359`), adding reference content
+  for configuration that shipped without docs (injector config, namespace-level
+  injection, `dfget` digest flag), suggesting reference content lags code
+  changes until these PRs are merged.
 - No references to configuring upstream products (e.g., Kubernetes, containerd)
   are needed since Dragonfly's integrations pages already link out appropriately
   (e.g., containerd/CRI-O config snippets).
@@ -285,8 +286,8 @@ of the Manager web console) without a clear persona map.
   (scheduling failures, piece/transfer errors, Seed Peer unreachable, Manager
   console login issues), each with cause and remedy. Two topics today is not
   commensurate with a graduated project's expected support surface.
-- Audit and close the currently open doc-reference gaps (#481, #428, #359) so
-  CLI/config reference content matches the current release.
+- Review and merge the open docs pull requests (#481, #428, #359) so CLI/config
+  reference content matches the current release.
 
 #### New user content
 
@@ -340,16 +341,16 @@ have [_very high_][criteria] standards for documentation.
 
 - The `dragonflyoss/d7y.io` (docs/website) repository has a `good first issue`
   label defined, but at the time of this analysis it has never been applied to
-  any open or closed issue in that repo. The six currently open issues in the
-  docs repo (3 doc-content gaps, 1 mobile-responsiveness bug, 1 dependency bump,
-  1 build/Netlify issue) carry no effort/expertise triage labels at all.
+  any open or closed issue in that repo. Of the repo's two currently open
+  issues, `#427` (mobile-responsiveness bug) is already labeled `bug`, and
+  `#348` (Netlify build image update) carries no labels at all; neither has an
+  effort/expertise triage label.
 - By contrast, the main `dragonflyoss/dragonfly` code repository has 7 open
   `good first issue`-labeled issues, so the practice exists in the organization
   but is not applied consistently to the docs repo.
-- Existing doc issues (`#481`, `#428`, `#359`) state only a title ("docs: add
-  injector configuration reference") with no body describing impact, affected
-  pages, or suggested remedy — they would be hard for a new contributor to pick
-  up without asking for clarification first.
+- `#481`, `#428`, and `#359` are open pull requests, not issues; each already
+  has a substantial, descriptive body from an external contributor and is
+  awaiting maintainer review rather than needing triage.
 
 #### New contributor getting started content
 
@@ -381,10 +382,11 @@ have [_very high_][criteria] standards for documentation.
 
 #### Beginner friendly issue backlog
 
-- Apply effort/expertise labels (including `good first issue`) to the docs
-  repo's existing open doc-content issues, and add a short body to each (what's
-  missing, which page, suggested remedy) so first-time doc contributors can
-  self-serve. This is a quick, high-leverage fix.
+- Apply an effort/expertise label (`good first issue` or `help wanted`) to
+  `#348` (Netlify build image update), the docs repo's only open issue without a
+  triage label; `#427` is already labeled `bug`. Review and merge the open docs
+  PRs (`#481`, `#428`, `#359`) rather than treating them as a labeling backlog,
+  since they already add the missing content and are awaiting review.
 
 #### New contributor getting started content
 

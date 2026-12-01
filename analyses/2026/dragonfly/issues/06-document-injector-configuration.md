@@ -1,5 +1,5 @@
 ---
-title: Document injector configuration
+title: Review and merge the injector configuration docs PR
 labels: [documentation]
 repo: https://github.com/dragonflyoss/d7y.io/issues
 cSpell:ignore: dragonflyoss
@@ -7,13 +7,15 @@ cSpell:ignore: dragonflyoss
 
 ## Description
 
-Add the missing injector configuration reference content requested in
-[dragonflyoss/d7y.io#481](https://github.com/dragonflyoss/d7y.io/issues/481).
+[dragonflyoss/d7y.io#481](https://github.com/dragonflyoss/d7y.io/pull/481) is an
+open pull request from an external contributor that already adds the injector
+configuration reference content. Review it, request any changes needed, and
+merge it.
 
 ## Completion criteria
 
-`docs/reference/configuration/` documents the injector configuration options
-described in #481.
+`#481` is reviewed and merged so `docs/reference/configuration/` documents the
+injector configuration options.
 
 ## Related material
 
@@ -23,4 +25,4 @@ documents are here: https://github.com/cncf/techdocs/tree/main/analyses under
 `2026/dragonfly`. See
 [cncf/techdocs#335](https://github.com/cncf/techdocs/issues/335).
 
-- [x] `https://github.com/dragonflyoss/d7y.io/issues/481` (already filed)
+- [x] `https://github.com/dragonflyoss/d7y.io/pull/481` (already open as a PR)

@@ -7,17 +7,19 @@ cSpell:ignore: dragonflyoss
 
 ## Description
 
-Add effort/expertise labels (`good first issue`, `help wanted`, or similar) and
-a descriptive body (affected page, what is missing, suggested remedy) to
-[#481](https://github.com/dragonflyoss/d7y.io/issues/481),
-[#428](https://github.com/dragonflyoss/d7y.io/issues/428), and
-[#359](https://github.com/dragonflyoss/d7y.io/issues/359), following the
-project's existing issue template conventions.
+Add an effort/expertise label (`good first issue`, `help wanted`, or similar) to
+[#348](https://github.com/dragonflyoss/d7y.io/issues/348) (Netlify build image
+update), the docs repo's only open issue without a triage label.
+[#427](https://github.com/dragonflyoss/d7y.io/issues/427) (mobile
+responsiveness) is already labeled `bug`. `#481`, `#428`, and `#359` are open
+pull requests, not issues, and already have descriptive bodies; they need review
+and merge (see [issue 06](06-document-injector-configuration.md),
+[issue 07](07-document-namespace-level-injection.md), and
+[issue 08](08-document-dfget-digest-option.md)), not triage.
 
 ## Completion criteria
 
-Each of #481, #428, and #359 has a descriptive body and at least one
-effort/expertise label.
+`#348` has at least one effort/expertise label.
 
 ## Related material
 
