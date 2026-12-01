@@ -21,108 +21,34 @@ Dragonfly maintainers before any issue below is opened in `dragonflyoss/d7y.io`.
 ## Umbrella issue
 
 To be created in `dragonflyoss/d7y.io` once this analysis is reviewed and
-accepted by the Dragonfly maintainers.
+accepted by the Dragonfly maintainers. Link each sub-issue below to it with a
+Markdown checkbox once filed.
 
 ## Issues
 
-This is a list of issues representing the recommended work on the Dragonfly
-website and technical documentation, grouped by the high-level actions in
-[implementation.md](implementation.md).
+Each issue below is its own file under [`issues/`](.), grouped by the high-level
+actions in [implementation.md](implementation.md) and formatted the way
+[cncf/techdocs#385](https://github.com/cncf/techdocs/pull/385) formatted the
+KubeVirt issues backlog: YAML front matter with `title`, `labels`, and the
+destination `repo`, followed by the issue body. Labels listed below are
+confirmed to already exist in `dragonflyoss/d7y.io`.
 
-### Issue: Fix mobile responsiveness
+<!-- markdownlint-disable line-length -->
 
-Reproduce and fix the layout problems reported in
-[dragonflyoss/d7y.io#427](https://github.com/dragonflyoss/d7y.io/issues/427) at
-common breakpoints (360px, 768px, 1024px), confirming the top-nav, sidebar,
-in-page TOC, and search modal are all usable on a small viewport.
+| File                                                                                                 | Title                                                         | Labels                              | Already filed                                             |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------- |
+| [`issues/01-fix-mobile-responsiveness.md`](issues/01-fix-mobile-responsiveness.md)                   | Fix mobile responsiveness                                     | `bug`                               | [#427](https://github.com/dragonflyoss/d7y.io/issues/427) |
+| [`issues/02-run-accessibility-audit.md`](issues/02-run-accessibility-audit.md)                       | Run and record an accessibility audit                         | `documentation`                     | -                                                         |
+| [`issues/03-add-persona-section.md`](issues/03-add-persona-section.md)                               | Add a persona / "who is this for" section                     | `documentation`                     | -                                                         |
+| [`issues/04-expand-faq-troubleshooting.md`](issues/04-expand-faq-troubleshooting.md)                 | Expand the FAQ into a troubleshooting reference               | `documentation`                     | -                                                         |
+| [`issues/05-add-first-download-tutorial.md`](issues/05-add-first-download-tutorial.md)               | Add a single happy-path "first download" tutorial             | `documentation`                     | -                                                         |
+| [`issues/06-document-injector-configuration.md`](issues/06-document-injector-configuration.md)       | Document injector configuration                               | `documentation`                     | [#481](https://github.com/dragonflyoss/d7y.io/issues/481) |
+| [`issues/07-document-namespace-level-injection.md`](issues/07-document-namespace-level-injection.md) | Document namespace-level injection and config reference       | `documentation`                     | [#428](https://github.com/dragonflyoss/d7y.io/issues/428) |
+| [`issues/08-document-dfget-digest-option.md`](issues/08-document-dfget-digest-option.md)             | Document the `dfget` digest option                            | `documentation`                     | [#359](https://github.com/dragonflyoss/d7y.io/issues/359) |
+| [`issues/09-triage-label-existing-issues.md`](issues/09-triage-label-existing-issues.md)             | Triage and label existing docs-repo issues                    | `good first issue`, `help wanted`   | -                                                         |
+| [`issues/10-surface-contributing-docs-link.md`](issues/10-surface-contributing-docs-link.md)         | Surface "how to contribute to these docs" from the live site  | `good first issue`, `documentation` | -                                                         |
+| [`issues/11-publish-llms-txt.md`](issues/11-publish-llms-txt.md)                                     | Publish `llms.txt` and Markdown-equivalent pages              | `enhancement`                       | -                                                         |
+| [`issues/12-add-community-page.md`](issues/12-add-community-page.md)                                 | Add a lightweight Community page to the site                  | `good first issue`, `documentation` | -                                                         |
+| [`issues/13-confirm-analytics-indexing-scoping.md`](issues/13-confirm-analytics-indexing-scoping.md) | Confirm analytics/indexing scoping for non-production deploys | `bug`                               | -                                                         |
 
-- [ ] `https://github.com/dragonflyoss/d7y.io/issues/427` (already filed;
-      consider re-prioritizing)
-
-### Issue: Run and record an accessibility audit
-
-Run an automated accessibility scan plus a manual keyboard-only navigation check
-on the home page, Quick Start, Architecture, FAQ, and one Reference page. File
-follow-up issues for any findings (contrast, missing alt text, heading order).
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Add a persona / "who is this for" section
-
-Add a short section identifying the primary doc audiences (application teams,
-cluster operators, Web Console administrators) and link it from Quick Start and
-Operations.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Expand the FAQ into a troubleshooting reference
-
-Reorganize `docs/FAQ.md` by symptom (scheduling failures, piece/transfer errors,
-Seed Peer unreachable, Manager/Web-Console login issues), each with cause and
-remedy, in addition to the two existing topics.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Add a single happy-path "first download" tutorial
-
-Write one end-to-end tutorial chaining install (Quick Start) → configure (a
-container-runtime integration page) → confirm (observability dashboard), and
-link it from the end of Quick Start.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Document injector configuration
-
-Add the missing injector configuration reference content.
-
-- [ ] `https://github.com/dragonflyoss/d7y.io/issues/481` (already filed)
-
-### Issue: Document namespace-level injection and config reference
-
-Add the missing namespace-level injection and configuration reference content.
-
-- [ ] `https://github.com/dragonflyoss/d7y.io/issues/428` (already filed)
-
-### Issue: Document the `dfget` digest option
-
-Add reference documentation for the digest flag/behavior referenced in
-[#359](https://github.com/dragonflyoss/d7y.io/issues/359).
-
-- [ ] `https://github.com/dragonflyoss/d7y.io/issues/359` (already filed)
-
-### Issue: Triage and label existing docs-repo issues
-
-Add effort/expertise labels (`good first issue`, `help wanted`, etc.) and a
-descriptive body (affected page, what's missing, suggested remedy) to `#481`,
-`#428`, and `#359`.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Surface "how to contribute to these docs" from the live site
-
-Link the docs repo's `README.md` "Add or Update Docs" section from the published
-site (footer or sidebar), rather than relying only on per-page "Edit this page"
-links.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Publish `llms.txt` and Markdown-equivalent pages
-
-Generate `llms.txt` at the site root at build time, and investigate serving a
-Markdown version of each page at the same URL with `.md` appended.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Add a lightweight Community page to the site
-
-Add a short Community page or footer section linking to Slack, meeting
-calendar/notes, and GitHub Discussions.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
-
-### Issue: Confirm analytics/indexing scoping for non-production deploys
-
-Verify Netlify preview/branch deploys do not report to the production GA4
-property and are excluded from search-engine indexing.
-
-- [ ] To be filed in `dragonflyoss/d7y.io`
+<!-- markdownlint-enable line-length -->
