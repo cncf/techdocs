@@ -1,5 +1,5 @@
 ---
-title: Add a lightweight Community page to the site
+title: Add meeting information to the existing Community section
 labels: [good first issue, documentation]
 repo: https://github.com/dragonflyoss/d7y.io/issues
 cSpell:ignore: dragonflyoss

@@ -5,6 +5,7 @@ created: 2026-12-01
 modified: 2026-12-01
 toc_max_heading_level: 4
 author: Quality Hive (@hivecommons-hive)
+# prettier-ignore
 cSpell:ignore: dragonflyoss Nydus blocklist dfget gtag Stargz lfprojects linkedin Bilibili Shopee kapa JDRGZ
 ---
 
@@ -209,11 +210,11 @@ without a clear persona map.
   through Dragonfly with containerd, a "Verify" step with "The expected output
   is as follows", and timed pulls showing back-to-source (37.852s), remote-peer
   cache (6.942s), and local-peer cache (5.540s); the project also published a
-  [blog post](https://d7y.io/blog/dragonfly-lightweight-deployment) about it
-  (2026-07-29). What remains a real gap: the page title does not say "tutorial"
-  and nothing signposts it as the end-to-end walkthrough, there is no "Next
-  steps" callout pointing to it from Quick Start, and there is no equivalent
-  walkthrough for the binaries installation path.
+  [blog post](https://d7y.io/blog/2026/07/29/dragonfly-lightweight-deployment/)
+  about it (2026-07-29). What remains a real gap: the page title does not say
+  "tutorial" and nothing signposts it as the end-to-end walkthrough, there is no
+  "Next steps" callout pointing to it from Quick Start, and there is no
+  equivalent walkthrough for the binaries installation path.
 - Escalation path: the [FAQ](https://d7y.io/docs/next/faq/) exists but currently
   covers only two unrelated topics (changing log level, and a 500 error
   troubleshooting note). This is far short of a graduated-level troubleshooting
@@ -505,30 +506,26 @@ have [_very high_][criteria] standards for documentation.
   this document establish the baseline.
 - Project documentation is hosted directly on the website (not an external
   link-out), satisfying the hosting requirement.
-- Walking the
-  [CNCF website guidelines checklist](https://github.com/cncf/techdocs/blob/main/docs/website-guidelines-checklist.md)
-  item by item: the footer carries "Copyright Dragonfly a Series of LF Projects,
-  LLC" and links to `lfprojects.org/policies` (copyright and trademark items
-  pass); the homepage states the project is hosted by CNCF as a Graduated
-  Project; DCO passes on docs PRs. Gaps: the `dragonflyoss/d7y.io` repo root has
-  no `CODE_OF_CONDUCT.md` or `CONTRIBUTING.md`, and the graduated-level
+- Checked against the applicable items of the
+  [CNCF website guidelines checklist](https://github.com/cncf/techdocs/blob/main/docs/website-guidelines-checklist.md):
+  the footer carries "Copyright Dragonfly a Series of LF Projects, LLC" and
+  links to `lfprojects.org/policies` (copyright and trademark items pass); the
+  homepage states the project is hosted by CNCF as a Graduated Project; DCO
+  passes on docs PRs. Gaps: the `dragonflyoss/d7y.io` repo root has no
+  `CODE_OF_CONDUCT.md` or `CONTRIBUTING.md`, and the Incubating-level
   "stakeholders and personas identified" item fails, per this analysis's own
   finding that no user personas/roles are defined anywhere in the docs.
 
 #### Usability, accessibility and devices
 
-- There is an **open, project-acknowledged-by-reporter bug**,
+- There is an **open, unattended bug**,
   [dragonflyoss/d7y.io#427 "site is not responsive on mobile devices"](https://github.com/dragonflyoss/d7y.io/issues/427).
-  On closer check, "project-acknowledged" overstates it: the issue was opened by
-  an external contributor (author association `NONE`) on 2026-06-17; the `bug`
-  label was applied by the reporter themselves two seconds after filing (the
-  issue template default, not maintainer triage); there are zero comments and no
-  assignee, and no maintainer has engaged in the five and a half months since.
-  The more accurate, and arguably stronger, finding is: a real, reproducible
-  mobile-usability bug (the issue includes Safari and Chrome screenshots) has
-  sat with no maintainer engagement for over five months. Given that CNCF sites
-  typically see 10-20%+ mobile traffic, this remains one of the more
-  consequential issues found in this analysis.
+  It was opened by an external contributor (author association `NONE`) on
+  2026-06-17; the `bug` label was applied by the reporter two seconds after
+  filing (the issue template default, not maintainer triage). There are zero
+  comments, no assignee, and no maintainer engagement in the five and a half
+  months since. Given that CNCF sites typically see 10-20%+ mobile traffic, this
+  remains one of the more consequential issues found in this analysis.
 - Concrete, recorded accessibility defects on the homepage (no automated scanner
   run; found by direct inspection of `docusaurus.config.js` and the rendered
   homepage): the footer's social icons have mismatched `alt` text (the Twitter

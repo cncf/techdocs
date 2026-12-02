@@ -30,4 +30,4 @@ documents are here: https://github.com/cncf/techdocs/tree/main/analyses under
 [cncf/techdocs#335](https://github.com/cncf/techdocs/issues/335).
 
 - [x] `https://github.com/dragonflyoss/d7y.io/issues/427` (already filed;
-      consider re-prioritizing)
+      unattended since 2026-06-17)
