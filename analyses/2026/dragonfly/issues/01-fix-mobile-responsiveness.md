@@ -9,9 +9,12 @@ cSpell:ignore: dragonflyoss
 
 Reproduce and fix the layout problems reported in
 [dragonflyoss/d7y.io#427](https://github.com/dragonflyoss/d7y.io/issues/427) at
-common breakpoints (360px, 768px, 1024px). Use browser dev tools to identify the
-offending CSS/theme customizations in `src/css/custom.css` or theme overrides,
-and fix or adjust them.
+common breakpoints (360px, 768px, 1024px); the issue includes Safari and Chrome
+screenshots as a starting point. Use browser dev tools to identify the offending
+CSS/theme customizations in `src/css/custom.css` or theme overrides, and fix or
+adjust them. Note that `#427` was filed by an external contributor and has had
+no maintainer comment in over five months; it needs reproduction and a decision,
+not just a re-priority nudge.
 
 ## Completion criteria
 

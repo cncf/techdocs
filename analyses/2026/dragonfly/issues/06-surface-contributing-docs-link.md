@@ -9,12 +9,16 @@ cSpell:ignore: dragonflyoss
 
 Link the docs repo's `README.md` "Add or Update Docs" section from the published
 site (footer or sidebar), rather than relying only on per-page "Edit this page"
-links.
+links. While there, fix two rough edges in that section: it says "these five
+files" but lists three (`docs/`, `docs/resource/`, `sidebars/docs.js`), and its
+image example uses `./resources/` while the actual directory is `docs/resource/`
+(singular).
 
 ## Completion criteria
 
 A reader of the live docs site can find contribution instructions from a footer
-or sidebar link, without first finding the GitHub repository on their own.
+or sidebar link, without first finding the GitHub repository on their own, and
+the README's file-count and image-path wording are accurate.
 
 ## Related material
 

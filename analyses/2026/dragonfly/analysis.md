@@ -4,8 +4,8 @@ tags: [Dragonfly]
 created: 2026-12-01
 modified: 2026-12-01
 toc_max_heading_level: 4
-author: Copilot CLI (AI draft, pending review by Bruce Hamilton (@iRaindrop))
-cSpell:ignore: dragonflyoss Nydus blocklist dfget gtag
+author: Quality Hive (@hivecommons-hive)
+cSpell:ignore: dragonflyoss Nydus blocklist dfget gtag Stargz lfprojects linkedin Bilibili Shopee kapa JDRGZ
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
@@ -47,6 +47,18 @@ third document is an [issues list][] of issues to be added to the project
 documentation repository. These issues can be taken up by contributors to
 improve the documentation.
 
+Issue [cncf/techdocs#335](https://github.com/cncf/techdocs/issues/335) states
+Dragonfly's goals for this engagement as: (1) update content that is outdated
+due to version updates, (2) reorganize the documentation to be more new-user
+friendly, and (3) improve the website layout/design if time and resources allow.
+This analysis does not include a systematic freshness spot-check of docs content
+against the current v2.5.0 release; the content-freshness notes under Project
+documentation (information architecture and content maintainability) are based
+on the version-management mechanism and a small number of observed examples
+(open reference-content PRs, two stale integration-page stubs), not a full
+sample against goal (1). The information-architecture recommendations address
+goal (2) directly.
+
 This document:
 
 - Analyzes the current Dragonfly technical documentation and website.
@@ -80,9 +92,10 @@ governance and contributor process documents live in the
 
 - The Dragonfly code itself (client, scheduler, manager, Seed Peer
   implementations).
-- Nydus, a related CNCF/Dragonfly-ecosystem project with its own site
-  (https://nydus.dev), linked from the Dragonfly navbar but maintained
-  separately.
+- Nydus, a Dragonfly subproject under the shared `dragonflyoss` governance (see
+  `dragonflyoss/community`'s `GOVERNANCE.md`), with its own site
+  (https://nydus.dev) linked from the Dragonfly navbar but maintained and
+  documented separately.
 - Non-English content; the site currently publishes English only.
 
 ### How this document is organized
@@ -150,19 +163,20 @@ have [_very high_][criteria] standards for documentation.
 | -------------------------- | -------------- |
 | Information architecture   | 3              |
 | New user content           | 3              |
-| Content maintainability    | 4              |
+| Content maintainability    | 3              |
 | Content creation processes | 4              |
 | Inclusive language         | 4              |
 
 ### Comments
 
 Dragonfly's documentation is organized by lifecycle stage (Getting Started,
-Operations, Architecture, Concepts, Reference, Advanced Guides) rather than by
-feature, which is a good sign of deliberate information architecture. However,
-the content itself is thin in several high-traffic areas (FAQ/troubleshooting,
-conceptual "why would I use this" content) relative to a graduated project, and
-some sections mix audiences (end users of the P2P data plane vs. administrators
-of the Manager web console) without a clear persona map.
+Operations, Architecture, Concepts, Reference, Advanced Guides, Development
+Guides, Roadmap) rather than by feature, which is a good sign of deliberate
+information architecture. However, the content itself is thin in several
+high-traffic areas (FAQ/troubleshooting, conceptual "why would I use this"
+content) relative to a graduated project, and some sections mix audiences (end
+users of the P2P data plane vs. administrators of the Manager web console)
+without a clear persona map.
 
 #### Information architecture
 
@@ -170,23 +184,36 @@ of the Manager web console) without a clear persona map.
   it works") and a dedicated
   [Architecture](https://d7y.io/docs/next/operations/architecture/architecture)
   section with component pages for Manager, Scheduler, and Client. This is a
-  strength — the conceptual model (Peer/Seed Peer/Scheduler/Manager, piece-based
+  strength: the conceptual model (Peer/Seed Peer/Scheduler/Manager, piece-based
   transfer) is explained before the reference material.
-- Feature coverage is uneven. Core integrations (containerd, Docker, CRI-O,
-  Podman, Nydus, Harbor, Hugging Face, ModelScope, pip, Git LFS, TorchServe,
-  Triton) each have a short how-to page, which is good breadth. But several
-  "Advanced Guides" (preheat, rate limiting, leeching, blocklist, personal
-  access tokens, the Web Console) read as short feature blurbs rather than full
-  task documentation with prerequisites/steps/expected results.
+- Page depth is bimodal rather than uniformly short, and some pages are stale
+  stubs. Integration pages range from substantial (containerd 756 lines,
+  TorchServe 706, Nydus 601, CRI-O and Podman 492 each) to dead-end stubs:
+  Docker (7 lines) and Singularity (6 lines) each say only that support was
+  dropped as of v2.2.0, yet both remain listed in the `next` sidebar alongside
+  the active integrations. Harbor is a 12-line stub. Advanced Guides shows the
+  same pattern: leech (17 lines) and the Web Console landing page (18 lines) are
+  thin, while rate limit (130 lines), personal access tokens (83 lines), and the
+  Open API task guide (715 lines) are full task documentation. The integration
+  list above also omits Singularity, Stargz, and OpenCSG, which have their own
+  integration pages.
 - No explicit user roles/personas are defined anywhere in the docs (cluster
   operator deploying Manager/Scheduler/Seed Peer vs. end user consuming the Peer
   as a pull-through proxy vs. Web Console administrator). The Operations,
   Reference, and Advanced Guides sections interleave operator-facing and
   developer-facing content without saying who each page is for.
-- The "happy path" (install via Helm, point a container runtime at the Peer
-  proxy, confirm P2P transfer) is documented across Quick Start + integrations,
-  but a reader must assemble it themselves; there is no single end-to-end "first
-  P2P download" tutorial with expected output.
+- An end-to-end "first download" tutorial already exists: Quick Start >
+  Kubernetes >
+  [Lightweight Deployment](https://d7y.io/docs/next/getting-started/quick-start/kubernetes/lightweight-deployment/)
+  walks through creating a kind cluster, `helm install`, pulling `alpine:3.19`
+  through Dragonfly with containerd, a "Verify" step with "The expected output
+  is as follows", and timed pulls showing back-to-source (37.852s), remote-peer
+  cache (6.942s), and local-peer cache (5.540s); the project also published a
+  [blog post](https://d7y.io/blog/dragonfly-lightweight-deployment) about it
+  (2026-07-29). What remains a real gap: the page title does not say "tutorial"
+  and nothing signposts it as the end-to-end walkthrough, there is no "Next
+  steps" callout pointing to it from Quick Start, and there is no equivalent
+  walkthrough for the binaries installation path.
 - Escalation path: the [FAQ](https://d7y.io/docs/next/faq/) exists but currently
   covers only two unrelated topics (changing log level, and a 500 error
   troubleshooting note). This is far short of a graduated-level troubleshooting
@@ -196,17 +223,26 @@ of the Manager web console) without a clear persona map.
   widget, which is a reasonable secondary escalation path.
 - API reference: the manager/scheduler/client each have `commands/` (CLI) and
   `configuration/` reference pages, plus an `advanced-guides/open-api/` section
-  for the Manager's REST API. CLI/config reference coverage looks complete for
-  the three main binaries; the Open API section should be checked against the
-  live OpenAPI spec for drift (out of scope for a docs-only read, but worth a
-  contributor task).
+  containing two pages, the Preheat and Task job APIs (407 and 715 lines), not
+  general Manager REST API coverage. CLI/config reference coverage looks
+  complete for the three main binaries; the Open API pages should be checked
+  against the live OpenAPI spec for drift (out of scope for a docs-only read,
+  but worth a contributor task).
 - Content freshness: the sidebar is organized under `docs/next` (unreleased)
   with a versioned dropdown (v2.5.0 down to v2.0.2 in `versions.json`), so the
   versioning mechanism exists, but three docs pull requests are open and
   awaiting maintainer review (`#481`, `#428`, `#359`), adding reference content
   for configuration that shipped without docs (injector config, namespace-level
   injection, `dfget` digest flag), suggesting reference content lags code
-  changes until these PRs are merged.
+  changes until these PRs are merged. Review latency is itself a
+  contributor-experience problem: `#359` has been open since 2025-12-29 (about
+  eleven months, with changes requested), `#428` since 2026-06-17 (about five
+  months, no review), and `#481` since 2026-11-09 (about three weeks, no
+  review). This section infers that content lags code from the version mechanism
+  and these open PRs; it does not systematically sample rendered pages against
+  v2.5.0 for staleness. The Docker/Singularity stub pages noted above (dropped
+  in v2.2.0 but still sidebar-listed) are one confirmed example of such
+  staleness.
 - No references to configuring upstream products (e.g., Kubernetes, containerd)
   are needed since Dragonfly's integrations pages already link out appropriately
   (e.g., containerd/CRI-O config snippets).
@@ -221,26 +257,34 @@ of the Manager web console) without a clear persona map.
 - Multiple deployment topologies (single Kubernetes cluster, multi-cluster;
   lightweight vs. with-Manager) are documented under Quick Start, which is a
   strength for a project whose main audience runs Kubernetes.
+- The homepage has a prominent "GET STARTED" button, but it links to
+  `docs/next/` (the Introduction page), not Quick Start, and the Introduction
+  page itself has no link to Quick Start; a new visitor must still find "Getting
+  Started" in the sidebar after landing.
 - There is no explicit "what to read next" callout at the end of Quick Start;
   the reader is left to find Operations/Architecture/Advanced Guides on their
   own via the sidebar.
-- The home/introduction page doubles as a marketing+concept page but doesn't
-  link directly into Quick Start with a prominent call-to-action; a new visitor
-  must find "Documentation" in the navbar and then "Getting Started" in the
-  sidebar.
 - Sample code: Quick Start and integration pages include copy-pastable YAML and
   shell snippets.
 
 #### Content maintainability & site mechanics
 
-- The site has built-in search (Algolia DocSearch, contextual search enabled) —
+- The site has built-in search (Algolia DocSearch, contextual search enabled);
   documentation is searchable.
 - No localization/i18n configuration is present in `docusaurus.config.js` (no
-  `i18n` block); the project is English-only, which is acceptable at this scale
-  but should be a conscious choice, not a gap.
+  `i18n` block); prose documentation is English only, but the site already
+  serves a Chinese-speaking audience without i18n tooling, via a "Sessions in
+  Chinese" video category (15 pages) alongside the English sessions.
 - Versioning is implemented via Docusaurus's `docsVersionDropdown` and a
   `versions.json` listing v2.0.2 through v2.5.0, plus "next" for unreleased
-  docs. This is a clear, standard versioning method.
+  docs; 14 versioned snapshots total roughly 200 MB under `versioned_docs`. This
+  is a standard versioning mechanism, but both the navbar and footer link to
+  `docs/next/` by default, so the default reading path is the unreleased version
+  while `/docs/` serves v2.5.0, and `next` has already diverged structurally
+  from v2.5.0 (Quick Start split into four pages, Operations reorganized). This
+  may be a deliberate choice, but it bears directly on goal (1) from issue #335
+  ("outdated due to version updates") and is worth putting on a kickoff agenda
+  rather than treating as settled.
 - No obvious large duplicated sections were found; content is reasonably DRY
   (for example, architecture concepts are described once in `introduction.md`
   and linked, not restated, from Quick Start).
@@ -261,14 +305,18 @@ of the Manager web console) without a clear persona map.
 - Each page includes an "edit this page" link (`editUrl` wired to GitHub),
   lowering the barrier to small fixes.
 - `CONTRIBUTING.md`/`GOVERNANCE.md` in the code repo point to the shared
-  `dragonflyoss/community` repo rather than duplicating content — single source
-  of truth, which is good practice.
+  `dragonflyoss/community` repo rather than duplicating content; this is a
+  single source of truth, which is good practice.
 
 #### Inclusive language
 
-- No evidence of non-recommended terminology (e.g., legacy allow/deny-list
-  naming) in the pages sampled; the project already uses "blocklist" rather than
-  "blacklist" (`advanced-guides/blocklist.md`).
+- The project mostly uses "blocklist" rather than "blacklist"
+  (`advanced-guides/blocklist.md`), but one instance of "blacklist" remains, in
+  `development-guide/system-design.md` ("Not in the pre-configured blacklist").
+  Separately, "master" appears in Redis-related configuration examples elsewhere
+  in the docs; those are upstream Redis/Helm-chart naming conventions being
+  referenced, not terminology chosen by this project, so they are noted here but
+  not counted as a finding.
 - Marketing language on the landing page ("efficient, stable, and secure") and
   docs avoid overuse of "simple"/"easy" claims that could alienate users
   encountering friction.
@@ -291,13 +339,15 @@ of the Manager web console) without a clear persona map.
 
 #### New user content
 
-- Add a single end-to-end "first download" walkthrough with expected output (for
-  example: install via Helm, configure containerd, pull one image through the
-  Peer proxy, and confirm with the observability dashboard that the pull was
-  served peer-to-peer). This bridges Quick Start and Architecture into one
-  happy-path tutorial.
-- Add a "Next steps" callout at the end of Quick Start linking to Operations,
-  Observability, and Advanced Guides.
+- Add a "Next steps" callout to the end of Quick Start and signpost the existing
+  Kubernetes > Lightweight Deployment walkthrough as the project's end-to-end
+  "first download" tutorial, rather than writing a new one; also link to it from
+  the Introduction page. Separately, consider adding an equivalent end-to-end
+  walkthrough for the binaries installation path, which has no comparable
+  tutorial today.
+- Point the "GET STARTED" homepage button (or the Introduction page) at Quick
+  Start instead of (or in addition to) the Introduction page, so new visitors
+  land on the getting-started path directly.
 
 #### Content maintainability & site mechanics
 
@@ -320,22 +370,22 @@ have [_very high_][criteria] standards for documentation.
 | ----------------------------------------- | -------------- |
 | Communication methods documented          | 4              |
 | Beginner friendly issue backlog           | 2              |
-| "New contributor" getting started content | 3              |
+| "New contributor" getting started content | 4              |
 | Project governance documentation          | 4              |
 
 ### Comments
 
 #### Communication methods documented
 
-- A CNCF Slack channel (`#dragonfly` on `cloud-native.slack.com`) is linked from
-  the website footer.
-- A direct GitHub organization/repository link is present in the navbar and
-  footer.
-- Community/meeting information is not duplicated on the d7y.io site itself; the
-  navbar's "Community" item links out to the `dragonflyoss/dragonfly#community`
-  README anchor rather than a page on the docs site. This works but means
-  community info (meeting cadence, calendar) lives one hop away from the
-  documentation site, in a different repo's README.
+- The homepage already has a "Join the Community" section linking Slack, GitHub,
+  Issues, and Discussions, plus a "Contact us" `mailto:`. What is missing from
+  d7y.io is meeting cadence, the meeting link, the calendar, and recordings, all
+  of which currently live only in the `dragonflyoss/community` README.
+  Separately worth flagging to the project: the homepage's `mailto:` address is
+  `dragonfly-discuss@googlegroups.com`, while the community README lists
+  `dragonfly-developers@googlegroups.com` and
+  `dragonfly-maintainers@googlegroups.com`; these may be inconsistent or the
+  homepage address may be stale.
 
 #### Beginner friendly issue backlog
 
@@ -343,11 +393,17 @@ have [_very high_][criteria] standards for documentation.
   label defined, but at the time of this analysis it has never been applied to
   any open or closed issue in that repo. Of the repo's two currently open
   issues, `#427` (mobile-responsiveness bug) is already labeled `bug`, and
-  `#348` (Netlify build image update) carries no labels at all; neither has an
-  effort/expertise triage label.
+  `#348` (Netlify build image update) carries no labels at all. `#348` is
+  infrastructure maintenance (updating the Netlify build image) that needs a
+  maintainer with Netlify project access; it is not a fit for `good first issue`
+  or `help wanted`, and the task itself (apply a label) is too thin to justify
+  its own issue.
 - By contrast, the main `dragonflyoss/dragonfly` code repository has 7 open
   `good first issue`-labeled issues, so the practice exists in the organization
-  but is not applied consistently to the docs repo.
+  but is not applied consistently to the docs repo. The stronger recommendation
+  is to apply `good first issue`/`help wanted` to the suitable issues filed from
+  this analysis once they land in `dragonflyoss/d7y.io`, so the label gets its
+  first real use in that repo.
 - `#481`, `#428`, and `#359` are open pull requests, not issues; each already
   has a substantial, descriptive body from an external contributor and is
   awaiting maintainer review rather than needing triage.
@@ -357,14 +413,20 @@ have [_very high_][criteria] standards for documentation.
 - The code repo documents contributing via a one-line pointer to the shared
   `dragonflyoss/community` repo's `CONTRIBUTING.md`, which is appropriate
   single-sourcing, but it means a first-time contributor researching "how do I
-  contribute to the docs specifically" lands in a generic, non-docs-repo guide
-  rather than docs-repo-specific guidance.
-- The docs repo's own `README.md` _does_ explain, clearly, how to add or modify
-  documentation pages (front matter, image placement, sidebar registration) —
-  this is effectively the project's "contribute to docs" guide, but it is not
-  linked from the rendered documentation site itself, so a reader of the
-  published docs who wants to fix something won't discover it except via the
-  "Edit this page" link on each page.
+  contribute to the docs specifically" lands in a generic, non-docs-repo guide.
+  This is not the whole picture, though: the docs site itself already publishes
+  a "Development Guides" sidebar category (configure development environment,
+  211 lines; in-tree and out-of-tree plugins; running tests; system design, 112
+  lines), which is genuine contributor-onboarding content hosted on the docs
+  site. See the rating revision below.
+- The docs repo's own `README.md` explains how to add or modify documentation
+  pages, but less clearly than it could: it says "these five files" and then
+  lists three (`docs/`, `docs/resource/`, `sidebars/docs.js`); its image example
+  uses `./resources/` while the actual directory is `docs/resource/` (singular).
+  This is effectively the project's "contribute to docs" guide, but it has rough
+  edges and it is not linked from the rendered documentation site itself, so a
+  reader of the published docs who wants to fix something won't discover it
+  except via the "Edit this page" link on each page.
 
 #### Project governance documentation
 
@@ -376,15 +438,17 @@ have [_very high_][criteria] standards for documentation.
 
 #### Communication methods documented
 
-- Add a short "Community" page or section on d7y.io itself (even a thin page
-  linking to Slack, meeting calendar, and mailing list/discussion forum), rather
-  than relying solely on an off-site README anchor.
+- Add meeting information (cadence, link, calendar, recordings) to the existing
+  "Join the Community" section on d7y.io, rather than relying solely on the
+  off-site `dragonflyoss/dragonfly#community` README anchor. Reconcile the
+  homepage's `mailto:` address with the mailing lists documented in the
+  community README.
 
 #### Beginner friendly issue backlog
 
-- Apply an effort/expertise label (`good first issue` or `help wanted`) to
-  `#348` (Netlify build image update), the docs repo's only open issue without a
-  triage label; `#427` is already labeled `bug`. Review and merge the open docs
+- When the issues filed from this analysis land in `dragonflyoss/d7y.io`, apply
+  `good first issue`/`help wanted` to the ones suitable for new contributors,
+  giving the label its first use in this repo. Review and merge the open docs
   PRs (`#481`, `#428`, `#359`) rather than treating them as a labeling backlog,
   since they already add the missing content and are awaiting review.
 
@@ -393,7 +457,9 @@ have [_very high_][criteria] standards for documentation.
 - Link the docs repo's `README.md` "Add or Update Docs" section from the
   published site (for example, a "Contribute to these docs" link in the footer
   or sidebar), so readers of the live site can find it without going through
-  "Edit this page" on every individual doc.
+  "Edit this page" on every individual doc. While updating that section, fix the
+  "five files"/three-item mismatch and the `./resources/`/`docs/resource/` path
+  inconsistency.
 
 #### Project governance documentation
 
@@ -407,18 +473,18 @@ have [_very high_][criteria] standards for documentation.
 | Criterion                                   | [Rating (1-5)] |
 | ------------------------------------------- | -------------- |
 | Single-source for all files                 | 5              |
-| Meets min website req. (for maturity level) | 4              |
+| Meets min website req. (for maturity level) | 3              |
 | Usability, accessibility, and design        | 2              |
 | Branding and design                         | 4              |
-| Case studies & social proof                 | 3              |
+| Case studies & social proof                 | 4              |
 | SEO, Analytics, and site-local search       | 4              |
 | Maintenance planning                        | 4              |
 | AI agent readiness                          | 2              |
 | A11y plan & implementation                  | 2              |
 | Mobile-first plan & impl.                   | 2              |
 | HTTPS access & HTTP redirect                | 5              |
-| Google Analytics 4 for production only      | 4              |
-| Indexing allowed for production server only | 3              |
+| Google Analytics 4 for production only      | 2              |
+| Indexing allowed for production server only | 5              |
 | Intra-site / local search                   | 5              |
 | Account custodians are documented           | 2              |
 
@@ -439,16 +505,41 @@ have [_very high_][criteria] standards for documentation.
   this document establish the baseline.
 - Project documentation is hosted directly on the website (not an external
   link-out), satisfying the hosting requirement.
+- Walking the
+  [CNCF website guidelines checklist](https://github.com/cncf/techdocs/blob/main/docs/website-guidelines-checklist.md)
+  item by item: the footer carries "Copyright Dragonfly a Series of LF Projects,
+  LLC" and links to `lfprojects.org/policies` (copyright and trademark items
+  pass); the homepage states the project is hosted by CNCF as a Graduated
+  Project; DCO passes on docs PRs. Gaps: the `dragonflyoss/d7y.io` repo root has
+  no `CODE_OF_CONDUCT.md` or `CONTRIBUTING.md`, and the graduated-level
+  "stakeholders and personas identified" item fails, per this analysis's own
+  finding that no user personas/roles are defined anywhere in the docs.
 
 #### Usability, accessibility and devices
 
-- There is an **open, project-acknowledged bug**,
-  [dragonflyoss/d7y.io#427 "site is not responsive on mobile devices"](https://github.com/dragonflyoss/d7y.io/issues/427),
-  confirming a real mobile-usability gap rather than a hypothetical one. Given
-  that CNCF sites typically see 10-20%+ mobile traffic, this is one of the more
+- There is an **open, project-acknowledged-by-reporter bug**,
+  [dragonflyoss/d7y.io#427 "site is not responsive on mobile devices"](https://github.com/dragonflyoss/d7y.io/issues/427).
+  On closer check, "project-acknowledged" overstates it: the issue was opened by
+  an external contributor (author association `NONE`) on 2026-06-17; the `bug`
+  label was applied by the reporter themselves two seconds after filing (the
+  issue template default, not maintainer triage); there are zero comments and no
+  assignee, and no maintainer has engaged in the five and a half months since.
+  The more accurate, and arguably stronger, finding is: a real, reproducible
+  mobile-usability bug (the issue includes Safari and Chrome screenshots) has
+  sat with no maintainer engagement for over five months. Given that CNCF sites
+  typically see 10-20%+ mobile traffic, this remains one of the more
   consequential issues found in this analysis.
-- No documented accessibility (a11y) guidelines or audit were found for the site
-  (color contrast, keyboard navigation, screen-reader behavior).
+- Concrete, recorded accessibility defects on the homepage (no automated scanner
+  run; found by direct inspection of `docusaurus.config.js` and the rendered
+  homepage): the footer's social icons have mismatched `alt` text (the Twitter
+  icon's `alt` reads "youtube icon", the Slack icon's `alt` reads "linkedin
+  icon"); the live homepage has 8 `<h1>` elements (should be one per page) and
+  53 `<img>` elements, 41 of them with no `alt` attribute, 6 of which instead
+  have the uninformative `alt="button logo"`; and the Docusaurus color-mode
+  switch is disabled (`disableSwitch: true` in `docusaurus.config.js`).
+  Individual docs pages are cleaner (one `<h1>`). These are recorded here as
+  findings rather than left as an unsupported rating, and are seeded into issue
+  02 below.
 
 #### Branding and design
 
@@ -457,25 +548,32 @@ have [_very high_][criteria] standards for documentation.
 
 #### Case studies and social proof
 
-- The site has an active blog (`/blog`) and a dedicated "Video" section
-  (recorded community meeting sessions) in the navbar, both of which serve as
-  social proof / project-activity signals.
-- No dedicated adopters/case-studies page or logo wall was found on d7y.io
-  itself (adopter information, if it exists, likely lives in the code repo's
-  `ADOPTERS.md`-style file, out of scope for this docs-site analysis).
+- The homepage has a prominent "Who is Using Dragonfly" section with 28 linked
+  organizations (Alibaba, Ant Group, Baidu, Bilibili, Huawei, JD, JFrog, Shopee,
+  Xiaomi, Yahoo, Datadog, and others), and `ADOPTERS.md` exists in the
+  `dragonflyoss/dragonfly` code repo. The site also has an active blog with 25
+  posts and a dedicated "Video" section with 30 recorded community sessions
+  (including a "Sessions in Chinese" category) in the navbar. Taken together, a
+  28-logo wall, a 25-post blog, and 30 recorded sessions are a solid
+  social-proof and project-activity signal for a graduated project.
 
 #### SEO, Analytics and site-local search
 
-- Google Analytics (GA4, via `gtag`) is configured in `docusaurus.config.js`.
-  This configuration is applied uniformly in the Docusaurus preset, so it is not
-  obviously scoped to production-only deploys; confirm that Netlify
-  preview/branch deploys don't also report to the same GA4 property.
+- Google Analytics (GA4, via `gtag`, tracking ID `G-TZ94NZD7TN`) is configured
+  in `docusaurus.config.js` without any production-only scoping. Confirmed:
+  Netlify deploy previews load the same production GA4 tag (for example,
+  `https://deploy-preview-481--d7y.netlify.app/docs/next/` serves
+  `G-TZ94NZD7TN`), so preview and branch deploys report real traffic into the
+  production analytics property.
 - A Scarf analytics pixel is also present in the footer for anonymous adoption
-  metrics — a common, low-friction practice among CNCF projects.
+  metrics, a common, low-friction practice among CNCF projects.
 - Local intra-site search is provided via Algolia DocSearch with contextual
-  search enabled — a strength.
-- No `robots.txt`/indexing-scoping was verified in this pass; recommend
-  confirming that Netlify deploy-preview URLs are marked `noindex`.
+  search enabled, a strength.
+- Indexing scoping is handled correctly: Netlify serves `x-robots-tag: noindex`
+  on deploy previews (confirmed via
+  `curl -sI https://deploy-preview-481--d7y.netlify.app/`), and every page
+  carries a canonical link back to `https://d7y.io`. Production has no
+  `robots.txt` (404), which is fine for a site that wants everything indexed.
 
 #### Maintenance planning
 
@@ -487,14 +585,32 @@ have [_very high_][criteria] standards for documentation.
 
 #### AI Agent Readiness
 
-- No `llms.txt` file is published at the site root (`https://d7y.io/llms.txt`
-  returns 404).
-- Markdown-equivalent URLs for rendered pages are not available (for example,
+- CLOMonitor's agent-readiness score for Dragonfly is 64.29 (scanning
+  `https://d7y.io`; 5 of 7 checks pass). The 2 failing checks are
+  `markdown_availability` (no `.md` URL support, server ignores
+  `Accept: text/markdown`) and `content_discoverability` (no `llms.txt` at any
+  candidate location, no `llms.txt` directive in page HTML or markdown). An
+  `afdocs check https://d7y.io/docs/next/` run independently confirms the same
+  gaps. No `llms.txt` file is published at the site root
+  (`https://d7y.io/llms.txt` returns 404), and Markdown-equivalent URLs for
+  rendered pages are not available (for example,
   `https://d7y.io/docs/next/introduction.md` returns 404); an agent must parse
-  the Docusaurus-rendered HTML.
-- Pages are statically generated (Docusaurus SSG), which is favorable for agent
+  the Docusaurus-rendered HTML. The site already ships one agent-facing
+  investment worth noting: a kapa.ai "Ask AI" widget linked from the docs. Pages
+  are statically generated (Docusaurus SSG), which is favorable for agent
   readability, but without `llms.txt` or raw Markdown endpoints, agents must
   crawl rendered HTML rather than a clean, agent-oriented index.
+
+#### Account custodians are documented
+
+- The site/docs stack has several third-party accounts in active use: the
+  Algolia DocSearch application (`appId: 50KU9JDRGZ`), the GA4 property
+  (`G-TZ94NZD7TN`), the Netlify project (`d7y`), and the Scarf analytics pixel.
+  No documentation was found anywhere in `dragonflyoss/d7y.io`,
+  `dragonflyoss/dragonfly`, or `dragonflyoss/community` naming who administers
+  these accounts or how access is transferred if a maintainer leaves. This is
+  recorded as a genuine gap based on what was checked, not an unsupported
+  rating.
 
 #### Other
 
@@ -512,11 +628,24 @@ have [_very high_][criteria] standards for documentation.
 - Track this analysis's own recommendations (via the companion
   [implementation][] plan and [issues list][]) as the project's first formal
   "docs assessment follow-through," per the graduated-level requirement.
+- Add `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` (or pointers to the shared
+  `dragonflyoss/community` copies) to the `dragonflyoss/d7y.io` repo root, and
+  close the "stakeholders and personas identified" gap via the persona
+  recommendation under Project documentation above.
 
 #### Usability, accessibility and devices
 
-- Prioritize closing dragonflyoss/d7y.io#427 (mobile responsiveness); this is a
-  quick-win, high-impact fix already tracked by the project.
+- Reproduce the reported mobile-overflow problem at common breakpoints before
+  treating it as a quick fix; dragonflyoss/d7y.io#427 already includes Safari
+  and Chrome screenshots as a starting point. This is a long-unattended,
+  reproducible bug (open five and a half months with no maintainer comment), so
+  prioritize both reproducing and closing it.
+- Fix the recorded accessibility defects directly: correct the footer's
+  mismatched icon `alt` text (Twitter icon currently says "youtube icon", Slack
+  icon says "linkedin icon"), add meaningful `alt` text to the 41 homepage
+  images that are missing it (replacing the 6 generic `alt="button logo"`
+  instances with descriptive text), reduce the homepage to one `<h1>`, and
+  reconsider disabling the color-mode switch (`disableSwitch: true`).
 - Run a basic accessibility pass (automated scan plus manual keyboard-only
   navigation check) on the top 5-10 highest-traffic pages (home, Quick Start,
   Architecture, FAQ, Reference) and record the results.
@@ -527,14 +656,17 @@ have [_very high_][criteria] standards for documentation.
 
 #### Case studies and social proof
 
-- Consider adding a short adopters/users page or logo wall to the website itself
-  (not only in the code repo), to strengthen social proof for a graduated
-  project.
+- No changes recommended; the existing 28-organization "Who is Using Dragonfly"
+  wall, 25-post blog, and 30-session video archive already meet this criterion
+  well.
 
 #### SEO, Analytics and site-local search
 
-- Confirm Netlify preview/branch deploys are excluded from the production GA4
-  property and from search engine indexing.
+- Gate `gtag` on Netlify's `CONTEXT === 'production'` build environment variable
+  in `docusaurus.config.js`, so deploy previews and branch deploys stop
+  reporting to the production GA4 property (`G-TZ94NZD7TN`). No change is needed
+  for indexing scoping; previews already serve `x-robots-tag: noindex` and
+  canonical links.
 
 #### Maintenance planning
 
@@ -543,10 +675,18 @@ have [_very high_][criteria] standards for documentation.
 #### AI Agent Readiness
 
 - Publish an `llms.txt` at the site root listing key documentation pages,
-  generated at build time so it stays in sync with the sidebar.
+  generated at build time so it stays in sync with the sidebar. This is the
+  single highest-impact fix for the CLOMonitor `content_discoverability` check.
 - Serve a clean Markdown version of each doc page at the same URL with `.md`
-  appended, to let agents and tools retrieve content without parsing rendered
-  HTML.
+  appended, and honor `Accept: text/markdown` content negotiation, to let agents
+  and tools retrieve content without parsing rendered HTML and to pass the
+  `markdown_availability` check.
+
+#### Account custodians are documented
+
+- Document, even briefly (for example in `dragonflyoss/community`), who
+  administers the Algolia, GA4, Netlify, and Scarf accounts and how access
+  transfers if a maintainer leaves.
 
 #### Other
 

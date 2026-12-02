@@ -1,5 +1,6 @@
 ---
-title: Add a single happy-path "first download" tutorial
+title:
+  Signpost the Lightweight Deployment walkthrough as the end-to-end tutorial
 labels: [documentation]
 repo: https://github.com/dragonflyoss/d7y.io/issues
 cSpell:ignore: dragonflyoss
@@ -11,20 +12,25 @@ Audience: new users installing Dragonfly for the first time.
 
 Type: Task.
 
-Write one end-to-end tutorial chaining install (Quick Start), configure (a
-container-runtime integration page), and confirm (observe a P2P-served pull, for
-example via the Grafana/observability dashboard referenced under Operations >
-Observability). Link it from the end of Quick Start as a "Next steps" callout.
+An end-to-end "first download" tutorial already exists at Quick Start >
+Kubernetes > Lightweight Deployment (kind cluster, `helm install`, a "Verify"
+step, and timed pulls showing back-to-source versus peer-cache performance). It
+is not currently signposted as the tutorial. Add a "Next steps" callout at the
+end of Quick Start pointing to it, link to it from the Introduction page, and
+point the homepage's "GET STARTED" button at Quick Start rather than the
+Introduction page. Separately, consider an equivalent walkthrough for the
+binaries installation path, which has no comparable tutorial today.
 
 ## Completion criteria
 
-A single tutorial page exists covering install through confirmation with
-expected output, and Quick Start links to it.
+Quick Start ends with a "Next steps" callout naming the Lightweight Deployment
+walkthrough as the end-to-end tutorial, the Introduction page links to it, and
+the homepage "GET STARTED" button leads to Quick Start.
 
 ## Related material
 
-Related material in the current docs: the Quick Start category, a
-container-runtime integration page, Operations > Observability.
+Related material in the current docs: the Quick Start category, the Lightweight
+Deployment page, the Introduction page, `src/pages/index.js`.
 
 This issue tracks recommended changes resulting from an analysis of the
 Dragonfly documentation commissioned by CNCF. The analysis and supporting
