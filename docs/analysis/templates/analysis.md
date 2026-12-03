@@ -170,13 +170,13 @@ licensing issues.
 > Author's Note: Pick the CNCF maturity level of the project:
 
 _PROJECT_ is a **graduated** project of CNCF. This means that the project should
-have _very high_ criteria standards for documentation.
+have _very high_ standards for documentation.
 
 > or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should have _very high_ standards for documentation and should be _developing_
-professional-quality documentation alongside the project code.
+should be _developing_ professional-quality, criteria-based, documentation
+alongside the project code.
 
 | Criterion                  | [Rating (1-5)](#rating-values) |
 | -------------------------- | ------------------------------ |
@@ -275,13 +275,13 @@ We evaluate on the following:
 > Author's Note: Pick the CNCF maturity level of the project:
 
 _PROJECT_ is a **graduated** project of CNCF. This means that the project should
-have _very high_ criteria standards for documentation.
+have _very high_ standards for documentation.
 
 > or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should have _very high_ standards for documentation and should be _developing_
-professional-quality documentation alongside the project code.
+should be _developing_ professional-quality, criteria-based, documentation
+alongside the project code.
 
 | Criterion                                 | [Rating (1-5)](#rating-values) |
 | ----------------------------------------- | ------------------------------ |
@@ -365,13 +365,13 @@ We evaluate on the following:
 > Author's Note: Pick the CNCF maturity level of the project:
 
 _PROJECT_ is a **graduated** project of CNCF. This means that the project should
-have _very high_ criteria standards for documentation.
+have _very high_ standards for documentation.
 
 > or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should have _very high_ standards for documentation and should be _developing_
-professional-quality documentation alongside the project code.
+should be _developing_ professional-quality, criteria-based, documentation
+alongside the project code.
 
 | Criterion                             | [Rating (1-5)](#rating-values) |
 | ------------------------------------- | ------------------------------ |
@@ -541,9 +541,6 @@ The numeric rating values used in this document are as follows
 3. Meets standards
 4. Meets or exceeds standards
 5. Exemplary
-
-- [criteria](../criteria.md)
-- [implementation](./implementation.md)
 
 #### Links
 

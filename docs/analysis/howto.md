@@ -174,7 +174,7 @@ explanation of the reason for the reorg.
 
 ### Writing an issues backlog
 
-Write an issues backlog. Edit `issues.md`.
+Write an issues backlog. Edit `issues-list.md`.
 
 The goal of writing an issues backlog is to offer project contributors the
 opportunity to make the recommended changes.

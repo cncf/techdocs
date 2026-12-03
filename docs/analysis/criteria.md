@@ -293,6 +293,8 @@ more information and context.
 - Is the website repository hosted in the same GitHub organization as the main
   project?
 - Is the website source hosted in an open source repository?
+- Is the website accessible with HTTPS?
+- Does HTTP access, if any, redirect to HTTPS?
 
 ### Usability, accessibility, and devices
 
