@@ -136,9 +136,9 @@ Things to keep in mind while doing the analysis:
 
 #### Common issues
 
-Many common issues in open-source software documentation because often content
-is written by software developers while they are writing the software, resulting
-in the following characteristics:
+Many common issues in open-source software documentation arise because often
+content is written by software developers while they are writing the software,
+resulting in the following characteristics:
 
 - Focuses around features, not users and use cases.
 - Explains technical concepts well, including architecture and design decisions.

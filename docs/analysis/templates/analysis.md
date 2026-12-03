@@ -16,11 +16,19 @@ project docs GitHub repo: _PROJECT-DOC-REPO_
 ## About this template
 
 To use this template:
+
 1. Create a copy of this file with the same `analysis.md` filename.
-1. Search and replace `_PROJECT_`, `_NAME_`, `_HANDLE_`, and the other project placeholders with their actual values in the front matter and throughout this document.
-1. For each analysis area in this document, such as Information Architecture, copy and paste the questions for the area from [criteria.md](../criteria.md). Then answer the questions. Do not include any questions that aren't in criteria.md. 
-1. Optionally follow the questions with comments about the area, such as strengths and weaknesses.
-1. Add comments for a section as indicated and provide ratings for areas in the ratings tables.
+1. Search and replace `_PROJECT_`, `_NAME_`, `_HANDLE_`, and the other project
+   placeholders with their actual values in the front matter and throughout this
+   document.
+1. For each analysis area in this document, such as Information Architecture,
+   copy and paste the questions for the area from [criteria.md](../criteria.md).
+   Then answer the questions. Do not include any questions that aren't in
+   criteria.md.
+1. Optionally follow the questions with comments about the area, such as
+   strengths and weaknesses.
+1. Add comments for a section as indicated and provide ratings for areas in the
+   ratings tables.
 
 For the full analysis procedure, see [Analysis how-to](../howto.md).
 
@@ -162,13 +170,13 @@ licensing issues.
 > Author's Note: Pick the CNCF maturity level of the project:
 
 _PROJECT_ is a **graduated** project of CNCF. This means that the project should
-have (_very high_) criteria standards for documentation.
+have _very high_ criteria standards for documentation.
 
-> Author's Note: or
+> or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should be _developing_ criteria professional-quality documentation alongside the
-project code.
+should have _very high_ standards for documentation and should be _developing_
+professional-quality documentation alongside the project code.
 
 | Criterion                  | [Rating (1-5)](#rating-values) |
 | -------------------------- | ------------------------------ |
@@ -267,13 +275,13 @@ We evaluate on the following:
 > Author's Note: Pick the CNCF maturity level of the project:
 
 _PROJECT_ is a **graduated** project of CNCF. This means that the project should
-have (_very high_) criteria standards for documentation.
+have _very high_ criteria standards for documentation.
 
-> Author's Note: or
+> or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should be _developing_ criteria professional-quality documentation alongside the
-project code.
+should have _very high_ standards for documentation and should be _developing_
+professional-quality documentation alongside the project code.
 
 | Criterion                                 | [Rating (1-5)](#rating-values) |
 | ----------------------------------------- | ------------------------------ |
@@ -357,18 +365,18 @@ We evaluate on the following:
 > Author's Note: Pick the CNCF maturity level of the project:
 
 _PROJECT_ is a **graduated** project of CNCF. This means that the project should
-have (_very high_) criteria standards for documentation.
+have _very high_ criteria standards for documentation.
 
-> Author's Note: or
+> or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should be _developing_ criteria professional-quality documentation alongside the
-project code.
+should have _very high_ standards for documentation and should be _developing_
+professional-quality documentation alongside the project code.
 
 | Criterion                             | [Rating (1-5)](#rating-values) |
 | ------------------------------------- | ------------------------------ |
 | Core website requirements             | [rating (1-5)]                 |
-| Usability, accessibility, and design  | [rating (1-5)]                 |
+| Usability, accessibility, and devices | [rating (1-5)]                 |
 | Branding and design                   | [rating (1-5)]                 |
 | Case studies and social proof         | [rating (1-5)]                 |
 | SEO, Analytics, and site-local search | [rating (1-5)]                 |
