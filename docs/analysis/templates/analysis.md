@@ -4,32 +4,25 @@ tags: [_PROJECT_]
 created: YYYY-MM-DD
 modified: YYYY-MM-DD
 toc_max_heading_level: 4
-author: _NAME_ (@_HANDLE_)
+author: _NAME_
+author GitHub handle: _HANDLE_
+project website: _PROJECT-WEBSITE_
+project docs main page: _PROJECT-DOC-URL_
+project docs GitHub repo: _PROJECT-DOC-REPO_
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
 
 ## About this template
 
-To use this template, use a copy of this file with the same `analysis.md`
-filename and search and replace the named placeholder IDs:
+To use this template:
+1. Create a copy of this file with the same `analysis.md` filename.
+1. Search and replace `_PROJECT_`, `_NAME_`, `_HANDLE_`, and the other project placeholders with their actual values in the front matter and throughout this document.
+1. For each analysis area in this document, such as Information Architecture, copy and paste the questions for the area from [criteria.md](../criteria.md). Then answer the questions. Do not include any questions that aren't in criteria.md. 
+1. Optionally follow the questions with comments about the area, such as strengths and weaknesses.
+1. Add comments for a section as indicated and provide ratings for areas in the ratings tables.
 
-| ID                   | Description                                         |
-| -------------------- | --------------------------------------------------- |
-| `_PROJECT_`          | Project name                                        |
-| `YYYY-MM-DD`         | Creation & modification dates of this document      |
-| `_NAME_`             | Author's, technical writer, name                    |
-| `@_HANDLE_`          | Author's GitHub handle                              |
-| `_PROJECT-WEBSITE_`  | Main Landing page of the project's website          |
-| `_PROJECT-DOC-URL_`  | Main page of the Project's documentation            |
-| `_PROJECT-DOC-REPO_` | GitHub repository where the project's documentation |
-
-For the analysis procedure, see [Analysis how-to](../howto.md).
-
-The criteria questions under each area heading are to be obtained from
-[criteria.md](../criteria.md). Copy and paste those questions into the
-`analysis.md` file based on this template, and then answer them. Do not add any
-criteria questions that are not in `criteria.md`.
+For the full analysis procedure, see [Analysis how-to](../howto.md).
 
 > Author's Note: Delete this "About this template" section after you have
 > customized this template for a specific project. Create the link to the
