@@ -34,12 +34,12 @@ then of three overall tasks:
    gaps with CNCF [criteria]. Write general recommendations to close the largest
    and most important identified issues.
 1. Write an issue backlog.
-1. Optionally write a implementation plan that decomposes recommendations to
+1. Optionally write an implementation plan that decomposes recommendations to
    specific improvement suggestions, such as the following:
 
-- Additions and revisions to the docs.
-- Reorganization and website infrastructure changes.
-- Any other work that will close or address issues.
+   - Additions and revisions to the docs.
+   - Reorganization and website infrastructure changes.
+   - Any other work that will close or address issues.
 
 Make suggestions specific without being overly constraining so that a
 contributor could solve the problem differently if they have a different
@@ -66,8 +66,8 @@ for
 1. For a new pull request, create a GitHub branch for your analysis.
 1. In the CNCF tech docs [analyses] directory, create a folder for the current
    year if needed.
-1. In the the directory for the current year, create a new directory with the
-   name of the project.
+1. In the directory for the current year, create a new directory with the name
+   of the project.
 1. Copy `analysis.md` and the other templates as needed from [templates].
 
 ### Writing the Analysis document
@@ -93,8 +93,7 @@ document. Record your findings in the project's
    Write comments to note the most important gaps and best-executed features of
    the documentation.
 
-1. Assign ratings to each criterion based on your comments and compliance with
-   the maturity level expectations in the rubric. The ratings are
+1. Assign ratings to each criterion based on your comments. The ratings are
    self-explanatory.
 1. Write recommendations. The template implies that you'll do this for every
    criterion; the "Recommendations" headings mirror the "Comments" headings.
