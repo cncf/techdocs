@@ -122,7 +122,7 @@ the same kind of review and approval processes as code.
   linting, and spell checking?
 - Does each documentation page give readers a way to send feedback, such as an
   "edit this page" link, a "file an issue" link, or a page rating?
-- Does each documentation pull request get a preview deployment of the site?
+- Does each documentation pull request include a preview deployment of the site?
 - Does the documented release process include steps for creating or updating
   documentation?
 - Does the project have a documentation style guide, either adopted or written
@@ -143,7 +143,7 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 #### Inclusive language questions
 
-- Are user-facing utility, endpoint, class, and feature names free of words that
+- Is the documentation text free of words that
   the Inclusive Naming Initiative (inclusivenaming.org) recommends against?
 - Is the documentation free of subjective difficulty words such as "simple",
   "easy", or "just"?
@@ -219,12 +219,12 @@ One of the CNCF’s core project values is open governance.
 
 #### Project governance documentation questions
 
-- Does the code of conduct explain how to report violations?
-- Is a code of conduct linked from the website?
 - Is the project's governance documented, for example in a GOVERNANCE.md file?
+- Is there a list of current maintainers, such as a MAINTAINERS or OWNERS file?
+- Is a code of conduct linked from the website?
+- Does the code of conduct explain how to report violations?
 - Is there a contributor ladder that explains how to become a reviewer or
   maintainer?
-- Is there a list of current maintainers, such as a MAINTAINERS or OWNERS file?
 - Is there a security policy, such as a SECURITY.md file, that explains how to
   report vulnerabilities?
 

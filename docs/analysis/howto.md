@@ -33,13 +33,12 @@ then of three overall tasks:
 1. Write the analysis document: evaluate the existing project documentation for
    gaps with CNCF [criteria]. Write general recommendations to close the largest
    and most important identified issues.
-1. Write an issue backlog.
 1. Optionally write an implementation plan that decomposes recommendations to
    specific improvement suggestions, such as the following:
-
    - Additions and revisions to the docs.
    - Reorganization and website infrastructure changes.
    - Any other work that will close or address issues.
+1. Write an issue backlog.
 
 Make suggestions specific without being overly constraining so that a
 contributor could solve the problem differently if they have a different
