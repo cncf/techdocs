@@ -258,6 +258,56 @@ describe('deploy-preview build wires branch/repo detection into the rewritten .c
   });
 });
 
+// The deploy-preview suite above only ever sets REPOSITORY_URL to its
+// `https://github.com/...` form. lib/getGitHubRepoUrl.ts's SSH-remote-URL
+// regex branch (`git@github.com:org/repo(.git)?`) is 100% unit-covered in
+// isolation (lib/getGitHubRepoUrl.test.mts) but no suite here ever set
+// REPOSITORY_URL to an SSH-form value in a real build, so a regression
+// confined to that branch (e.g. an `endsWith`/anchor typo in the SSH regex)
+// would pass every existing e2e assertion. This suite forces that input and
+// asserts the build still normalizes it to the equivalent `https://` URL in
+// the rewritten .csv link. Confirmed by temporarily replacing the SSH match
+// with `null`: the rewritten link then fell back to this repo's own
+// cncf/techdocs URL instead of the asserted example-org/example-repo one,
+// and this assertion failed as expected.
+describe('deploy-preview build normalizes an SSH-form REPOSITORY_URL to https', () => {
+  let outDir;
+
+  before(async () => {
+    outDir = await mkdtemp(path.join(tmpdir(), 'techdocs-e2e-ssh-'));
+    execFileSync('npx', ['docusaurus', 'build', '--out-dir', outDir], {
+      cwd: repoRoot,
+      env: {
+        ...process.env,
+        BUILD_ENV: 'deploy-preview',
+        DEPLOY_PRIME_URL: 'https://deploy-preview-1--cncf-techdocs.netlify.app',
+        // See the preview-build suite above for why these are cleared.
+        HEAD: '',
+        BRANCH: '',
+        GITHUB_HEAD_REF: '',
+        GITHUB_REF_NAME: 'e2e-ssh-branch',
+        REPOSITORY_URL: 'git@github.com:example-org/example-repo.git',
+      },
+      stdio: 'inherit',
+    });
+  });
+
+  after(async () => {
+    if (outDir) await rm(outDir, { recursive: true, force: true });
+  });
+
+  it('rewrites the .csv asset link to the https equivalent of the SSH remote', async () => {
+    const html = await readFile(
+      path.join(outDir, 'analyses/2023/backstage/index.html'),
+      'utf-8',
+    );
+    assert.match(
+      html,
+      /https:\/\/github\.com\/example-org\/example-repo\/blob\/e2e-ssh-branch\/analyses\/2023\/backstage\/backstage-doc-survey\.csv/,
+    );
+  });
+});
+
 // The deploy-preview suite above always has either an env var
 // (GITHUB_REF_NAME/REPOSITORY_URL) or a working `git` fallback available, so
 // `getCurrentBranch()`/`getGitHubRepoUrl()` always return a truthy value.
