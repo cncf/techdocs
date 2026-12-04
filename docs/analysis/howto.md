@@ -16,38 +16,40 @@ The goals of a CNCF technical documentation analysis are to:
 
 - Examine the current project technical documentation and website against the
   CNCF's analysis [criteria].
-- Compare the documentation against the current or proposed [project maturity
-  level].
 - Recommend a program of key documentation improvements with the largest return
   on investment. These improvements are documented as _recommendations_ in the
   analysis document, and expanded in a companion
   [implementation plan](./templates/implementation.md) and
   [issues list](./templates/issues-list.md).
 
+The criteria used in the analysis is applicable to projects of all [project
+maturity level].
+
 ## Doing a Tech Docs Analysis
 
 The tech docs analysis consists of some repository bookkeeping (prerequisites),
 then of three overall tasks:
 
-1. Write the analysis document: evaluate the existing project documentation with
-   respect to the [project maturity level] or proposed maturity level, if the
-   analysis is associated with a project upgrade request. Identify gaps with
-   CNCF [criteria]. Write general recommendations to close the largest and most
-   important identified issues.
-2. Write a implementation plan: decompose recommendations in to specific
-   improvement suggestions. These can be additions or revisions to the docs;
-   reorganization; website infrastructure changes; or any other work that will
-   close address issues. Make suggestions specific enough (for example, if you
-   propose reorganizing a section then provide an outline) without being overly
-   constraining so that a contributor could solve the problem differently if
-   they have a different solution. For example, make it clear that your proposed
-   outline is only one possible reorganization.
-3. Write an issue backlog.
+1. Write the analysis document: evaluate the existing project documentation for
+   gaps with CNCF [criteria]. Write general recommendations to close the largest
+   and most important identified issues.
+1. Optionally write an implementation plan that decomposes recommendations to
+   specific improvement suggestions, such as the following:
+   - Additions and revisions to the docs.
+   - Reorganization and website infrastructure changes.
+   - Any other work that will close or address issues.
+1. Write an issue backlog.
+
+Make suggestions specific without being overly constraining so that a
+contributor could solve the problem differently if they have a different
+solution. For example, if you propose reorganizing a section then provide an
+outline and make it clear that your proposed outline is only one possible
+reorganization.
 
 Finally, there are follow-up steps including:
 
-- Creating GitHub issues and a pull request
-- Getting approval from project maintainers
+- Creating GitHub issues and a pull request.
+- Getting approval from project maintainers.
 
 ### Prerequisites
 
@@ -60,14 +62,12 @@ Project analyses are kept in the
 for
 
 1. Clone the [CNCF tech docs repository](https://github.com/cncf/techdocs).
-2. Create a branch for the analysis.
-3. In the new branch, create a directory for the analysis in the CNCF tech docs
-   [analyses] directory. Name the directory `00NN-_PROJECT_`, where _NN_ is the
-   next index available in the directory (check for PRs as well, if someone else
-   is working on tech doc analyses), and where _PROJECT_ is a short but not
-   abbreviated project name. For example, for Kubernetes _PROJECT_ would be
-   _Kubernetes_, not _k8s_.
-4. Copy all the doc analysis [templates].
+1. For a new pull request, create a GitHub branch for your analysis.
+1. In the CNCF tech docs [analyses] directory, create a folder for the current
+   year if needed.
+1. In the directory for the current year, create a new directory with the name
+   of the project.
+1. Copy `analysis.md` and the other templates as needed from [templates].
 
 ### Writing the Analysis document
 
@@ -77,22 +77,24 @@ document. Record your findings in the project's
 
 1. Define the **scope** of the analysis. Edit "Scope of analysis" to reflect
    URLs and repositories included and excluded from the analysis.
-2. Review the in-scope URLs and repositories for compliance with the rubric
+1. Review the in-scope URLs and repositories for compliance with the rubric
    criteria. Note any gaps, as well as any areas that exceed criteria or are
-   exceptionally well executed. I find it easiest to do this separately for each
-   of the three areas of concern (project doc, contributor doc, website), making
-   a pass through the documentation once for each section (Information
-   architecture, New user content, Content maintainability, etc.). Don't worry
-   about a numerical score during this step; instead, note how the documentation
-   complies, or not, with each criterion with respect to the project maturity
-   level (or proposed maturity level, if the analysis is part of a petition for
-   upgrade). Write comments to note the most important gaps and best-executed
-   features of the documentation.
-3. Assign ratings to each criterion based on your comments and compliance with
-   the maturity level expectations in the rubric. The ratings are
-   self-explanatory. Keep in mind that "needs improvement" or "meets standards"
-   is with respect to the current (or proposed) maturity level.
-4. Write recommendations. The template implies that you'll do this for every
+   exceptionally well executed. The current structure spans three sections of
+   analysis:
+   - Project documentation
+   - Contributor documentation
+   - Website and infrastructure
+
+   Each section addresses its own areas of criterion, such as Information
+   architecture, New user content, and Content maintainability in the Project
+   documentation section.
+
+   Write comments to note the most important gaps and best-executed features of
+   the documentation.
+
+1. Assign ratings to each criterion based on your comments. The ratings are
+   self-explanatory.
+1. Write recommendations. The template implies that you'll do this for every
    criterion; the "Recommendations" headings mirror the "Comments" headings.
    However, if some alternative framework makes more sense, use that. For
    example, it might be that two or three of the product documentation criteria
@@ -132,20 +134,18 @@ Things to keep in mind while doing the analysis:
 
 #### Common issues
 
-Many common issues seem to come about because open-source software documentation
-is written by software developers while they are writing the software. This
-results in documentation that:
+Many common issues in open-source software documentation arise because often
+content is written by software developers while they are writing the software,
+resulting in the following characteristics:
 
-1. Is organized around features, not users and use cases.
-2. Explains technical concepts well, including architecture and design
-   decisions.
-3. Contains complete reference information for APIs, CLIs, and configuration
-   parameters.
-4. Has missing or incomplete user-oriented "how-to" explanations and operational
-   procedures.
+- Focuses around features, not users and use cases.
+- Explains technical concepts well, including architecture and design decisions.
+- Contains complete reference information for APIs, CLIs, and configuration
+  parameters.
+- Has missing or incomplete user-oriented "how-to" explanations and operational
+  procedures.
 
-You may or may not find the following issues in your analysis, but it's worth
-keeping them in mind:
+Keep the following concerns in mind that might need to be addressed:
 
 - Ambiguity around user roles.
 - Missing or unclear task-based documentation.
@@ -156,13 +156,14 @@ keeping them in mind:
 
 ### Writing the implementation plan
 
-Write the implementation plan. Edit the `_PROJECT_-implementation.md` file.
+If guidance is needed to perform the recommendations, write the implementation
+plan. Edit the `implementation.md` file. For small projects and where the
+recommendations are independent and time-bound, an implementation plan might not
+be necessary and you can move straight to writing the issue backlog.
 
 The gist of the implementation plan is to break down the recommendations in the
 analysis document. This is an intermediate stage between general recommendations
-and the issues backlog. For small projects and where the recommendations are
-independent and time-bound, an implementation plan might not be necessary and
-you can move straight to writing the backlog.
+and the issues backlog.
 
 If you do write an implementation plan, start with recommendations in the
 analysis document. Rewrite the recommendations, making them more specific, with
@@ -172,7 +173,7 @@ explanation of the reason for the reorg.
 
 ### Writing an issues backlog
 
-Write an issues backlog. Edit `_PROJECT_-issues.md`.
+Write an issues backlog. Edit `issues-list.md`.
 
 The goal of writing an issues backlog is to offer project contributors the
 opportunity to make the recommended changes.
@@ -182,7 +183,7 @@ into smaller issues. Each issue should be:
 
 - Independent. As much as possible, no issue should have another issue as a
   prerequisite. A contributor should be able to choose an issue, resolve it, and
-  close it without reference to any other issue.
+  close it without reference to any other issues.
 - Time-bound. A contributor should be able to complete an issue in a reasonably
   short time, say a few hours or a couple of days at most.
 
@@ -207,7 +208,7 @@ Tag project maintainers and CNCF documentation staff, and ask for comments.
 ### Getting contributor feedback
 
 If you haven't met with the project's maintainers yet, do so before you create
-the issues in GitHub. Ideally you'd like to have a Zoom meeting with any
+the issues in GitHub. Ideally you'd like to have an online meeting with any
 interested parties to get feedback on the analysis and implementation plan.
 
 ### Creating GitHub issues
