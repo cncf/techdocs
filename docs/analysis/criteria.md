@@ -7,15 +7,11 @@ We recommend reading the
 reviewing these criteria. The primer contains key definitions concepts that are
 referred to in the criteria.
 
-The criteria in this document are duplicated in the
-[analysis template](templates/analysis.md). Keep the two files in sync: don't
-add, remove, or reword a criterion here without making the same change in the
-This document is the document of record for the analysis criteria.
-The criteria in this document are to be copied into the
-[analysis template](templates/analysis.md) when a new analysis is
-generated, and evaluated there. In this way, criteria can change but
-each analysis is performed with the latest official criteria at the time
-of writing. 
+This document is the document of record for the analysis criteria. The criteria
+in this document are to be copied into the
+[analysis template](templates/analysis.md) when a new analysis is generated, and
+evaluated there. In this way, criteria can change but each analysis is performed
+with the latest official criteria at the time of writing.
 
 ## Project documentation
 
@@ -99,8 +95,8 @@ become large maintenance burdens if you don’t plan for them.
 - Are diagrams either text-based, such as Mermaid, or stored with their editable
   source files?
 - Does the default documentation match the current release of the project?
-- Can readers select the documentation version that matches a supported release they
-  use?
+- Can readers select the documentation version that matches a supported release
+  they use?
 - Does the site directory structure support localization, for example with one
   content folder per language?
 - Is release-specific information documented in release notes?
