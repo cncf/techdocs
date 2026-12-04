@@ -66,9 +66,9 @@ This document was written to analyze the current state of _PROJECT_
 documentation. It aims to provide project leaders with an informed understanding
 of potential problems in current project documentation. Optionally, a second
 [implementation](implementation.md) document, outlines an actionable plan for
-improvement and a third document is an [issues list](issues-list.md) 
-to be added to the project documentation repository. These issues can be taken
-up by contributors to improve the documentation.
+improvement and a third document is an [issues list](issues-list.md) to be added
+to the project documentation repository. These issues can be taken up by
+contributors to improve the documentation.
 
 This document:
 
