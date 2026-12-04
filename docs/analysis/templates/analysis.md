@@ -175,7 +175,7 @@ have _very high_ standards for documentation.
 > or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should be _developing_ professional-quality, criteria-based, documentation
+should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
 | Criterion                  | [Rating (1-5)](#rating-values) |
@@ -280,7 +280,7 @@ have _very high_ standards for documentation.
 > or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should be _developing_ professional-quality, criteria-based, documentation
+should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
 | Criterion                                 | [Rating (1-5)](#rating-values) |
@@ -370,7 +370,7 @@ have _very high_ standards for documentation.
 > or use:
 
 _PROJECT_ is an **incubating** project of CNCF. This means that the project
-should be _developing_ professional-quality, criteria-based, documentation
+should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
 | Criterion                             | [Rating (1-5)](#rating-values) |
