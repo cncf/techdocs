@@ -143,8 +143,8 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 #### Inclusive language questions
 
-- Is the documentation text free of words that
-  the Inclusive Naming Initiative (inclusivenaming.org) recommends against?
+- Is the documentation text free of words that the Inclusive Naming Initiative
+  (inclusivenaming.org) recommends against?
 - Is the documentation free of subjective difficulty words such as "simple",
   "easy", or "just"?
 
