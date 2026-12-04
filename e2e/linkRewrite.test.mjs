@@ -260,13 +260,13 @@ describe('deploy-preview build wires branch/repo detection into the rewritten .c
 
 // The deploy-preview suite above only ever sets REPOSITORY_URL to its
 // `https://github.com/...` form. lib/getGitHubRepoUrl.ts's SSH-remote-URL
-// regex branch (`git@github.com:org/repo(.git)?`) is 100% unit-covered in
-// isolation (lib/getGitHubRepoUrl.test.mts) but no suite here ever set
-// REPOSITORY_URL to an SSH-form value in a real build, so a regression
-// confined to that branch (e.g. an `endsWith`/anchor typo in the SSH regex)
-// would pass every existing e2e assertion. This suite forces that input and
-// asserts the build still normalizes it to the equivalent `https://` URL in
-// the rewritten .csv link. Confirmed by temporarily replacing the SSH match
+// regex branch (`git@github.com:org/repo(.git)?`) is already unit-covered in
+// isolation (lib/getGitHubRepoUrl.test.mts), but no suite here ever set
+// REPOSITORY_URL to an SSH-form value in a real build, so the path from
+// REPOSITORY_URL through getBuildContext() to the rewritten .csv link was
+// untested for that form. This suite forces that input and asserts the
+// build still normalizes it to the equivalent `https://` URL in the
+// rewritten .csv link. Confirmed by temporarily replacing the SSH match
 // with `null`: the rewritten link then fell back to this repo's own
 // cncf/techdocs URL instead of the asserted example-org/example-repo one,
 // and this assertion failed as expected.
