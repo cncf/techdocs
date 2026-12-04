@@ -98,9 +98,9 @@ become large maintenance burdens if you don’t plan for them.
 
 - Are diagrams either text-based, such as Mermaid, or stored with their editable
   source files?
-- Can readers select the documentation version that matches the release they
+- Does the default documentation match the current release of the project?
+- Can readers select the documentation version that matches a supported release they
   use?
-- Does the documentation match the current release of the project?
 - Does the site directory structure support localization, for example with one
   content folder per language?
 - Is release-specific information documented in release notes?
