@@ -1,7 +1,6 @@
 ---
 title: Implementing Dragonfly Doc Improvements
 tags: [Dragonfly]
-cSpell:ignore: dragonflyoss dfget linkedin gtag
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
