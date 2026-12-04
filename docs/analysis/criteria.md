@@ -10,7 +10,12 @@ referred to in the criteria.
 The criteria in this document are duplicated in the
 [analysis template](templates/analysis.md). Keep the two files in sync: don't
 add, remove, or reword a criterion here without making the same change in the
-template, and vice versa.
+This document is the document of record for the analysis criteria.
+The criteria in this document are to be copied into the
+[analysis template](templates/analysis.md) when a new analysis is
+generated, and evaluated there. In this way, criteria can change but
+each analysis is performed with the latest official criteria at the time
+of writing. 
 
 ## Project documentation
 
