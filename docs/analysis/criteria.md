@@ -123,7 +123,7 @@ the same kind of review and approval processes as code.
 #### Content creation processes questions
 
 - Do documentation pull requests run automated checks, such as link checking,
-  linting, or spell checking?
+  linting, and spell checking?
 - Does each documentation page give readers a way to send feedback, such as an
   "edit this page" link, a "file an issue" link, or a page rating?
 - Does each documentation pull request get a preview deployment of the site?
