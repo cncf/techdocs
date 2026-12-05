@@ -475,14 +475,14 @@ have [_very high_][criteria] standards for documentation.
 | ------------------------------------------- | -------------- |
 | Single-source for all files                 | 5              |
 | Meets min website req. (for maturity level) | 3              |
-| Usability, accessibility, and design        | 2              |
+| Usability, accessibility, and design        | Not assessed   |
 | Branding and design                         | 4              |
 | Case studies & social proof                 | 4              |
 | SEO, Analytics, and site-local search       | 4              |
 | Maintenance planning                        | 4              |
 | AI agent readiness                          | 2              |
-| A11y plan & implementation                  | 2              |
-| Mobile-first plan & impl.                   | 2              |
+| A11y plan & implementation                  | Not assessed   |
+| Mobile-first plan & impl.                   | Not assessed   |
 | HTTPS access & HTTP redirect                | 5              |
 | Google Analytics 4 for production only      | 2              |
 | Indexing allowed for production server only | 5              |
@@ -518,6 +518,12 @@ have [_very high_][criteria] standards for documentation.
 
 #### Usability, accessibility and devices
 
+- **Not assessed.** No automated accessibility or mobile-viewport scan (e.g.
+  axe-core, Lighthouse) was run or supplied for this analysis, and the criteria
+  require a scan-backed rating, not a manual spot check. Per the Hive Commons
+  precedent (`analyses/2026/hivecommons/analysis.md`), Usability, accessibility,
+  and design, A11y plan & implementation, and Mobile-first plan & impl. are
+  rated "Not assessed" rather than given an unsupported numeric score.
 - There is an **open, unattended bug**,
   [dragonflyoss/d7y.io#427 "site is not responsive on mobile devices"](https://github.com/dragonflyoss/d7y.io/issues/427).
   It was opened by an external contributor (author association `NONE`) on
@@ -535,8 +541,9 @@ have [_very high_][criteria] standards for documentation.
   have the uninformative `alt="button logo"`; and the Docusaurus color-mode
   switch is disabled (`disableSwitch: true` in `docusaurus.config.js`).
   Individual docs pages are cleaner (one `<h1>`). These are recorded here as
-  findings rather than left as an unsupported rating, and are seeded into issue
-  02 below.
+  findings in support of the "Not assessed" rating and the #427 bug, and are
+  seeded into issue 02 below; if a formal scan is run in a follow-up pass, its
+  results should be recorded here and the rating revised accordingly.
 
 #### Branding and design
 
@@ -700,6 +707,10 @@ The numeric rating values used in this document are as follows
 3. Meets standards
 4. Meets or exceeds standards
 5. Exemplary
+
+"Not assessed" (used in place of a number above) means no scan, tool run, or
+other evidence sufficient to support a numeric rating was performed for that
+criterion, per the `analyses/2026/hivecommons/analysis.md` precedent.
 
 [criteria]: ../../../docs/analysis/criteria.md
 [implementation]: ./implementation.md
