@@ -312,6 +312,99 @@ describe('deploy-preview build falls back to repo/main when branch and remote de
   });
 });
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeGitHubRemote(remoteUrl) {
+  const ssh = remoteUrl.match(/^git@github\.com:([^/]+\/[^/]+?)(?:\.git)?$/);
+  if (ssh) return `https://github.com/${ssh[1]}`;
+  const https = remoteUrl.match(
+    /^https:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/,
+  );
+  if (https) return `https://github.com/${https[1]}`;
+  return undefined;
+}
+
+// `getCurrentBranch()`'s and `getGitHubRepoUrl()`'s *successful* `git`
+// fallbacks (returning a real branch/remote instead of `undefined`) are
+// 100% unit-covered in isolation (lib/getCurrentBranch.test.mts: "falls
+// back to `git branch --show-current`"; lib/getGitHubRepoUrl.test.mts:
+// "falls back to the git remote when REPOSITORY_URL is unset"), but every
+// e2e deploy-preview build above either supplies every env var explicitly
+// or forces both `git` fallbacks to fail via a broken GIT_DIR/GIT_WORK_TREE.
+// Neither exercises the real build wiring a *successful* `git`-detected
+// branch/remote into the rewritten .csv link. This suite clears every env
+// var those helpers check but leaves this checkout's real `.git` metadata
+// intact, so the genuine `git branch --show-current`/`git remote get-url
+// origin` calls succeed and their output must flow through getBuildContext()
+// into the build output. The expectation is computed the same way (instead
+// of hard-coded to `main`/`cncf/techdocs`) so this passes whether it runs in
+// this repo's own CI (detached HEAD) or a contributor's branch checkout.
+describe('deploy-preview build wires a real git-detected branch/repo into the rewritten .csv link', () => {
+  let outDir;
+  let expectedBranch;
+  let expectedRepo;
+
+  before(async () => {
+    try {
+      const branch = execFileSync('git', ['branch', '--show-current'], {
+        cwd: repoRoot,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      expectedBranch = branch || 'main';
+    } catch {
+      expectedBranch = 'main';
+    }
+
+    try {
+      const remote = execFileSync('git', ['remote', 'get-url', 'origin'], {
+        cwd: repoRoot,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      expectedRepo =
+        normalizeGitHubRemote(remote) ?? 'https://github.com/cncf/techdocs';
+    } catch {
+      expectedRepo = 'https://github.com/cncf/techdocs';
+    }
+
+    outDir = await mkdtemp(
+      path.join(tmpdir(), 'techdocs-e2e-preview-real-git-'),
+    );
+    execFileSync('npx', ['docusaurus', 'build', '--out-dir', outDir], {
+      cwd: repoRoot,
+      env: {
+        ...process.env,
+        BUILD_ENV: 'deploy-preview',
+        DEPLOY_PRIME_URL: 'https://deploy-preview-1--cncf-techdocs.netlify.app',
+        HEAD: '',
+        BRANCH: '',
+        GITHUB_HEAD_REF: '',
+        GITHUB_REF_NAME: '',
+        REPOSITORY_URL: '',
+      },
+      stdio: 'inherit',
+    });
+  });
+
+  after(async () => {
+    if (outDir) await rm(outDir, { recursive: true, force: true });
+  });
+
+  it('rewrites the .csv asset link using the real git-detected branch and repo', async () => {
+    const html = await readFile(
+      path.join(outDir, 'analyses/2023/backstage/index.html'),
+      'utf-8',
+    );
+    const expected = new RegExp(
+      `${escapeRegExp(expectedRepo)}/blob/${escapeRegExp(expectedBranch)}/analyses/2023/backstage/backstage-doc-survey\\.csv`,
+    );
+    assert.match(html, expected);
+  });
+});
+
 // `lib/remarkRewriteLinks/index.test.mts` unit-tests the `.mdx`-specific
 // stripping branches in isolation ("maps (../)+docs/.../foo.mdx to
 // /docs/.../foo/" and "strips .mdx from site-absolute /docs/.../foo.mdx"),
