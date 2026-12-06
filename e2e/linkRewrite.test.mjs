@@ -51,6 +51,24 @@ describe('production build applies the link-rewrite plugins end-to-end', () => {
     assert.match(html, /href="\/docs\/analysis\/criteria\/"/);
   });
 
+  // `lib/remarkRewriteLinks/index.test.mts` unit-tests the "preserves
+  // #fragment after the rewritten path" branch (a cross-plugin `.md` link
+  // whose destination also carries a URL fragment) in isolation, but no e2e
+  // assertion had exercised it against a real build: the cross-plugin
+  // assertion above only checks a fragment-less link elsewhere on the same
+  // page. keda/analysis.md's "Website guidelines" table cell links to
+  // `../../docs/analysis/criteria.md#website`, so a regression confined to
+  // the fragment-suffix branch (e.g. one that dropped the suffix while
+  // stripping `.md`) would pass every existing e2e assertion while still
+  // shipping a broken in-page anchor.
+  it('preserves the #fragment on a cross-plugin analyses -> docs .md link', async () => {
+    const html = await readFile(
+      path.join(outDir, 'analyses/2024/keda/analysis/index.html'),
+      'utf-8',
+    );
+    assert.match(html, /href="\/docs\/analysis\/criteria\/#website"/);
+  });
+
   // `lib/remarkRewriteLinks/index.test.mts` unit-tests the "bare
   // extensionless cross-plugin link with no sub-path" branch (no `.md`
   // extension, visited as a `definition` node) in isolation. The existing
