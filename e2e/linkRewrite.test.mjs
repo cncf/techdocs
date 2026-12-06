@@ -393,7 +393,16 @@ describe('deploy-preview build wires a real git-detected branch/repo into the re
     if (outDir) await rm(outDir, { recursive: true, force: true });
   });
 
-  it('rewrites the .csv asset link using the real git-detected branch and repo', async () => {
+  it('rewrites the .csv asset link using the real git-detected branch and repo', async (t) => {
+    if (
+      expectedBranch === 'main' &&
+      expectedRepo === 'https://github.com/cncf/techdocs'
+    ) {
+      t.skip(
+        'checkout matches the main/cncf-techdocs fallback; git detection is not distinguishable here',
+      );
+      return;
+    }
     const html = await readFile(
       path.join(outDir, 'analyses/2023/backstage/index.html'),
       'utf-8',
