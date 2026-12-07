@@ -19,13 +19,12 @@ To use this template:
 
 1. Create a copy of this file with the same `analysis.md` filename.
 1. Search and replace `_PROJECT_`, `_NAME_`, `_HANDLE_`, and the other project
-   placeholders with their actual values in the front matter and throughout this
+   placeholders with their actual values in the frontmatter and throughout this
    document.
 1. Respond to suggestions and text variables shown between square brackets (but
    is not link text).
 1. For each analysis area in this document (such as Information Architecture)
-   copy and paste the questions for the area from
-   [criteria.md](../criteria.md)  
+   copy and paste the questions for the area from [criteria.md](../criteria.md)
    to follow the introduction "We evaluate on the following:". Format the
    questions as a bulleted list with their answers as indented paragraphs.
 1. Optionally follow the questions with comments about the area, such as
