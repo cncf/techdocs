@@ -1,5 +1,5 @@
 ---
-title: [_PROJECT_] Documentation Analysis
+title: _PROJECT_ Documentation Analysis
 tags: [_PROJECT_]
 created: YYYY-MM-DD
 modified: YYYY-MM-DD
