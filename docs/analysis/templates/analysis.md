@@ -1,6 +1,6 @@
 ---
-title: _PROJECT_ Documentation Analysis
-tags: _PROJECT_
+title: [_PROJECT_] Documentation Analysis
+tags: [_PROJECT_]
 created: YYYY-MM-DD
 modified: YYYY-MM-DD
 toc_max_heading_level: 4
@@ -24,9 +24,9 @@ To use this template:
 1. Replace variable text with text applicable to the project, as identified by
    content between square brackets that is not link text.
 1. For each analysis area in this document, such as Information Architecture,
-   copy and paste the questions for the area from [criteria.md](../criteria.md). Format the questions as a bulleted list that follows the introduction "We evaluate on the following:".
-   Then answer the questions. Do not include any questions that are not in
-   criteria.md.
+   copy and paste the questions for the area from [criteria.md](../criteria.md)
+   after the introduction "We evaluate on the following:". Format the questions
+   as a bulleted list with the answers as indented paragraphs.
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
 1. Add comments for a section as indicated and provide ratings for areas in the
