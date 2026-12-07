@@ -1,6 +1,6 @@
 ---
 title: _PROJECT_ Documentation Analysis
-tags: [_PROJECT_]
+tags: _PROJECT_
 created: YYYY-MM-DD
 modified: YYYY-MM-DD
 toc_max_heading_level: 4
@@ -21,9 +21,11 @@ To use this template:
 1. Search and replace `_PROJECT_`, `_NAME_`, `_HANDLE_`, and the other project
    placeholders with their actual values in the front matter and throughout this
    document.
+1. Replace variable text with text applicable to the project, as identified by
+   content between square brackets that is not link text.
 1. For each analysis area in this document, such as Information Architecture,
-   copy and paste the questions for the area from [criteria.md](../criteria.md).
-   Then answer the questions. Do not include any questions that aren't in
+   copy and paste the questions for the area from [criteria.md](../criteria.md). Format the questions as a bulleted list that follows the introduction "We evaluate on the following:".
+   Then answer the questions. Do not include any questions that are not in
    criteria.md.
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
@@ -39,9 +41,9 @@ For the full analysis procedure, see [Analysis how-to](../howto.md).
 ## Introduction
 
 This document is an analysis of the effectiveness and completeness of the
-[_PROJECT_] open source software (OSS) project's documentation and website. It
-is funded by the CNCF Foundation as part of its overall effort to incubate,
-grow, and graduate open source cloud native software projects.
+_PROJECT_ open source software (OSS) project's documentation and website. It is
+funded by the CNCF Foundation as part of its overall effort to incubate, grow,
+and graduate open source cloud native software projects.
 
 According to CNCF best practices guidelines, effective documentation is a
 prerequisite for program graduation. The documentation analysis is the first
@@ -93,13 +95,14 @@ platform, other]. The site's code is stored on the _PROJECT_ GitHub repo.
 - Website: _PROJECT-WEBSITE_
 - Documentation: _PROJECT-DOC-URL_
 - Website repo: _PROJECT-DOC-REPO_
-- _[Other; might include a demo server, governance site, or other relevant
-  repositories]_
+
+> Author's Note: Include any other sources, such as a demo server, governance
+> site, or other related repositories.
 
 #### Out of scope
 
-- Other _PROJECT_ repos: _[In general, do not include sub-projects or related
-  "ecosystem" projects]_
+- Other _PROJECT_ repos: [In general, do not include sub-projects or related
+  "ecosystem" projects]
 
 ### How this document is organized
 
@@ -128,11 +131,12 @@ Each section begins with summary ratings based on a rubric with appropriate
 > repo. Remove the sentences about the implementation doc if you didn't write
 > one.
 
-An optional accompanying [implementation] document breaks the recommendations
-down into concrete actions that can be implemented by project contributors. Its
-focus is on drilling down to specific, achievable work that can be completed in
-constrained blocks of time. Ultimately, the implementation items are decomposed
-into a series of issues and entered on GitHub `PROJECT-DOC-WEBSITE/issues`.
+An optional accompanying [implementation](implementation.md) document breaks the
+recommendations down into concrete actions that can be implemented by project
+contributors. Its focus is on drilling down to specific, achievable work that
+can be completed in constrained blocks of time. Ultimately, the implementation
+items are decomposed into a series of issues and entered on GitHub
+`PROJECT-DOC-WEBSITE/issues`.
 
 ### How to use this document
 
@@ -203,10 +207,10 @@ documentation.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#information-architecture-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#information-architecture-questions) from
+> criteria.md and answer them. Follow with any general comments about the area
+> which can include strengths and weaknesses.
 
 #### New user content
 
@@ -215,10 +219,10 @@ specifically for them.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#new-user-content-questions). Follow with
-> any general comments about the area which can include strengths and
-> weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#new-user-content-questions) from
+> criteria.md and answer them. Follow with any general comments about the area
+> which can include strengths and weaknesses.
 
 #### Content maintainability & site mechanics
 
@@ -227,10 +231,10 @@ become large maintenance burdens, particularly if you don’t plan for them.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#content-maintainability-and-site-mechanics-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#content-maintainability-and-site-mechanics-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Content creation processes
 
@@ -239,10 +243,10 @@ requires the same kind of review and approval processes as code.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#content-creation-processes-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#content-creation-processes-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Inclusive language
 
@@ -250,10 +254,10 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#inclusive-language-questions). Follow
-> with any general comments about the area which can include strengths and
-> weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#inclusive-language-questions) from
+> criteria.md and answer them. Follow with any general comments about the area
+> which can include strengths and weaknesses.
 
 ### Recommendations
 
@@ -309,19 +313,19 @@ to reach you.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#communication-methods-documented-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#communication-methods-documented-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Beginner friendly issue backlog
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#beginner-friendly-issue-backlog-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#beginner-friendly-issue-backlog-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### New contributor getting started content
 
@@ -331,10 +335,10 @@ in easily?
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#new-contributor-getting-started-content-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#new-contributor-getting-started-content-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Project governance documentation
 
@@ -342,10 +346,10 @@ One of the CNCF’s core project values is open governance.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#project-governance-documentation-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#project-governance-documentation-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 ### Recommendations
 
@@ -419,10 +423,10 @@ applicable to all maturity levels.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#core-website-requirements-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#core-website-requirements-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Usability, accessibility and devices
 
@@ -439,10 +443,10 @@ It is up to each project to set their own guidelines.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#usability-accessibility-and-devices-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#usability-accessibility-and-devices-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Branding and design
 
@@ -451,10 +455,10 @@ this is branding and marketing.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#branding-and-design-questions). Follow
-> with any general comments about the area which can include strengths and
-> weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#branding-and-design-questions) from
+> criteria.md and answer them. Follow with any general comments about the area
+> which can include strengths and weaknesses.
 
 #### Case studies and social proof
 
@@ -463,10 +467,10 @@ organizations using it.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#case-studies-and-social-proof-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#case-studies-and-social-proof-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### SEO, Analytics and site-local search
 
@@ -476,10 +480,10 @@ while optional, can offer the readers a site-focused search results.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#seo-analytics-and-site-local-search-questions).
-> Follow with any general comments about the area which can include strengths
-> and weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#seo-analytics-and-site-local-search-questions)
+> from criteria.md and answer them. Follow with any general comments about the
+> area which can include strengths and weaknesses.
 
 #### Maintenance planning
 
@@ -488,10 +492,10 @@ project maintainers aren’t web developers.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#maintenance-planning-questions). Follow
-> with any general comments about the area which can include strengths and
-> weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#maintenance-planning-questions) from
+> criteria.md and answer them. Follow with any general comments about the area
+> which can include strengths and weaknesses.
 
 #### AI Agent Readiness
 
@@ -506,10 +510,10 @@ portable, and easier to maintain.
 
 We evaluate on the following:
 
-> Author's Note: Copy evaluation questions from criteria.md and answer them.
-> [evaluation questions](../criteria.md#ai-agent-readiness-questions). Follow
-> with any general comments about the area which can include strengths and
-> weaknesses.
+> Author's Note: Copy the
+> [evaluation questions](../criteria.md#ai-agent-readiness-questions) from
+> criteria.md and answer them. Follow with any general comments about the area
+> which can include strengths and weaknesses.
 
 ### Recommendations
 
