@@ -68,6 +68,11 @@ for
 1. In the directory for the current year, create a new directory with the name
    of the project.
 1. Copy `analysis.md` and the other templates as needed from [templates].
+1. In the copied `analysis.md`, update links to shared documents for its new
+   location: change `../criteria.md` to `../../../docs/analysis/criteria.md`,
+   `../howto.md` to `../../../docs/analysis/howto.md`, and
+   `../../website-guidelines-checklist.md` to
+   `../../../docs/website-guidelines-checklist.md`.
 
 ### Writing the Analysis document
 
