@@ -455,3 +455,54 @@ describe('production build leaves a bare query-string link destination untouched
     assert.match(html, /<a class="" href="\/\?view=raw">raw view<\/a>/);
   });
 });
+
+// `lib/docusaurusConfigPreprocessor.test.mts` unit-tests
+// `markdown.preprocessor`'s reference-style-link-definition branch
+// (`[docs][1]` resolved through a separate `[1]: /docs/foo.md` line) in
+// isolation, by calling the preprocessor function directly. No suite had
+// exercised that branch through the real build: the preprocessor only runs
+// on the root README.md (docusaurus.config.ts:44), and the current
+// README.md only contains inline `[text](/docs/foo.md)`-style links (see
+// the "strips .md from a site-absolute /docs link imported from README.md"
+// assertion above), never a reference-style `]: /docs/...md` definition. A
+// regression confined to the reference-style half of the preprocessor's
+// regex (e.g. narrowing it to only match `](` and drop the `]:` branch)
+// would pass every existing unit and e2e assertion. This suite temporarily
+// appends a reference-style link to the real README.md so the genuine
+// build's preprocessor and src/pages/index.mdx import exercise that branch,
+// restoring the original file content afterward so no content change
+// survives the test run.
+describe('production build rewrites a reference-style README.md link end-to-end', () => {
+  const readmePath = path.join(repoRoot, 'README.md');
+  let originalReadme;
+  let outDir;
+
+  before(async () => {
+    originalReadme = await readFile(readmePath, 'utf-8');
+    await writeFile(
+      readmePath,
+      `${originalReadme}\nSee [the assistance program][e2e-ref] for details.\n\n[e2e-ref]: /docs/assistance.md\n`,
+    );
+    outDir = await mkdtemp(path.join(tmpdir(), 'techdocs-e2e-readme-ref-'));
+    execFileSync('npx', ['docusaurus', 'build', '--out-dir', outDir], {
+      cwd: repoRoot,
+      env: { ...process.env, BUILD_ENV: 'dev', DEPLOY_PRIME_URL: '' },
+      stdio: 'inherit',
+    });
+  });
+
+  after(async () => {
+    if (originalReadme !== undefined) {
+      await writeFile(readmePath, originalReadme);
+    }
+    if (outDir) await rm(outDir, { recursive: true, force: true });
+  });
+
+  it('strips .md from a reference-style README.md link definition', async () => {
+    const html = await readFile(path.join(outDir, 'index.html'), 'utf-8');
+    assert.match(
+      html,
+      /href="\/docs\/assistance\/">the assistance program<\/a>/,
+    );
+  });
+});
