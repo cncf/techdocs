@@ -2,7 +2,7 @@
 title: Dragonfly Documentation Analysis
 tags: [Dragonfly]
 created: 2026-12-01
-modified: 2026-12-02
+modified: 2026-12-07
 toc_max_heading_level: 4
 author: Quality Hive (@hivecommons-hive)
 ---
@@ -433,7 +433,17 @@ have [_very high_][criteria] standards for documentation.
 
 - Governance is clearly documented via a pointer from `GOVERNANCE.md` in the
   code repo to `dragonflyoss/community`'s `GOVERNANCE.md`, consistent with other
-  graduated CNCF projects that centralize governance docs.
+  graduated CNCF projects that centralize governance docs. The code repo also
+  has `MAINTAINERS.md` and `OWNERS.md` (current maintainer list), `SECURITY.md`
+  (vulnerability-reporting policy), and `CODE_OF_CONDUCT.md` (pointing to the
+  CNCF Code of Conduct, which documents how to report violations); the shared
+  `dragonflyoss/community` repo additionally has `COMMUNITY_LADDER.md`,
+  satisfying the contributor-ladder requirement.
+- Gap: none of these governance documents (code of conduct, governance, security
+  policy, maintainers list) are linked from the `d7y.io` website itself; they
+  exist only in the code and community repos. The homepage's "Join the
+  Community" links go to Slack, GitHub, Issues, and Discussions, but not to the
+  code of conduct or governance docs.
 
 ### Recommendations
 
@@ -464,57 +474,55 @@ have [_very high_][criteria] standards for documentation.
 
 #### Project governance documentation
 
-- No changes recommended.
+- Add a "Community" or "Governance" link in the website footer (alongside the
+  existing "Join the Community" links) pointing to the code of conduct,
+  governance, security policy, and maintainers documents, so these are
+  discoverable from the website rather than only from the code and community
+  repos.
 
 ## Website and infrastructure
 
 Dragonfly is a **graduated** project of CNCF. This means that the project should
 have [_very high_][criteria] standards for documentation.
 
-| Criterion                                   | [Rating (1-5)] |
-| ------------------------------------------- | -------------- |
-| Single-source for all files                 | 5              |
-| Meets min website req. (for maturity level) | 3              |
-| Usability, accessibility, and design        | Not assessed   |
-| Branding and design                         | 4              |
-| Case studies & social proof                 | 4              |
-| SEO, Analytics, and site-local search       | 4              |
-| Maintenance planning                        | 4              |
-| AI agent readiness                          | 2              |
-| A11y plan & implementation                  | Not assessed   |
-| Mobile-first plan & impl.                   | Not assessed   |
-| HTTPS access & HTTP redirect                | 5              |
-| Google Analytics 4 for production only      | 2              |
-| Indexing allowed for production server only | 5              |
-| Intra-site / local search                   | 5              |
-| Account custodians are documented           | 2              |
+| Criterion                             | [Rating (1-5)] |
+| ------------------------------------- | -------------- |
+| Core website requirements             | 3              |
+| Usability, accessibility, and devices | Not assessed   |
+| Branding and design                   | 4              |
+| Case studies and social proof         | 4              |
+| SEO, Analytics, and site-local search | 3              |
+| Maintenance planning                  | 4              |
+| AI agent readiness                    | 2              |
 
 ### Comments
 
-#### Single-source requirement
+#### Core website requirements
 
 - All website and documentation source files live in the single
   `dragonflyoss/d7y.io` repository (Docusaurus content, sidebars, theme, static
-  assets). No evidence of a second, mirrored source of truth.
-
-#### Minimal website requirements
-
-- As a graduated project, Dragonfly should have fully addressed the needs of key
-  stakeholders and closed out prior docs-assessment follow-ups. This is the
-  first formal CNCF tech docs analysis on record for Dragonfly (this issue,
-  #335), so there is no prior assessment to have followed up on; the findings in
-  this document establish the baseline.
+  assets); the single-source requirement is met, with no evidence of a second,
+  mirrored source of truth.
+- The website repository is hosted in the same GitHub organization
+  (`dragonflyoss`) as the main code repository, is itself open source, and
+  contains a `LICENSE` file at its root.
+- DCO is enforced on documentation pull requests.
+- The footer carries "Copyright Dragonfly a Series of LF Projects, LLC" and
+  links to `lfprojects.org/policies` for terms of use and trademark policy,
+  satisfying the copyright-notice and trademark-guidelines requirements. The
+  homepage states the project is "hosted by the Cloud Native Computing
+  Foundation (CNCF) as a Graduated Project," satisfying the CNCF-affiliation
+  statement requirement.
+- The site is free of enterprise-support-lead capture forms and does not list
+  support companies, so the alphabetization/vetting questions for such a list
+  are not applicable.
+- The homepage does not display the **CNCF logo**; only the project's own
+  "dragonfly" logo appears in the header and footer. This is a gap against the
+  "CNCF logo displayed near the bottom of the project homepage" requirement.
 - Project documentation is hosted directly on the website (not an external
-  link-out), satisfying the hosting requirement.
-- Checked against the applicable items of the
-  [CNCF website guidelines checklist](https://github.com/cncf/techdocs/blob/main/docs/website-guidelines-checklist.md):
-  the footer carries "Copyright Dragonfly a Series of LF Projects, LLC" and
-  links to `lfprojects.org/policies` (copyright and trademark items pass); the
-  homepage states the project is hosted by CNCF as a Graduated Project; DCO
-  passes on docs PRs. Gaps: the `dragonflyoss/d7y.io` repo root has no
-  `CODE_OF_CONDUCT.md` or `CONTRIBUTING.md`, and the Incubating-level
-  "stakeholders and personas identified" item fails, per this analysis's own
-  finding that no user personas/roles are defined anywhere in the docs.
+  link-out).
+- The site is served over HTTPS, and plain HTTP requests redirect (301) to
+  HTTPS.
 
 #### Usability, accessibility and devices
 
@@ -578,6 +586,12 @@ have [_very high_][criteria] standards for documentation.
   `curl -sI https://deploy-preview-481--d7y.netlify.app/`), and every page
   carries a canonical link back to `https://d7y.io`. Production has no
   `robots.txt` (404), which is fine for a site that wants everything indexed.
+- Account custodians: the site/docs stack has several third-party accounts in
+  active use: the Algolia DocSearch application (`appId: 50KU9JDRGZ`), the GA4
+  property (`G-TZ94NZD7TN`), the Netlify project (`d7y`), and the Scarf
+  analytics pixel. No documentation was found anywhere in `dragonflyoss/d7y.io`,
+  `dragonflyoss/dragonfly`, or `dragonflyoss/community` naming who administers
+  these accounts or how access is transferred if a maintainer leaves.
 
 #### Maintenance planning
 
@@ -605,37 +619,13 @@ have [_very high_][criteria] standards for documentation.
   readability, but without `llms.txt` or raw Markdown endpoints, agents must
   crawl rendered HTML rather than a clean, agent-oriented index.
 
-#### Account custodians are documented
-
-- The site/docs stack has several third-party accounts in active use: the
-  Algolia DocSearch application (`appId: 50KU9JDRGZ`), the GA4 property
-  (`G-TZ94NZD7TN`), the Netlify project (`d7y`), and the Scarf analytics pixel.
-  No documentation was found anywhere in `dragonflyoss/d7y.io`,
-  `dragonflyoss/dragonfly`, or `dragonflyoss/community` naming who administers
-  these accounts or how access is transferred if a maintainer leaves. This is
-  recorded as a genuine gap based on what was checked, not an unsupported
-  rating.
-
-#### Other
-
-- The site is served over HTTPS, and plain HTTP requests redirect (301) to
-  HTTPS.
-
 ### Recommendations
 
-#### Single-source requirement
+#### Core website requirements
 
-- No changes recommended.
-
-#### Minimal website requirements
-
-- Track this analysis's own recommendations (via the companion
-  [implementation][] plan and [issues list][]) as the project's first formal
-  "docs assessment follow-through," per the graduated-level requirement.
-- Add `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` (or pointers to the shared
-  `dragonflyoss/community` copies) to the `dragonflyoss/d7y.io` repo root, and
-  close the "stakeholders and personas identified" gap via the persona
-  recommendation under Project documentation above.
+- Add the CNCF logo near the bottom of the project homepage, alongside the
+  existing CNCF-hosted-project statement in the hero section, to close the "CNCF
+  logo displayed" gap.
 
 #### Usability, accessibility and devices
 
@@ -671,6 +661,9 @@ have [_very high_][criteria] standards for documentation.
   reporting to the production GA4 property (`G-TZ94NZD7TN`). No change is needed
   for indexing scoping; previews already serve `x-robots-tag: noindex` and
   canonical links.
+- Document, even briefly (for example in `dragonflyoss/community`), who
+  administers the Algolia, GA4, Netlify, and Scarf accounts and how access
+  transfers if a maintainer leaves.
 
 #### Maintenance planning
 
@@ -685,16 +678,6 @@ have [_very high_][criteria] standards for documentation.
   appended, and honor `Accept: text/markdown` content negotiation, to let agents
   and tools retrieve content without parsing rendered HTML and to pass the
   `markdown_availability` check.
-
-#### Account custodians are documented
-
-- Document, even briefly (for example in `dragonflyoss/community`), who
-  administers the Algolia, GA4, Netlify, and Scarf accounts and how access
-  transfers if a maintainer leaves.
-
-#### Other
-
-- No changes recommended.
 
 #### References and notes
 
