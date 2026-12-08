@@ -32,7 +32,7 @@ The top-level documentation recommendations for this project are:
 
 1. Reproduce and close the long-unattended mobile-responsiveness bug
    ([dragonflyoss/d7y.io#427](https://github.com/dragonflyoss/d7y.io/issues/427),
-   open five and a half months with no maintainer engagement) and fix the
+   open nearly six months with no maintainer engagement) and fix the
    accessibility defects already found in this analysis (missing/incorrect `alt`
    text, disabled color-mode switch).
 2. Grow the troubleshooting/FAQ surface, add a persona map, and signpost the
