@@ -12,7 +12,6 @@ project docs GitHub repo: https://github.com/dragonflyoss/d7y.io
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
-<!-- cSpell:ignore dfdaemon dfcache dfctl dfstore Excalidraw -->
 
 ## Introduction
 
