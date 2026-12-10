@@ -2,7 +2,7 @@
 title: Dragonfly Documentation Analysis
 tags: [Dragonfly]
 created: 2026-12-01
-modified: 2026-12-07
+modified: 2026-12-10
 toc_max_heading_level: 4
 author: Quality Hive
 author GitHub handle: hivecommons-hive
@@ -40,7 +40,9 @@ the `dragonflyoss/d7y.io` source repository at commit
 (2026-12-04), and the `dragonflyoss/dragonfly` and `dragonflyoss/community`
 repositories (issues, labels, configuration, and rendered pages). The criteria
 questions are copied from [criteria.md](../../../docs/analysis/criteria.md) as
-of [cncf/techdocs#423](https://github.com/cncf/techdocs/pull/423).
+of [cncf/techdocs#423](https://github.com/cncf/techdocs/pull/423), except the
+first inclusive-language question, which uses the revised wording provided in
+review and not yet in `criteria.md`.
 
 This is a **draft**. A CNCF technical writer must review, correct, and sign off
 on the findings before they are considered final (see issue
@@ -60,12 +62,6 @@ Issue [cncf/techdocs#335](https://github.com/cncf/techdocs/issues/335) states
 Dragonfly's goals for this engagement as: (1) update content that is outdated
 due to version updates, (2) reorganize the documentation to be more new-user
 friendly, and (3) improve the website layout/design if time and resources allow.
-This analysis does not include a systematic freshness spot-check of docs content
-against the current v2.5.0 release; the freshness notes under
-[Content maintainability & site mechanics](#content-maintainability--site-mechanics)
-are based on the version-management mechanism and a small number of observed
-examples, not a full sample against goal (1). The information-architecture and
-new-user recommendations address goal (2) directly.
 
 This document:
 
@@ -103,6 +99,12 @@ documents live in the `dragonflyoss/community` repo and are linked from the
   shared `dragonflyoss` governance with its own site (https://nydus.dev) that is
   linked from the Dragonfly navbar but maintained and documented separately.
 - Non-English content; the site publishes English documentation only.
+- A systematic freshness spot-check of docs content against the current v2.5.0
+  release (goal (1) of issue #335). The freshness notes under
+  [Content maintainability & site mechanics](#content-maintainability--site-mechanics)
+  are based on the version-management mechanism and a small number of observed
+  examples, not a full sample. Goal (2) is in scope: the
+  information-architecture and new-user recommendations address it directly.
 
 ### How this document is organized
 
@@ -113,8 +115,8 @@ concern:
   software, aimed at people who intend to use the project software.
 - **Contributor documentation:** concerns documentation for new and existing
   contributors to the Dragonfly OSS project.
-- **Website:** concerns the mechanics of publishing the documentation, and
-  includes branding, website structure, and maintainability.
+- **Website and infrastructure:** concerns the mechanics of publishing the
+  documentation, and includes branding, website structure, and maintainability.
 
 Each section begins with summary ratings based on a rubric with appropriate
 [criteria](../../../docs/analysis/criteria.md) ratings for the section, then
@@ -193,27 +195,32 @@ Documentation rubric.
 
 #### Information architecture
 
-The overall structure (pages/subpages/sections/subsections) of the project
-documentation.
+Provides an analysis of the overall structure
+(pages/subpages/sections/subsections) of the project documentation.
 
 We evaluate on the following:
 
 - Are task pages titled with the goal that the user accomplishes?
 
-  No. Task pages are titled with nouns: the installation pages are "Binaries"
-  and "Helm Charts", the Quick Start pages are "Lightweight Deployment" and
-  "Deployment with Manager", and the integration pages are named for the product
-  ("containerd", "Hugging Face", "Pip"). Section headings inside pages are more
-  goal-oriented (for example "Use dfget to download files with `hf://`
-  protocol").
+  No. Task pages are titled with nouns:
+
+  - The installation pages are "Binaries" and "Helm Charts".
+  - The Quick Start pages are "Lightweight Deployment" and "Deployment with
+    Manager".
+  - The integration pages are named for the product ("containerd", "Hugging
+    Face", "Pip").
+
+  Section headings inside these pages are more goal-oriented (for example "Use
+  dfget to download files with `hf://` protocol").
 
 - Are tasks written as numbered, step-by-step instructions?
 
-  Partly. Procedures are written as a sequence of headed sections, each with a
-  short sentence and a copyable command block, which a reader can follow in
-  order. Only the RPM and DEB client installs in
+  Partly. Procedures are written as a sequence of sections that a reader can
+  follow in order. Each section has a short sentence and a copyable command
+  block. Only the RPM and DEB client install procedures in
   [Binaries](https://d7y.io/docs/next/getting-started/installation/binaries/)
-  use explicit "Step 1" to "Step 4" headings; numbered lists are otherwise rare.
+  use headings with step numbering ("Step 1" to "Step 4"). Numbered lists are
+  otherwise rare.
 
 - Does each user-facing feature have a corresponding task or tutorial?
 
@@ -227,7 +234,7 @@ We evaluate on the following:
 
   Yes. The [Introduction](https://d7y.io/docs/next/) page explains the Manager,
   Scheduler, Seed Peer, and Peer roles and walks through first-time and
-  subsequent downloads in a "How it works" section, and a dedicated
+  subsequent downloads in a "How it works" section. A dedicated
   [Architecture](https://d7y.io/docs/next/operations/architecture/architecture)
   section has component pages for Manager, Scheduler, and Client. A Concepts
   section covers Task, Persistent Task, and Persistent Cache Task.
@@ -237,8 +244,8 @@ We evaluate on the following:
 
   Partly. No documentation page names a support channel. The kapa.ai "Ask AI"
   widget on the site offers a "Need more help? Ask a human!" button that opens a
-  GitHub Discussions Q&A post, and the homepage and navbar link to Slack and the
-  community README, but a reader at the end of a docs page is not told where to
+  GitHub Discussions Q&A post. The homepage and navbar link to Slack and the
+  community README. The reader at the end of a docs page is not told where to
   go.
 
 - Does the instructional content cover the project's major use cases?
@@ -269,10 +276,10 @@ We evaluate on the following:
 - If the product exposes an API, is there a complete API reference, whether
   written manually or generated automatically?
 
-  Partly. The Open API section covers two job APIs, Preheat (407 lines) and Task
-  (715 lines), which are detailed. There is no reference for the rest of the
-  Manager REST API or for the gRPC API defined in `dragonflyoss/api`;
-  `https://d7y.io/api/v2/` is a Go vanity-import page, not a reference.
+  Partly. The Open API section covers two job APIs in detail: Preheat (407
+  lines) and Task (715 lines). There is no reference for the rest of the Manager
+  REST API or for the gRPC API as defined in `dragonflyoss/api`. The
+  `https://d7y.io/api/v2/` page is a Go vanity-import page, not a reference.
 
 - If the product provides a CLI, is there a complete CLI reference, whether
   written manually or generated automatically?
@@ -285,11 +292,11 @@ We evaluate on the following:
   audience?
 
   No. The project serves at least three roles: application teams that consume
-  Dragonfly as a transparent pull-through proxy, cluster operators who deploy
-  Manager, Scheduler, and Seed Peer, and Web Console administrators. No page
-  names these roles, and the Operations, Reference, and Advanced Guides sections
-  interleave operator-facing and developer-facing content without saying who
-  each page is for.
+  Dragonfly as a transparent pull-through proxy, cluster operators (who deploy
+  Manager, Scheduler, and Seed Peer), and Web Console administrators. No page
+  describes these roles, and the Operations, Reference, and Advanced Guides
+  sections interleave operator-facing and developer-facing content without
+  saying who each page is for.
 
 - Is the documentation organized or labeled by content type (conceptual,
   instructional, and reference)?
@@ -312,12 +319,16 @@ We evaluate on the following:
   Seed Peer unavailability) are common support topics, this is well short of a
   graduated-level troubleshooting reference.
 
-Page depth is bimodal: integration pages range from substantial (containerd 756
-lines, TorchServe 706, Nydus 601, CRI-O and Podman 492 each) to the dead-end
-Docker (7 lines) and Singularity (6 lines) stubs. Three docs pull requests that
-add reference content for configuration that shipped without docs are open and
-awaiting maintainer review: `#359` since 2025-12-29 (changes requested), `#428`
-since 2026-06-17 (no review), and `#481` since 2026-11-09 (no review).
+Overall, the top-level categories are sound, and most of the information
+architecture problems are at the page level rather than the structure level:
+
+- Pages do not say who they are for, and categories mix audiences (operator and
+  developer content) and content types (tasks and the Open API reference).
+- Stub topics need to be addressed. Docker (7 lines) and Singularity (6 lines)
+  only say that support was dropped, and Harbor (12 lines), Leech (17 lines),
+  and the Web Console landing page (18 lines) are too short to support a task.
+- The troubleshooting surface (a two-topic FAQ) is too small for a graduated
+  project.
 
 #### New user content
 
@@ -339,10 +350,10 @@ We evaluate on the following:
 
   Yes. Quick Start > Kubernetes >
   [Lightweight Deployment](https://d7y.io/docs/next/getting-started/quick-start/kubernetes/lightweight-deployment/)
-  pulls `alpine:3.19` through Dragonfly with a "Verify" step that shows the
-  expected log output, then times back-to-source (37.852s), remote-peer cache
-  (6.942s), and local-peer cache (5.540s) pulls. The binaries page has "Verify"
-  steps for each component.
+  pulls the Docker/OCI image for Alpine Linux 3.19 (`alpine:3.19`) through
+  Dragonfly with a "Verify" step that shows the expected log output, then times
+  back-to-source (37.852s), remote-peer cache (6.942s), and local-peer cache
+  (5.540s) pulls. The binaries page has "Verify" steps for each component.
 
 - Does the getting-started content tell users what to read next?
 
@@ -365,11 +376,15 @@ We evaluate on the following:
 - If the project supports more than one installation type (development, test, or
   production), is each type documented?
 
-  Mostly yes. The Quick Start uses kind for a test cluster; the Helm Charts page
-  documents lightweight, lightweight with Redis, and with-Manager deployments;
-  multi-cluster deployments have their own Quick Start pages; and Operations >
-  Deployment has "Deployment Models" and "Deployment Best Practices" pages for
-  production. A development setup is documented under Development Guides.
+  Mostly yes. The Quick Start uses kind for a test cluster, and the
+  documentation provides the following installation guidance:
+
+  - The Helm Charts page documents lightweight, lightweight with Redis, and
+    with-Manager deployments.
+  - Multi-cluster deployments have their own Quick Start pages.
+  - Operations > Deployment has "Deployment Models" and "Deployment Best
+    Practices" pages for production.
+  - Development setup is documented under Development Guides.
 
 - If the project supports more than one operating system or platform, do the
   installation instructions cover each one?
@@ -401,9 +416,16 @@ We evaluate on the following:
 The existing Lightweight Deployment page is already an end-to-end "first
 download" tutorial, and the project published a
 [blog post](https://d7y.io/blog/2026/07/29/dragonfly-lightweight-deployment/)
-about it on 2026-07-29. What it lacks is signposting: its title does not say it
-is the walkthrough, nothing links to it as such, and the binaries path has no
-equivalent.
+about it on 2026-07-29. The page needs signposting so that readers can find it
+as the walkthrough: its title does not say it is one, and nothing links to it as
+such.
+
+Readers who install from binaries instead of Helm have no equivalent
+walkthrough. The Binaries page ends with a generic
+`dfget -O /path/to/output http://example.com/object` command and checks that
+each component's ports are open, but it does not show the expected output of a
+first download or how to tell that a download went through the P2P network, as
+the Lightweight Deployment page does with its back-to-source and cache timings.
 
 #### Content maintainability & site mechanics
 
@@ -423,10 +445,13 @@ We evaluate on the following:
 - Does the default documentation match the current release of the project?
 
   No. The navbar "Documentation" link, the homepage "GET STARTED" button, and
-  the footer all link to `docs/next/`, the unreleased version, while `/docs/`
-  serves v2.5.0. `next` has already diverged structurally from v2.5.0 (Quick
-  Start split into four pages, Operations reorganized). This bears directly on
-  goal (1) from issue #335 and is worth discussing with maintainers rather than
+  the footer all link to `docs/next/`, the unreleased version.
+
+  The content under `/docs/` serves v2.5.0.
+
+  The `next` content has already diverged structurally from v2.5.0 (Quick Start
+  split into four pages, Operations reorganized). This bears directly on goal
+  (1) from issue #335 and is worth discussing with maintainers rather than
   treating as settled.
 
 - Can readers select the documentation version that matches a supported release
@@ -450,13 +475,19 @@ We evaluate on the following:
 
 - Is the documentation free of duplicate or near-duplicate sections?
 
-  No. The "Setup kubernetes cluster", "Kind loads Dragonfly image", and "Create
-  Dragonfly cluster based on helm charts" sections, and the performance-testing
-  sections, are copied between Installation >
+  No. The following sections are copied between Installation >
   [Helm Charts](https://d7y.io/docs/next/getting-started/installation/helm-charts/)
-  and Quick Start > Kubernetes > Lightweight Deployment, and the cluster-setup
-  sections are repeated again on integration pages such as Hugging Face. The
-  copies have started to drift: the Helm Charts page names the file
+  and Quick Start > Kubernetes > Lightweight Deployment:
+
+  - "Setup kubernetes cluster"
+  - "Kind loads Dragonfly image"
+  - "Create Dragonfly cluster based on helm charts"
+  - The performance-testing sections
+
+  The cluster-setup sections are repeated again on integration pages such as
+  Hugging Face.
+
+  The copies have started to drift: the Helm Charts page names the file
   `values.yaml` and has an extra paragraph on customizing the dynamic
   configuration, while the Quick Start names it `charts-config.yaml`.
 
@@ -485,9 +516,7 @@ We evaluate on the following:
 Content freshness: the one confirmed stale example found is the Docker runtime.
 The Docker integration page says support was dropped in v2.2.0, yet both Docker
 and Singularity remain in the `next` sidebar, and the Lightweight Deployment
-runtime table still lists "Docker v20.0.1+" as a supported runtime. The three
-open docs pull requests listed under Information architecture also show
-reference content lagging code until they are reviewed.
+runtime table still lists "Docker v20.0.1+" as a supported runtime.
 
 #### Content creation processes
 
@@ -514,7 +543,7 @@ We evaluate on the following:
 - Does each documentation pull request include a preview deployment of the site?
 
   Yes. Netlify publishes a deploy preview for each pull request (for example
-  `https://deploy-preview-481--d7y.netlify.app/`).
+  `https://deploy-preview-<number>--d7y.netlify.app/`).
 
 - Does the documented release process include steps for creating or updating
   documentation?
@@ -539,11 +568,7 @@ We evaluate on the following:
   Yes, the same CODEOWNERS teams; `.github` is owned by the maintainers team.
 
 `README.md` in the docs repo documents how to add or update docs (front matter
-format, image placement, sidebar registration), which is a strength. In practice
-maintainer-authored docs pull requests merge within hours or days (for example
-`#487` and `#488`, merged 2026-12-02 and 2026-12-04), while the three external
-pull requests noted above have waited between three weeks and eleven months for
-review.
+format, image placement, sidebar registration), which is a strength.
 
 #### Inclusive language
 
@@ -551,14 +576,22 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 We evaluate on the following:
 
-- Is the documentation text free of words that the Inclusive Naming Initiative
-  (inclusivenaming.org) recommends against?
+- Are user-facing utility, endpoint, class, and feature names free of words that
+  the Inclusive Naming Initiative (inclusivenaming.org) recommends against?
 
-  Mostly yes. The project uses "blocklist" (`advanced-guides/blocklist.md`), but
-  one "blacklist" remains in `development-guide/system-design.md` ("Not in the
-  pre-configured blacklist"). "master" appears only in upstream names that the
-  project does not control (Redis pod and Sentinel names, and upstream GitHub
-  URLs), so those are not counted as findings.
+  Mostly yes. The utility names (`manager`, `scheduler`, `dfdaemon`, `dfget`,
+  `dfcache`, `dfctl`, `dfstore`), the documented Open API endpoints
+  (`/oapi/v1/jobs`), and the feature names (Preheat, Blocklist, Seed Peer,
+  Persistent Cache Task) use none of these words, and the feature that blocks
+  peers is named "blocklist" (`advanced-guides/blocklist.md`).
+
+  The one exception is the `masterName` configuration key for Redis Sentinel in
+  the Manager and Scheduler configuration. It follows Redis's own Sentinel
+  terminology, which the project does not control.
+
+  In running text, one "blacklist" remains in
+  `development-guide/system-design.md` ("Not in the pre-configured blacklist").
+  "master" otherwise appears only in Redis pod names and upstream GitHub URLs.
 
 - Is the documentation free of subjective difficulty words such as "simple",
   "easy", or "just"?
@@ -573,10 +606,14 @@ We evaluate on the following:
 #### Information architecture
 
 - Add a short persona or "Who is this for?" section near the top of the docs
-  distinguishing at least application teams consuming Dragonfly as a
-  pull-through proxy, cluster operators deploying Manager, Scheduler, and Seed
-  Peer, and Web Console administrators. Cross-reference it from Quick Start and
-  Operations.
+  that distinguishes three roles:
+
+  - Application teams that consume Dragonfly as a pull-through proxy.
+  - Cluster operators who deploy Manager, Scheduler, and Seed Peer.
+  - Web Console administrators.
+
+  Cross-reference it from Quick Start and Operations.
+
 - Expand the FAQ into a troubleshooting reference organized by symptom
   (scheduling failures, piece or transfer errors, Seed Peer unreachable, Manager
   console login issues), each with cause and remedy, and end it with where to
@@ -585,8 +622,6 @@ We evaluate on the following:
   instead of "Helm Charts", and remove the Docker and Singularity stubs from the
   `next` sidebar.
 - Add a short glossary of project-specific terms.
-- Review and merge, or close with a reason, the open docs pull requests (`#481`,
-  `#428`, `#359`).
 
 #### New user content
 
@@ -730,10 +765,6 @@ We evaluate on the following:
   `dragonflyoss/dragonfly`, has 7 open `good first issue` issues, so the
   practice exists in the organization.
 
-`#481`, `#428`, and `#359` are open pull requests, not issues; each has a
-descriptive body from an external contributor and is waiting on maintainer
-review rather than triage.
-
 #### New contributor getting started content
 
 Open source is complex and projects have many processes to manage that. Are
@@ -862,7 +893,7 @@ have _very high_ standards for documentation.
 | Usability, accessibility, and devices | Not assessed                   |
 | Branding and design                   | 4                              |
 | Case studies and social proof         | 4                              |
-| SEO, Analytics, and site-local search | 3                              |
+| SEO, analytics, and site-local search | 3                              |
 | Maintenance planning                  | 3                              |
 | AI agent readiness                    | 2                              |
 
@@ -894,8 +925,7 @@ Alternatively, files should be brought into the website repo via git submodules.
 If a project chooses to keep source files in multiple repos, they need a clearly
 documented strategy for managing mirrored files and new contributions.
 
-The core requirements also include criteria for maturity levels but are
-applicable to all maturity levels.
+The core requirements are applicable to all maturity levels.
 
 We evaluate on the following:
 
@@ -1111,7 +1141,7 @@ We evaluate on the following:
 
   Yes. The blog has 25 posts; the latest is from 2026-07-29.
 
-#### SEO, Analytics and site-local search
+#### SEO, analytics and site-local search
 
 SEO helps users find the project and its documentation, and analytics helps you
 monitor site traffic and diagnose issues like page 404s. Intra-site search,
@@ -1143,9 +1173,8 @@ We evaluate on the following:
 - Is analytics disabled for all deploys other than the production site?
 
   No. `gtag` is configured in `docusaurus.config.js` with no production-only
-  condition, and Netlify deploy previews load the same GA4 tag (for example
-  `https://deploy-preview-481--d7y.netlify.app/docs/next/` serves
-  `G-TZ94NZD7TN`), so preview traffic is reported to the production property.
+  condition, and Netlify deploy previews load the same GA4 tag (`G-TZ94NZD7TN`),
+  so preview traffic is reported to the production property.
 
 - Is analytics enabled for the production site?
 
@@ -1186,7 +1215,7 @@ We evaluate on the following:
 
   Yes. Docusaurus 3 with the classic theme is widely used by CNCF projects.
 
-#### AI Agent Readiness
+#### AI agent readiness
 
 AI agents (coding assistants, bots, and agentic search tools) increasingly read
 documentation on a user's behalf, making them a new audience alongside human
@@ -1285,7 +1314,7 @@ agent-facing investment: the kapa.ai "Ask AI" assistant.
 
 - Consider adding a few attributed user testimonials next to the adopter wall.
 
-#### SEO, Analytics and site-local search
+#### SEO, analytics and site-local search
 
 - Load `gtag` only for production builds, for example by gating it on Netlify's
   `CONTEXT === 'production'` in `docusaurus.config.js`.
@@ -1300,7 +1329,7 @@ agent-facing investment: the kapa.ai "Ask AI" assistant.
 - Invite community contributors to help maintain the website, for example by
   labeling website issues `help wanted`.
 
-#### AI Agent Readiness
+#### AI agent readiness
 
 - Publish an `llms.txt` and Markdown versions of each page with an existing
   Docusaurus plugin, such as
