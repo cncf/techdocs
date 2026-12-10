@@ -113,8 +113,8 @@ concern:
   software, aimed at people who intend to use the project software.
 - **Contributor documentation:** concerns documentation for new and existing
   contributors to the _PROJECT_ OSS project.
-- **Website:** concerns the mechanics of publishing the documentation, and
-  includes branding, website structure, and maintainability.
+- **Website and infrastructure:** concerns the mechanics of publishing the
+  documentation, and includes branding, website structure, and maintainability.
 
 Each section begins with summary ratings based on a rubric with appropriate
 [criteria](../criteria.md) ratings for the section, then proceeds to:
@@ -202,8 +202,8 @@ Documentation rubric.
 
 #### Information architecture
 
-The overall structure (pages/subpages/sections/subsections) of the project
-documentation.
+Provides an analysis of the overall structure
+(pages/subpages/sections/subsections) of the project documentation.
 
 We evaluate on the following:
 
@@ -383,7 +383,7 @@ alongside the project code.
 | Usability, accessibility, and devices | [rating (1-5)]                 |
 | Branding and design                   | [rating (1-5)]                 |
 | Case studies and social proof         | [rating (1-5)]                 |
-| SEO, Analytics, and site-local search | [rating (1-5)]                 |
+| SEO, analytics and site-local search  | [rating (1-5)]                 |
 | Maintenance planning                  | [rating (1-5)]                 |
 | AI agent readiness                    | [rating (1-5)]                 |
 
@@ -418,8 +418,7 @@ Alternatively, files should be brought into the website repo via git submodules
 If a project chooses to keep source files in multiple repos, they need a clearly
 documented strategy for managing mirrored files and new contributions.
 
-The core requirements also include criteria for maturity levels but are
-applicable to all maturity levels.
+The core requirements are applicable to all maturity levels.
 
 We evaluate on the following:
 
@@ -472,7 +471,7 @@ We evaluate on the following:
 > from criteria.md and answer them. Follow with any general comments about the
 > area which can include strengths and weaknesses.
 
-#### SEO, Analytics and site-local search
+#### SEO, analytics and site-local search
 
 SEO helps users find the project and it's documentation, and analytics helps you
 monitor site traffic and diagnose issues like page 404s. Intra-site search,
@@ -497,7 +496,7 @@ We evaluate on the following:
 > criteria.md and answer them. Follow with any general comments about the area
 > which can include strengths and weaknesses.
 
-#### AI Agent Readiness
+#### AI agent readiness
 
 AI agents—coding assistants, bots, and agentic search tools—increasingly read
 documentation on a user's behalf, making them a new audience alongside human
@@ -528,11 +527,11 @@ We evaluate on the following:
 
 #### Case studies and social proof
 
-#### SEO, Analytics and site-local search
+#### SEO, analytics and site-local search
 
 #### Maintenance planning
 
-#### AI Agent Readiness
+#### AI agent readiness
 
 #### References
 

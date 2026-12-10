@@ -143,8 +143,8 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 #### Inclusive language questions
 
-- Is the documentation text free of words that the Inclusive Naming Initiative
-  (inclusivenaming.org) recommends against?
+- Are user-facing utility, endpoint, class, and feature names free of words that
+  the Inclusive Naming Initiative (inclusivenaming.org) recommends against?
 - Is the documentation free of subjective difficulty words such as "simple",
   "easy", or "just"?
 
@@ -359,14 +359,14 @@ Examples:
 - https://goharbor.io/ (logo wall)
 - https://blog.rook.io/ (blog)
 
-### SEO, Analytics and site-local search
+### SEO, analytics and site-local search
 
 SEO helps users find your project and its documentation, and analytics helps you
 monitor site traffic and diagnose issues like page 404s. Intra-site search,
 while optional, offers your readers site-focused search results and is strongly
 recommended.
 
-#### SEO, Analytics and site-local search questions
+#### SEO, analytics and site-local search questions
 
 - Do search engines index the production site?
 - Does the project document who has custody of its analytics, Google Search
@@ -395,7 +395,7 @@ Example:
 
 - https://kubernetes.io
 
-### AI Agent Readiness
+### AI agent readiness
 
 AI agents—coding assistants, bots, and agentic search tools—increasingly read
 documentation on a user's behalf, making them a new audience alongside human
@@ -406,7 +406,7 @@ such as serving clean Markdown, rendering content server-side, and publishing an
 `llms.txt` index of your key pages, also make the documentation faster, more
 portable, and easier to maintain.
 
-#### AI Agent Readiness questions
+#### AI agent readiness questions
 
 - Does the documentation site publish an `llms.txt` file at the site or docs
   root that follows the llmstxt.org structure (H1 title, blockquote summary, H2
