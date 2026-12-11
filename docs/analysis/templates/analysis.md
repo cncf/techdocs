@@ -26,7 +26,23 @@ To use this template:
 1. For each analysis area in this document (such as Information Architecture)
    copy and paste the questions for the area from [criteria.md](../criteria.md)
    to follow the introduction "We evaluate on the following:". Format the
-   questions as a bulleted list with their answers as indented paragraphs.
+   questions as a bulleted list with their answers as indented paragraphs. When
+   an answer has several parts, split it into more than one indented paragraph.
+   When an answer lists several items, put them in an indented nested list after
+   a lead-in sentence. For example:
+
+   ```markdown
+   - Does the instructional content cover the project's major use cases?
+
+     Partly. The task pages cover installation and the most common
+     configuration.
+
+     The following use cases have no task or tutorial:
+
+     - Running behind a proxy
+     - Upgrading between releases
+   ```
+
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
 1. Add comments for a section as indicated and provide ratings for areas in the
