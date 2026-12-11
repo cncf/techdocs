@@ -1,5 +1,6 @@
 ---
 title: Assessment criteria and examples
+Last revised: 12/10/2026
 ---
 
 We recommend reading the
@@ -11,7 +12,9 @@ This document is the document of record for the analysis criteria. The criteria
 in this document are to be copied into the
 [analysis template](templates/analysis.md) when a new analysis is generated, and
 evaluated there. In this way, criteria can change but each analysis is performed
-with the latest official criteria at the time of writing.
+with the latest official criteria at the time of writing. The `Last revised`
+date in this document's frontmatter identifies the revision of the criteria;
+record it in each analysis.
 
 ## Project documentation
 

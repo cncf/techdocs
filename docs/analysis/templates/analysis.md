@@ -9,6 +9,7 @@ author GitHub handle: _HANDLE_
 project website: _PROJECT-WEBSITE_
 project docs main page: _PROJECT-DOC-URL_
 project docs GitHub repo: _PROJECT-DOC-REPO_
+criteria last revised: _CRITERIA-REVISED_
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
@@ -23,6 +24,9 @@ To use this template:
    document.
 1. Respond to suggestions and text variables shown between square brackets (but
    is not link text).
+1. Replace `_CRITERIA-REVISED_` in the frontmatter with the `Last revised` date
+   from the frontmatter of [criteria.md](../criteria.md), so the analysis
+   records which revision of the criteria it answers.
 1. For each analysis area in this document (such as Information Architecture)
    copy and paste the questions for the area from [criteria.md](../criteria.md)
    to follow the introduction "We evaluate on the following:". Format the
