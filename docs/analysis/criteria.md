@@ -235,7 +235,7 @@ Example:
 
 - https://github.com/envoyproxy/envoy/blob/main/GOVERNANCE.md
 
-## Website
+## Website and infrastructure {#website}
 
 <a id="minimal-website-requirements"></a> <a id="single-source-requirement"></a>
 

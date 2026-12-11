@@ -154,7 +154,7 @@ to their area of concern:
 
 - [Project documentation](#project-documentation)
 - [Contributor documentation](#contributor-documentation)
-- [Website and documentation infrastructure](#website-and-infrastructure)
+- [Website and infrastructure](#website-and-infrastructure)
 
 Examples of CNCF documentation that demonstrate the analysis criteria are linked
 from the [criteria](../criteria.md) specification.
@@ -186,13 +186,13 @@ _PROJECT_ is an **incubating** project of CNCF. This means that the project
 should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
-| Criterion                  | [Rating (1-5)](#rating-values) |
-| -------------------------- | ------------------------------ |
-| Information architecture   | [rating (1-5)]                 |
-| New user content           | [rating (1-5)]                 |
-| Content maintainability    | [rating (1-5)]                 |
-| Content creation processes | [rating (1-5)]                 |
-| Inclusive language         | [rating (1-5)]                 |
+| Criterion                                  | [Rating (1-5)](#rating-values) |
+| ------------------------------------------ | ------------------------------ |
+| Information architecture                   | [rating (1-5)]                 |
+| New user content                           | [rating (1-5)]                 |
+| Content maintainability and site mechanics | [rating (1-5)]                 |
+| Content creation processes                 | [rating (1-5)]                 |
+| Inclusive language                         | [rating (1-5)]                 |
 
 ### Comments
 
@@ -228,7 +228,7 @@ We evaluate on the following:
 > criteria.md and answer them. Follow with any general comments about the area
 > which can include strengths and weaknesses.
 
-#### Content maintainability & site mechanics
+#### Content maintainability and site mechanics
 
 As a project scales, concerns like localized (translated) content and versioning
 become large maintenance burdens, particularly if you don’t plan for them.
@@ -272,7 +272,7 @@ We evaluate on the following:
 
 #### New user content
 
-#### Content maintainability & site mechanics
+#### Content maintainability and site mechanics
 
 #### Content creation processes
 
@@ -291,12 +291,12 @@ _PROJECT_ is an **incubating** project of CNCF. This means that the project
 should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
-| Criterion                                 | [Rating (1-5)](#rating-values) |
-| ----------------------------------------- | ------------------------------ |
-| Communication methods documented          | [rating (1-5)]                 |
-| Beginner friendly issue backlog           | [rating (1-5)]                 |
-| “New contributor” getting started content | [rating (1-5)]                 |
-| Project governance documentation          | [rating (1-5)]                 |
+| Criterion                               | [Rating (1-5)](#rating-values) |
+| --------------------------------------- | ------------------------------ |
+| Communication methods documented        | [rating (1-5)]                 |
+| Beginner friendly issue backlog         | [rating (1-5)]                 |
+| New contributor getting started content | [rating (1-5)]                 |
+| Project governance documentation        | [rating (1-5)]                 |
 
 ### Comments
 
@@ -431,7 +431,7 @@ We evaluate on the following:
 > from criteria.md and answer them. Follow with any general comments about the
 > area which can include strengths and weaknesses.
 
-#### Usability, accessibility and devices
+#### Usability, accessibility, and devices
 
 Most CNCF websites are accessed from mobile and other non-desktop devices at
 least 10-20% of the time. Planning for this early in the website's design will
@@ -525,7 +525,7 @@ We evaluate on the following:
 
 #### Core website requirements
 
-#### Usability, accessibility and devices
+#### Usability, accessibility, and devices
 
 #### Branding and design
 
