@@ -413,7 +413,7 @@ keeping source files in two places:
 - makes it more complicated to generate the documentation from source files
 
 Ideally, all website files should be in the **website repo** itself.
-Alternatively, files should be brought into the website repo via git submodules
+Alternatively, files should be brought into the website repo via git submodules.
 
 If a project chooses to keep source files in multiple repos, they need a clearly
 documented strategy for managing mirrored files and new contributions.
@@ -473,9 +473,9 @@ We evaluate on the following:
 
 #### SEO, analytics and site-local search
 
-SEO helps users find the project and it's documentation, and analytics helps you
+SEO helps users find the project and its documentation, and analytics helps you
 monitor site traffic and diagnose issues like page 404s. Intra-site search,
-while optional, can offer the readers a site-focused search results.
+while optional, can offer readers site-focused search results.
 
 We evaluate on the following:
 
