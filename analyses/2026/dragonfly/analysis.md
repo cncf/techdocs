@@ -4,8 +4,8 @@ tags: [Dragonfly]
 created: 2026-12-01
 modified: 2026-12-10
 toc_max_heading_level: 4
-author: Quality Hive
-author GitHub handle: hivecommons-hive
+author: Quality Hive, Bruce Hamilton
+author GitHub handle: hivecommons-hive, iRaindrop
 project website: https://d7y.io
 project docs main page: https://d7y.io/docs/next/
 project docs GitHub repo: https://github.com/dragonflyoss/d7y.io
