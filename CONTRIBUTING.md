@@ -7,8 +7,9 @@ code.
 ## Testing scope
 
 This repository's content (`docs/`, `analyses/`, and the top-level Markdown
-files) is published on [contribute.cncf.io](https://contribute.cncf.io/), which
-is built by a separate static site generator in its own repository. A push to
+files) is published on
+[contribute.cncf.io/techdocs](https://contribute.cncf.io/techdocs/), which is
+built by a separate static site generator in its own repository. A push to
 `main` only triggers that site's Netlify build hook.
 
 The Docusaurus website build in this repository exists only to produce Netlify
