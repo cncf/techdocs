@@ -29,9 +29,6 @@ To use this template:
    questions as a bulleted list with their answers as indented paragraphs.
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
-1. Don't cite open pull requests or their status in the analysis. They change
-   too quickly for an analysis. If an open pull request is relevant, link it
-   from the implementation plan or issues list instead.
 1. Add comments for a section as indicated and provide ratings for areas in the
    ratings tables.
 

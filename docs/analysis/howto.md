@@ -125,11 +125,6 @@ Things to keep in mind while doing the analysis:
   is sufficient for most issues.
 - Keep in mind the overall goal of the technical documentation: to make its
   users more effective. Focus on issues that get in the way of that goal.
-- Don't cite open pull requests or their status in the analysis. Pull request
-  status is too granular and transitory for an analysis. Describe the state of
-  the documentation instead. The implementation plan and issues list can link an
-  open pull request that addresses a recommendation, without describing its
-  status.
 - It is not necessary to come up with a recommendation in every case, especially
   for elements that are satisfactory or if a recommendation would result in
   minimal improvement.
@@ -180,10 +175,6 @@ analysis document. Rewrite the recommendations, making them more specific, with
 a suggested (but not mandatory) implementation. For example, if you recommend
 reorganizing the documentation, provide a suggested outline, along with an
 explanation of the reason for the reorg.
-
-If an open pull request already addresses a recommendation, you can link it from
-the plan so that contributors don't duplicate the work. Link the pull request,
-but don't describe its status, which changes.
 
 ### Writing an issues backlog
 
