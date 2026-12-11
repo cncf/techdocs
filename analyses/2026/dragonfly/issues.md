@@ -46,6 +46,7 @@ confirmed to already exist in `dragonflyoss/d7y.io`.
 | [`issues/07-publish-llms-txt.md`](issues/07-publish-llms-txt.md)                             | Publish `llms.txt` and Markdown-equivalent pages                           | `enhancement`                       | -                                                         |
 | [`issues/08-add-community-page.md`](issues/08-add-community-page.md)                         | Add meeting information to the existing Community section                  | `good first issue`, `documentation` | -                                                         |
 | [`issues/09-gate-analytics-to-production.md`](issues/09-gate-analytics-to-production.md)     | Gate Google Analytics to production deploys                                | `bug`                               | -                                                         |
+| [`issues/10-update-site-search-index.md`](issues/10-update-site-search-index.md)             | Re-crawl the site search index for the current docs versions               | `bug`                               | -                                                         |
 
 <!-- markdownlint-enable line-length -->
 

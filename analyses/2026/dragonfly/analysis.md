@@ -890,18 +890,19 @@ have _very high_ standards for documentation.
 | Criterion                             | [Rating (1-5)](#rating-values) |
 | ------------------------------------- | ------------------------------ |
 | Core website requirements             | 3                              |
-| Usability, accessibility, and devices | Not assessed                   |
+| Usability, accessibility, and devices | 3                              |
 | Branding and design                   | 4                              |
 | Case studies and social proof         | 4                              |
-| SEO, analytics, and site-local search | 3                              |
+| SEO, analytics, and site-local search | 2                              |
 | Maintenance planning                  | 3                              |
 | AI agent readiness                    | 2                              |
 
 ### Comments
 
 The website is a well-maintained Docusaurus site that meets most core
-requirements, with strong social proof and site search. The main gaps are the
-missing CNCF logo, an open and unattended mobile-layout bug, homepage
+requirements, with strong social proof. The main gaps are the missing CNCF logo,
+a site search index that does not cover the current docs versions, an open and
+unattended mobile-layout bug (homepage only, per device testing), homepage
 accessibility defects, analytics that also run on deploy previews, and no
 agent-oriented endpoints (`llms.txt` or Markdown pages).
 
@@ -1040,6 +1041,11 @@ We evaluate on the following:
   into a drop-down on narrow screens, but the open mobile-layout bug below means
   this cannot be assumed to work.
 
+  Bruce Hamilton's note: I verified the top navigation, site search, and in-page
+  table of contents on an iPhone mobile device. The site search is limited as it
+  is on the desktop, as described below in
+  [SEO, analytics and site-local search](#seo-analytics-and-site-local-search).
+
 - Do images have alt text?
 
   No, not on the homepage. The live homepage has 53 `<img>` elements; 41 have no
@@ -1077,11 +1083,16 @@ We evaluate on the following:
   issue template, and there has been no comment, assignee, or maintainer
   response since. This analysis did not reproduce it.
 
-**Not assessed.** No automated accessibility or mobile-viewport scan (such as
-axe-core or Lighthouse) was run for this analysis, and three of the six
-questions above could not be verified, so a numeric rating would not be
-supported. The defects recorded above are concrete findings; if a scan is run in
-a follow-up pass, its results should be recorded here and the rating set.
+  Bruce Hamilton's note: Testing on an iPhone shows that it's only the home page
+  that you need to scroll horizontally; all the other pages in the site appear
+  to flow correctly.
+
+Bruce Hamilton's note: Given my verification of the criteria question on usage
+on a mobile device, I can confidently assign a "3" rating.
+
+The rating rests on that device test. No automated accessibility or
+mobile-viewport scan (such as axe-core or Lighthouse) was run, and the keyboard
+and contrast questions above remain unverified.
 
 #### Branding and design
 
@@ -1164,7 +1175,20 @@ We evaluate on the following:
 
 - Does the website provide local site search?
 
-  Yes, Algolia DocSearch with contextual (per-version) search.
+  Partly. The site has Algolia DocSearch with contextual (per-version) search,
+  but the index does not cover the current documentation. On 2026-12-10 the
+  `d7y.io` index held docs records for versions v2.0.2 through v2.1.0 and 29
+  records for `next`, and none for v2.1.x through v2.5.0. The latest version,
+  v2.5.0, is what `/docs/` serves, and its pages carry the `docs-default-v2.5.0`
+  search tag, so a search from the homepage or the latest docs returns no docs
+  results: "scheduler" and "dfdaemon" return nothing, and single letters return
+  only video session pages.
+
+  Bruce Hamilton's note: It appears that the only results in a local search is
+  to
+  [Best Practices for Accelerated Image Distribution Using Dragonfly](https://d7y.io/videos/sessions/en/2023-05-02/).
+  Test: Just input the letters "a" "b" "c" singularly and so on by themselves in
+  the search box.
 
 - Does the website publish a sitemap?
 
@@ -1295,10 +1319,10 @@ agent-facing investment: the kapa.ai "Ask AI" assistant.
 
 #### Usability, accessibility and devices
 
-- Reproduce the mobile-overflow problem in
-  [dragonflyoss/d7y.io#427](https://github.com/dragonflyoss/d7y.io/issues/427)
-  at common breakpoints and fix it; it has been open nearly six months without a
-  maintainer response.
+- Fix the mobile-overflow problem in
+  [dragonflyoss/d7y.io#427](https://github.com/dragonflyoss/d7y.io/issues/427);
+  device testing for this analysis found horizontal scrolling on the homepage
+  only. It has been open nearly six months without a maintainer response.
 - Fix the recorded accessibility defects: correct the footer icon `alt` text,
   add meaningful `alt` text to the 41 homepage images without it and replace the
   6 `alt="button logo"` values, reduce the homepage to one `<h1>`, and
@@ -1316,6 +1340,9 @@ agent-facing investment: the kapa.ai "Ask AI" assistant.
 
 #### SEO, analytics and site-local search
 
+- Re-crawl the Algolia DocSearch index so it covers the current docs versions
+  (v2.5.0 and `next`), and check the crawler configuration so new versions are
+  picked up when they are released.
 - Load `gtag` only for production builds, for example by gating it on Netlify's
   `CONTEXT === 'production'` in `docusaurus.config.js`.
 - Document, even briefly (for example in `dragonflyoss/community`), who

@@ -43,8 +43,9 @@ The top-level documentation recommendations for this project are:
    applying labels to the issues filed from this analysis, and surface the
    existing "how to contribute docs" guide from the published site.
 4. Add baseline AI-agent-readiness assets (`llms.txt`, Markdown-equivalent
-   pages), gate analytics to production deploys, and round out the existing
-   community presence on the site with meeting information.
+   pages), re-crawl the site search index so it covers the current docs, gate
+   analytics to production deploys, and round out the existing community
+   presence on the site with meeting information.
 
 ## High-level action 1: Usability and accessibility baseline
 
@@ -55,7 +56,8 @@ Related material:
 
 Reproduce the reported layout problems at common breakpoints (360px, 768px,
 1024px) using browser dev tools (the issue's Safari/Chrome screenshots are a
-starting point), identify the offending CSS/theme customizations in
+starting point; iPhone testing for this analysis found horizontal scrolling on
+the homepage only), identify the offending CSS/theme customizations in
 `src/css/custom.css` or theme overrides, and fix or adjust them. Confirm the
 top-nav, sidebar, in-page TOC, and Algolia search modal are all usable on a
 small viewport after the fix. Note that the issue is an unaddressed report from
@@ -166,5 +168,14 @@ gate `gtag` on Netlify's `CONTEXT === 'production'` build environment variable
 in `docusaurus.config.js` so previews stop reporting to the production property.
 No action is needed for indexing: previews already serve `x-robots-tag: noindex`
 and every page carries a canonical link back to `https://d7y.io`.
+
+### Issue 4: Re-crawl the site search index for the current docs
+
+The Algolia DocSearch index (`appId: 50KU9JDRGZ`, index `d7y.io`) has docs
+records for v2.0.2 through v2.1.0 and a few for `next`, and none for v2.1.x
+through v2.5.0. Because search is contextual, a search from the homepage or the
+latest (v2.5.0) docs returns no docs results. Re-crawl the index so it covers
+the current versions, and check the crawler configuration so each new docs
+version is indexed when it is released.
 
 [rfc-keywords]: https://www.rfc-editor.org/rfc/rfc2119
