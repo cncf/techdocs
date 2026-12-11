@@ -26,29 +26,27 @@ To use this template:
 1. For each analysis area in this document (such as Information Architecture)
    copy and paste the questions for the area from [criteria.md](../criteria.md)
    to follow the introduction "We evaluate on the following:". Format the
-   questions as a bulleted list with their answers as indented paragraphs. When
-   an answer has several parts, split it into more than one indented paragraph.
-   When an answer lists several items, put them in an indented nested list after
-   a lead-in sentence. For example:
-
-   ```markdown
-   - Does the instructional content cover the project's major use cases?
-
-     Partly. The task pages cover installation and the most common
-     configuration.
-
-     The following use cases have no task or tutorial:
-
-     - Running behind a proxy
-     - Upgrading between releases
-   ```
-
+   questions as a bulleted list with their answers as indented paragraphs. See
+   [Formatting answers to criteria questions](#formatting-answers-to-criteria-questions).
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
 1. Add comments for a section as indicated and provide ratings for areas in the
    ratings tables.
 
 For the full analysis procedure, see [Analysis how-to](../howto.md).
+
+### Formatting answers to criteria questions
+
+Succinct, one-paragraph answers to criteria questions are preferred, but not at
+the expense of sufficient context.
+
+When a paragraph contains two or more main ideas (observations or
+recommendations), reduce to multiple (shorter) paragraphs with one idea per
+paragraph.
+
+Short enumerations within a paragraph are okay, but when a paragraph contains an
+enumeration of three or more multi-word phrases or clauses, put the enumerated
+items in a bulleted list to follow the paragraph.
 
 > Author's Note: Delete this "About this template" section after you have
 > customized this template for a specific project. Create the link to the
