@@ -9,6 +9,7 @@ author GitHub handle: hivecommons-hive, iRaindrop
 project website: https://d7y.io
 project docs main page: https://d7y.io/docs/next/
 project docs GitHub repo: https://github.com/dragonflyoss/d7y.io
+criteria last revised: 12/10/2026
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
