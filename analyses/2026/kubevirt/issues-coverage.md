@@ -1,9 +1,9 @@
 # Issue coverage report
 
 This report maps every recommendation in
-`.github/input/ai-ranked-recommendations.csv` to the numbered issue files in
-`.github/output/issues/`. It is kept outside the issues directory so it is not
-uploaded as an issue.
+`analyses/2026/kubevirt/ai-ranked-recommendations.md` to the numbered issue
+files in `analyses/2026/kubevirt/issues/`. It is kept outside the issues
+directory so it is not uploaded as an issue.
 
 ## Issues
 
@@ -22,7 +22,7 @@ uploaded as an issue.
 | #9009 | Add landing pages to Compute, Network, and Storage                                       | backlog | `9009-add-section-landing-pages.md`            |
 | #9010 | Rename API-centric titles and group legacy workload pages                                | backlog | `9010-rename-api-page-titles.md`               |
 | #9011 | Remove or archive legacy installation content                                            | high    | `9011-remove-legacy-installation-content.md`   |
-| #9012 | Document the VirtualMachineBackup API                                                    | high    | `9012-document-virtual-machine-backup-api.md`  |
+| #9012 | Document the VirtualMachineBackup API                                                    | high    | `9012-document-virtualmachinebackup-api.md`    |
 | #9013 | Document the CrossArchitectureVirtualization gate, PortRanges, and migration compression | high    | `9013-document-v19-features.md`                |
 | #9014 | Create a virtctl command reference                                                       | high    | `9014-create-virtctl-reference.md`             |
 | #9015 | Add a feature-gate table                                                                 | high    | `9015-add-feature-gate-table.md`               |

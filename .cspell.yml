@@ -111,7 +111,6 @@ words:
   - yaspeller
   - kubevirt
   - viewports
-  - rniw
   - zstd
   - vmexport
   - numa
@@ -138,3 +137,4 @@ words:
   - Fraunces
   - frontmatter
   - howto
+  - virtualmachinebackup
