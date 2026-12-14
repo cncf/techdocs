@@ -9,6 +9,7 @@ author GitHub handle: _HANDLE_
 project website: _PROJECT-WEBSITE_
 project docs main page: _PROJECT-DOC-URL_
 project docs GitHub repo: _PROJECT-DOC-REPO_
+criteria last revised: _CRITERIA-REVISED_
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
@@ -23,16 +24,33 @@ To use this template:
    document.
 1. Respond to suggestions and text variables shown between square brackets (but
    is not link text).
+1. Replace `_CRITERIA-REVISED_` in the frontmatter with the `Last revised` date
+   from the frontmatter of [criteria.md](../criteria.md), so the analysis
+   records which revision of the criteria it answers.
 1. For each analysis area in this document (such as Information Architecture)
    copy and paste the questions for the area from [criteria.md](../criteria.md)
    to follow the introduction "We evaluate on the following:". Format the
-   questions as a bulleted list with their answers as indented paragraphs.
+   questions as a bulleted list with their answers as indented paragraphs. See
+   [Formatting answers to criteria questions](#formatting-answers-to-criteria-questions).
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
 1. Add comments for a section as indicated and provide ratings for areas in the
    ratings tables.
 
 For the full analysis procedure, see [Analysis how-to](../howto.md).
+
+### Formatting answers to criteria questions
+
+Succinct, one-paragraph answers to criteria questions are preferred, but not at
+the expense of sufficient context.
+
+When a paragraph contains two or more main ideas (observations or
+recommendations), reduce to multiple (shorter) paragraphs with one idea per
+paragraph.
+
+Short enumerations within a paragraph are okay, but when a paragraph contains an
+enumeration of three or more multi-word phrases or clauses, put the enumerated
+items in a bulleted list to follow the paragraph.
 
 > Author's Note: Delete this "About this template" section after you have
 > customized this template for a specific project. Create the link to the
@@ -113,8 +131,8 @@ concern:
   software, aimed at people who intend to use the project software.
 - **Contributor documentation:** concerns documentation for new and existing
   contributors to the _PROJECT_ OSS project.
-- **Website:** concerns the mechanics of publishing the documentation, and
-  includes branding, website structure, and maintainability.
+- **Website and infrastructure:** concerns the mechanics of publishing the
+  documentation, and includes branding, website structure, and maintainability.
 
 Each section begins with summary ratings based on a rubric with appropriate
 [criteria](../criteria.md) ratings for the section, then proceeds to:
@@ -150,7 +168,7 @@ to their area of concern:
 
 - [Project documentation](#project-documentation)
 - [Contributor documentation](#contributor-documentation)
-- [Website and documentation infrastructure](#website-and-infrastructure)
+- [Website and infrastructure](#website-and-infrastructure)
 
 Examples of CNCF documentation that demonstrate the analysis criteria are linked
 from the [criteria](../criteria.md) specification.
@@ -182,13 +200,13 @@ _PROJECT_ is an **incubating** project of CNCF. This means that the project
 should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
-| Criterion                  | [Rating (1-5)](#rating-values) |
-| -------------------------- | ------------------------------ |
-| Information architecture   | [rating (1-5)]                 |
-| New user content           | [rating (1-5)]                 |
-| Content maintainability    | [rating (1-5)]                 |
-| Content creation processes | [rating (1-5)]                 |
-| Inclusive language         | [rating (1-5)]                 |
+| Criterion                                  | [Rating (1-5)](#rating-values) |
+| ------------------------------------------ | ------------------------------ |
+| Information architecture                   | [rating (1-5)]                 |
+| New user content                           | [rating (1-5)]                 |
+| Content maintainability and site mechanics | [rating (1-5)]                 |
+| Content creation processes                 | [rating (1-5)]                 |
+| Inclusive language                         | [rating (1-5)]                 |
 
 ### Comments
 
@@ -202,8 +220,8 @@ Documentation rubric.
 
 #### Information architecture
 
-The overall structure (pages/subpages/sections/subsections) of the project
-documentation.
+Provides an analysis of the overall structure
+(pages/subpages/sections/subsections) of the project documentation.
 
 We evaluate on the following:
 
@@ -224,7 +242,7 @@ We evaluate on the following:
 > criteria.md and answer them. Follow with any general comments about the area
 > which can include strengths and weaknesses.
 
-#### Content maintainability & site mechanics
+#### Content maintainability and site mechanics
 
 As a project scales, concerns like localized (translated) content and versioning
 become large maintenance burdens, particularly if you don’t plan for them.
@@ -268,7 +286,7 @@ We evaluate on the following:
 
 #### New user content
 
-#### Content maintainability & site mechanics
+#### Content maintainability and site mechanics
 
 #### Content creation processes
 
@@ -287,12 +305,12 @@ _PROJECT_ is an **incubating** project of CNCF. This means that the project
 should be _developing_ professional-quality, criteria-based documentation
 alongside the project code.
 
-| Criterion                                 | [Rating (1-5)](#rating-values) |
-| ----------------------------------------- | ------------------------------ |
-| Communication methods documented          | [rating (1-5)]                 |
-| Beginner friendly issue backlog           | [rating (1-5)]                 |
-| “New contributor” getting started content | [rating (1-5)]                 |
-| Project governance documentation          | [rating (1-5)]                 |
+| Criterion                               | [Rating (1-5)](#rating-values) |
+| --------------------------------------- | ------------------------------ |
+| Communication methods documented        | [rating (1-5)]                 |
+| Beginner friendly issue backlog         | [rating (1-5)]                 |
+| New contributor getting started content | [rating (1-5)]                 |
+| Project governance documentation        | [rating (1-5)]                 |
 
 ### Comments
 
@@ -383,7 +401,7 @@ alongside the project code.
 | Usability, accessibility, and devices | [rating (1-5)]                 |
 | Branding and design                   | [rating (1-5)]                 |
 | Case studies and social proof         | [rating (1-5)]                 |
-| SEO, Analytics, and site-local search | [rating (1-5)]                 |
+| SEO, analytics and site-local search  | [rating (1-5)]                 |
 | Maintenance planning                  | [rating (1-5)]                 |
 | AI agent readiness                    | [rating (1-5)]                 |
 
@@ -413,13 +431,12 @@ keeping source files in two places:
 - makes it more complicated to generate the documentation from source files
 
 Ideally, all website files should be in the **website repo** itself.
-Alternatively, files should be brought into the website repo via git submodules
+Alternatively, files should be brought into the website repo via git submodules.
 
 If a project chooses to keep source files in multiple repos, they need a clearly
 documented strategy for managing mirrored files and new contributions.
 
-The core requirements also include criteria for maturity levels but are
-applicable to all maturity levels.
+The core requirements are applicable to all maturity levels.
 
 We evaluate on the following:
 
@@ -428,7 +445,7 @@ We evaluate on the following:
 > from criteria.md and answer them. Follow with any general comments about the
 > area which can include strengths and weaknesses.
 
-#### Usability, accessibility and devices
+#### Usability, accessibility, and devices
 
 Most CNCF websites are accessed from mobile and other non-desktop devices at
 least 10-20% of the time. Planning for this early in the website's design will
@@ -472,11 +489,11 @@ We evaluate on the following:
 > from criteria.md and answer them. Follow with any general comments about the
 > area which can include strengths and weaknesses.
 
-#### SEO, Analytics and site-local search
+#### SEO, analytics and site-local search
 
-SEO helps users find the project and it's documentation, and analytics helps you
+SEO helps users find the project and its documentation, and analytics helps you
 monitor site traffic and diagnose issues like page 404s. Intra-site search,
-while optional, can offer the readers a site-focused search results.
+while optional, can offer readers site-focused search results.
 
 We evaluate on the following:
 
@@ -497,7 +514,7 @@ We evaluate on the following:
 > criteria.md and answer them. Follow with any general comments about the area
 > which can include strengths and weaknesses.
 
-#### AI Agent Readiness
+#### AI agent readiness
 
 AI agents—coding assistants, bots, and agentic search tools—increasingly read
 documentation on a user's behalf, making them a new audience alongside human
@@ -522,17 +539,17 @@ We evaluate on the following:
 
 #### Core website requirements
 
-#### Usability, accessibility and devices
+#### Usability, accessibility, and devices
 
 #### Branding and design
 
 #### Case studies and social proof
 
-#### SEO, Analytics and site-local search
+#### SEO, analytics and site-local search
 
 #### Maintenance planning
 
-#### AI Agent Readiness
+#### AI agent readiness
 
 #### References
 
