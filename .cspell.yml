@@ -111,6 +111,10 @@ words:
   - yaspeller
   - kubevirt
   - viewports
+  - zstd
+  - vmexport
+  - numa
+  - uefi
   - inclusivenaming
   - hivecommons
   - clubanderson
@@ -133,3 +137,4 @@ words:
   - Fraunces
   - frontmatter
   - howto
+  - virtualmachinebackup
