@@ -2,7 +2,7 @@
 title: Dragonfly Documentation Analysis
 tags: [Dragonfly]
 created: 2026-12-01
-modified: 2026-12-12
+modified: 2026-12-14
 toc_max_heading_level: 4
 author: Quality Hive, Bruce Hamilton
 author GitHub handle: hivecommons-hive, iRaindrop
@@ -102,7 +102,7 @@ documents live in the `dragonflyoss/community` repo and are linked from the
 - Non-English content; the site publishes English documentation only.
 - A systematic freshness spot-check of docs content against the current v2.5.0
   release (goal (1) of issue #335). The freshness notes under
-  [Content maintainability & site mechanics](#content-maintainability--site-mechanics)
+  [Content maintainability and site mechanics](#content-maintainability-and-site-mechanics)
   are based on the version-management mechanism and a small number of observed
   examples, not a full sample. Goal (2) is in scope: the
   information-architecture and new-user recommendations address it directly.
@@ -172,13 +172,13 @@ licensing issues.
 Dragonfly is a **graduated** project of CNCF. This means that the project should
 have _very high_ standards for documentation.
 
-| Criterion                  | [Rating (1-5)](#rating-values) |
-| -------------------------- | ------------------------------ |
-| Information architecture   | 3                              |
-| New user content           | 3                              |
-| Content maintainability    | 3                              |
-| Content creation processes | 3                              |
-| Inclusive language         | 4                              |
+| Criterion                                  | [Rating (1-5)](#rating-values) |
+| ------------------------------------------ | ------------------------------ |
+| Information architecture                   | 3                              |
+| New user content                           | 3                              |
+| Content maintainability and site mechanics | 3                              |
+| Content creation processes                 | 3                              |
+| Inclusive language                         | 4                              |
 
 ### Comments
 
@@ -428,7 +428,7 @@ each component's ports are open, but it does not show the expected output of a
 first download or how to tell that a download went through the P2P network, as
 the Lightweight Deployment page does with its back-to-source and cache timings.
 
-#### Content maintainability & site mechanics
+#### Content maintainability and site mechanics
 
 As a project scales, concerns like localized (translated) content and versioning
 become large maintenance burdens, particularly if you don’t plan for them.
@@ -635,7 +635,7 @@ We evaluate on the following:
 - State which operating systems and architectures are supported on the Binaries
   page.
 
-#### Content maintainability & site mechanics
+#### Content maintainability and site mechanics
 
 - Decide with maintainers whether the default documentation link should point to
   the current release (`/docs/`) instead of `next`, since this is the main lever
@@ -666,12 +666,12 @@ We evaluate on the following:
 Dragonfly is a **graduated** project of CNCF. This means that the project should
 have _very high_ standards for documentation.
 
-| Criterion                                 | [Rating (1-5)](#rating-values) |
-| ----------------------------------------- | ------------------------------ |
-| Communication methods documented          | 4                              |
-| Beginner friendly issue backlog           | 2                              |
-| “New contributor” getting started content | 3                              |
-| Project governance documentation          | 4                              |
+| Criterion                               | [Rating (1-5)](#rating-values) |
+| --------------------------------------- | ------------------------------ |
+| Communication methods documented        | 4                              |
+| Beginner friendly issue backlog         | 2                              |
+| New contributor getting started content | 3                              |
+| Project governance documentation        | 4                              |
 
 ### Comments
 
@@ -1019,7 +1019,7 @@ We evaluate on the following:
 
   Yes. `http://d7y.io/` returns a 301 to `https://d7y.io/`.
 
-#### Usability, accessibility and devices
+#### Usability, accessibility, and devices
 
 Most CNCF websites are accessed from mobile and other non-desktop devices at
 least 10-20% of the time. Planning for this early in the website's design will
@@ -1318,7 +1318,7 @@ agent-facing investment: the kapa.ai "Ask AI" assistant.
 - Add the CNCF logo near the bottom of the homepage.
 - Add "©" to the footer copyright line.
 
-#### Usability, accessibility and devices
+#### Usability, accessibility, and devices
 
 - Fix the mobile-overflow problem in
   [dragonflyoss/d7y.io#427](https://github.com/dragonflyoss/d7y.io/issues/427);
