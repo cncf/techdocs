@@ -1,5 +1,5 @@
 ---
-title: Add copyright and trademark notices to the docs site footer
+title: 'Add copyright and trademark notices to the docs site footer'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

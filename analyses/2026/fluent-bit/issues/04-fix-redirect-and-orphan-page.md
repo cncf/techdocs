@@ -1,5 +1,5 @@
 ---
-title: Fix the metrics_selector redirect and the page missing from SUMMARY.md
+title: 'Fix the metrics_selector redirect and the page missing from SUMMARY.md'
 labels: [bug]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

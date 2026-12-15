@@ -1,5 +1,5 @@
 ---
-title: Add a glossary, a FAQ, and where to get help
+title: 'Add a glossary, a FAQ, and where to get help'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

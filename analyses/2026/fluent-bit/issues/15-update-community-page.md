@@ -1,5 +1,5 @@
 ---
-title: Update the Community page
+title: 'Update the Community page'
 labels: [documentation]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---

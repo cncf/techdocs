@@ -1,5 +1,5 @@
 ---
-title: Update the Enterprise page listing
+title: 'Update the Enterprise page listing'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---

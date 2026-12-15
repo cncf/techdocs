@@ -1,5 +1,5 @@
 ---
-title: Add a Getting started page
+title: 'Add a Getting started page'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

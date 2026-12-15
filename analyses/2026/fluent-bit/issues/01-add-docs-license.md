@@ -1,5 +1,5 @@
 ---
-title: Add a license file for the documentation
+title: 'Add a license file for the documentation'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

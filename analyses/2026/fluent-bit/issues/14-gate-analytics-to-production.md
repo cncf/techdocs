@@ -1,5 +1,5 @@
 ---
-title: Load Google Analytics only in production builds
+title: 'Load Google Analytics only in production builds'
 labels: [bug]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---

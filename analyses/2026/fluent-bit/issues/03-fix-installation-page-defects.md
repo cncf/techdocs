@@ -1,5 +1,5 @@
 ---
-title: Fix defects in the installation and local testing pages
+title: 'Fix defects in the installation and local testing pages'
 labels: [bug]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

@@ -1,5 +1,5 @@
 ---
-title: Return 404 for missing pages and add robots.txt and llms.txt
+title: 'Return 404 for missing pages and add robots.txt and llms.txt'
 labels: [bug]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---

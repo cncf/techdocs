@@ -1,5 +1,6 @@
 ---
-title: Fix the website footer: legal notices, placeholder links, and email form
+title:
+  'Fix the website footer: legal notices, placeholder links, and email form'
 labels: [bug]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---

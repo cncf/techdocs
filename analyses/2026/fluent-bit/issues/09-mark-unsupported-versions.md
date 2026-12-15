@@ -1,5 +1,5 @@
 ---
-title: Mark end-of-life and development docs versions
+title: 'Mark end-of-life and development docs versions'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

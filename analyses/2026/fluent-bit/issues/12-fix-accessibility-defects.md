@@ -1,5 +1,5 @@
 ---
-title: Fix accessibility defects found by an automated scan
+title: 'Fix accessibility defects found by an automated scan'
 labels: [bug, good first issue]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---

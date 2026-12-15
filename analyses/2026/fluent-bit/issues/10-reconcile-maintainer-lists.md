@@ -1,5 +1,5 @@
 ---
-title: Reconcile MAINTAINERS.md files with fluent/.project
+title: 'Reconcile MAINTAINERS.md files with fluent/.project'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

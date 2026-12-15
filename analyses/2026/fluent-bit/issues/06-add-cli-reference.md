@@ -1,5 +1,5 @@
 ---
-title: Add a complete command-line reference
+title: 'Add a complete command-line reference'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---

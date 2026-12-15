@@ -1,5 +1,5 @@
 ---
-title: Document the version branches, backports, and PR previews
+title: 'Document the version branches, backports, and PR previews'
 labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---
