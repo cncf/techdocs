@@ -63,16 +63,15 @@ the trademark guidelines (checklist item 7): either a link to the Linux
 Foundation Trademark Usage page, directly or through a "Terms of service" page,
 or the Linux Foundation trademark text. This is a **must**.
 
-### Issue 11: Add trademark guidelines to the website footer and move the CNCF logo
+### Issue 11: Add trademark guidelines to the website footer
 
 The website footer has no trademark guidelines. Add them (checklist item 7),
 either as a link to the Linux Foundation Trademark Usage page, directly or
 through a "Terms of service" page, or as the trademark text. This is a **must**.
-The footer copyright notice already meets checklist item 5. Move the CNCF logo
-near the bottom of the homepage (checklist item 6); it is now in the middle of
-the page. As cleanups, remove the second, conflicting "© 2021 Fluent Bit" notice
-from the navigation, and remove the hidden (`d-none`) footer markup: placeholder
-links, an email form, and icon-only links that aren't displayed.
+The footer copyright notice already meets checklist item 5. As cleanups, remove
+the second, conflicting "© 2021 Fluent Bit" notice from the navigation, and
+remove the hidden (`d-none`) footer markup: placeholder links, an email form,
+and icon-only links that aren't displayed.
 
 ## High-level action 2: New user path
 

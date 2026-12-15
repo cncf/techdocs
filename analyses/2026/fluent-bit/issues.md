@@ -51,14 +51,14 @@ maintainer action in [implementation.md](implementation.md#maintainer-actions).
 
 ### fluent/fluent-bit-website
 
-| File                                                                                     | Title                                                                 | Labels                    | Already filed |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------- | ------------- |
-| [`issues/11-fix-website-footer.md`](issues/11-fix-website-footer.md)                     | Add trademark guidelines to the website footer and move the CNCF logo | `bug`                     | -             |
-| [`issues/12-fix-accessibility-defects.md`](issues/12-fix-accessibility-defects.md)       | Fix accessibility defects found by an automated scan                  | `bug`, `good first issue` | -             |
-| [`issues/13-return-404-add-robots-llms.md`](issues/13-return-404-add-robots-llms.md)     | Return 404 for missing pages and add robots.txt and llms.txt          | `bug`                     | -             |
-| [`issues/14-gate-analytics-to-production.md`](issues/14-gate-analytics-to-production.md) | Load Google Analytics only in production builds                       | `bug`                     | -             |
-| [`issues/15-update-community-page.md`](issues/15-update-community-page.md)               | Update the Community page                                             | `documentation`           | -             |
-| [`issues/16-update-enterprise-page.md`](issues/16-update-enterprise-page.md)             | Update the Enterprise page listing                                    | `enhancement`             | -             |
+| File                                                                                     | Title                                                        | Labels                    | Already filed |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------- | ------------- |
+| [`issues/11-fix-website-footer.md`](issues/11-fix-website-footer.md)                     | Add trademark guidelines to the website footer               | `bug`                     | -             |
+| [`issues/12-fix-accessibility-defects.md`](issues/12-fix-accessibility-defects.md)       | Fix accessibility defects found by an automated scan         | `bug`, `good first issue` | -             |
+| [`issues/13-return-404-add-robots-llms.md`](issues/13-return-404-add-robots-llms.md)     | Return 404 for missing pages and add robots.txt and llms.txt | `bug`                     | -             |
+| [`issues/14-gate-analytics-to-production.md`](issues/14-gate-analytics-to-production.md) | Load Google Analytics only in production builds              | `bug`                     | -             |
+| [`issues/15-update-community-page.md`](issues/15-update-community-page.md)               | Update the Community page                                    | `documentation`           | -             |
+| [`issues/16-update-enterprise-page.md`](issues/16-update-enterprise-page.md)             | Update the Enterprise page listing                           | `enhancement`             | -             |
 
 ### fluent/fluent-bit
 

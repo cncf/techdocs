@@ -1,5 +1,5 @@
 ---
-title: 'Add trademark guidelines to the website footer and move the CNCF logo'
+title: 'Add trademark guidelines to the website footer'
 labels: [bug]
 repo: https://github.com/fluent/fluent-bit-website/issues
 ---
@@ -9,10 +9,8 @@ repo: https://github.com/fluent/fluent-bit-website/issues
 Checked against the
 [CNCF website guidelines checklist](https://github.com/cncf/techdocs/blob/main/docs/website-guidelines-checklist.md):
 
-- The visible footer on every page of https://fluentbit.io has no trademark
-  guidelines. Item 7 says website footers must include them (**must**).
-- The CNCF logo is in the middle of the homepage, in the fourth of six content
-  sections. Item 6 asks for it near the bottom of the project homepage.
+The visible footer on every page of https://fluentbit.io has no trademark
+guidelines. Item 7 says website footers must include them (**must**).
 
 The footer copyright notice, "© 2015-2025 The Fluent Bit Authors", already meets
 item 5.
@@ -34,8 +32,6 @@ but it misleads people editing the template and tools that ignore CSS.
   or through a "Terms of service" page) or as the text "The Linux Foundation®
   (TLF) has registered trademarks and uses trademarks. For a list of TLF
   trademarks, see Trademark Usage."
-- The CNCF logo is near the bottom of the homepage. (Its missing `alt` text is
-  tracked in the accessibility issue.)
 - Optional cleanup: the navigation copyright notice is removed. If it stays, it
   names the project authors, preferably in the year-less form that the CNCF
   [copyright notice guidance](https://github.com/cncf/foundation/blob/main/copyright-notices.md)

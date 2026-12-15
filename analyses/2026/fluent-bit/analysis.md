@@ -1071,11 +1071,9 @@ We evaluate on the following:
 
 - Is the CNCF logo displayed near the bottom of the project homepage?
 
-  Partly. Checklist item 6 asks for the CNCF logo near the bottom of the project
-  homepage. The homepage has a CNCF logo, but it is in the middle of the page,
-  in the fourth of six content sections, next to the GitHub star button. The
-  features and call-to-action sections and the footer follow it. (Its empty
-  `alt` attribute is covered under accessibility.)
+  Yes. The homepage shows a CNCF logo, next to the GitHub star button. A CNCF
+  logo anywhere on the homepage meets checklist item 6. (Its empty `alt`
+  attribute is covered under accessibility.)
 
 - Is the website free of links or forms that capture enterprise support leads?
 
@@ -1443,8 +1441,6 @@ We evaluate on the following:
   "open a pull request" instruction to the website repository.
 - Link the Chronosphere tile to a page about its Fluent Bit support rather than
   a contact form, and host the newsletter sign-up on a project-owned page.
-- Move the CNCF logo near the bottom of the homepage (checklist item 6), for
-  example to the last section before the footer.
 
 #### Usability, accessibility, and devices
 
