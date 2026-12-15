@@ -4,11 +4,16 @@ labels: [enhancement]
 repo: https://github.com/fluent/fluent-bit-docs/issues
 ---
 
+<!-- cSpell:ignore centos opensearch -->
+
 ## Description
 
 - There is no glossary. "Key concepts" defines some terms, but terms such as
   chunk, task, coroutine, and processor are defined only where they're used.
-- There is no FAQ section; the only FAQ is a heading on the Docker page.
+- There is no FAQ page. Four pages have their own FAQ section:
+  `installation/downloads/docker.md`,
+  `installation/downloads/linux/redhat-centos.md`,
+  `installation/downloads/windows.md`, and `pipeline/outputs/opensearch.md`.
 - No page tells readers where to ask a question or report a problem. The
   Troubleshooting page explains diagnostic tools but doesn't mention Slack,
   GitHub issues, or GitHub Discussions.
@@ -16,7 +21,8 @@ repo: https://github.com/fluent/fluent-bit-docs/issues
 ## Completion criteria
 
 - A glossary page is in the navigation and linked from "Key concepts".
-- A FAQ page is linked from Troubleshooting.
+- A FAQ page is linked from Troubleshooting. It consolidates or links to the
+  four page-level FAQ sections.
 - Troubleshooting and the docs landing page have a "Get help" section that names
   Slack, GitHub issues, and GitHub Discussions.
 

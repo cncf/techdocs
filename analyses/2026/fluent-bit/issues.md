@@ -48,18 +48,23 @@ maintainer action in [implementation.md](implementation.md#maintainer-actions).
 | [`issues/07-add-glossary-faq-get-help.md`](issues/07-add-glossary-faq-get-help.md)         | Add a glossary, a FAQ, and where to get help                           | `enhancement` | -             |
 | [`issues/08-document-version-model.md`](issues/08-document-version-model.md)               | Document the version branches, backports, and PR previews              | `enhancement` | -             |
 | [`issues/09-mark-unsupported-versions.md`](issues/09-mark-unsupported-versions.md)         | Mark end-of-life and development docs versions                         | `enhancement` | -             |
-| [`issues/10-reconcile-maintainer-lists.md`](issues/10-reconcile-maintainer-lists.md)       | Reconcile MAINTAINERS.md files with fluent/.project                    | `enhancement` | -             |
 
 ### fluent/fluent-bit-website
 
-| File                                                                                     | Title                                                                    | Labels                    | Already filed |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------- | ------------- |
-| [`issues/11-fix-website-footer.md`](issues/11-fix-website-footer.md)                     | Fix the website footer: legal notices, placeholder links, and email form | `bug`                     | -             |
-| [`issues/12-fix-accessibility-defects.md`](issues/12-fix-accessibility-defects.md)       | Fix accessibility defects found by an automated scan                     | `bug`, `good first issue` | -             |
-| [`issues/13-return-404-add-robots-llms.md`](issues/13-return-404-add-robots-llms.md)     | Return 404 for missing pages and add robots.txt and llms.txt             | `bug`                     | -             |
-| [`issues/14-gate-analytics-to-production.md`](issues/14-gate-analytics-to-production.md) | Load Google Analytics only in production builds                          | `bug`                     | -             |
-| [`issues/15-update-community-page.md`](issues/15-update-community-page.md)               | Update the Community page                                                | `documentation`           | -             |
-| [`issues/16-update-enterprise-page.md`](issues/16-update-enterprise-page.md)             | Update the Enterprise page listing                                       | `enhancement`             | -             |
+| File                                                                                     | Title                                                        | Labels                    | Already filed |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------- | ------------- |
+| [`issues/11-fix-website-footer.md`](issues/11-fix-website-footer.md)                     | Fix the website footer and copyright notices                 | `bug`                     | -             |
+| [`issues/12-fix-accessibility-defects.md`](issues/12-fix-accessibility-defects.md)       | Fix accessibility defects found by an automated scan         | `bug`, `good first issue` | -             |
+| [`issues/13-return-404-add-robots-llms.md`](issues/13-return-404-add-robots-llms.md)     | Return 404 for missing pages and add robots.txt and llms.txt | `bug`                     | -             |
+| [`issues/14-gate-analytics-to-production.md`](issues/14-gate-analytics-to-production.md) | Load Google Analytics only in production builds              | `bug`                     | -             |
+| [`issues/15-update-community-page.md`](issues/15-update-community-page.md)               | Update the Community page                                    | `documentation`           | -             |
+| [`issues/16-update-enterprise-page.md`](issues/16-update-enterprise-page.md)             | Update the Enterprise page listing                           | `enhancement`             | -             |
+
+### fluent/fluent-bit
+
+| File                                                                                 | Title                                               | Labels     | Already filed |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------- | ---------- | ------------- |
+| [`issues/10-reconcile-maintainer-lists.md`](issues/10-reconcile-maintainer-lists.md) | Confirm which Fluent Bit maintainer list is correct | `question` | -             |
 
 <!-- markdownlint-enable line-length -->
 

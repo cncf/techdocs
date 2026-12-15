@@ -49,8 +49,9 @@ The content was generated on 2026-12-15 from a research pass over:
   [`b146306`](https://github.com/fluent/fluent-bit-website/tree/b146306b4f9a3521921202708441321b9d2b159a)
 - the governance files of the `fluent/fluent-bit` code repository at commit
   [`da48beb`](https://github.com/fluent/fluent-bit/tree/da48bebbd878116853252914d9766491449e770f)
-- the `fluent/.project` repository, whose `maintainers.yaml` is treated as the
-  source of truth for project ownership
+- the `fluent/.project` repository, whose `maintainers.yaml` names the code
+  repository's `MAINTAINERS.md` as the source of truth for the
+  `fluent-bit-maintainers` team
 - issue, label, and pull request data from the GitHub API
 
 The following tool results are cited:
@@ -353,8 +354,9 @@ We evaluate on the following:
 
   Partly. The
   [Troubleshooting](https://docs.fluentbit.io/manual/administration/troubleshooting)
-  page covers diagnostic tools and exit codes. There is no FAQ section; the only
-  FAQ is a heading on the Docker page.
+  page covers diagnostic tools and exit codes. There is no FAQ page. Four pages
+  have their own FAQ section: Docker, Red Hat and CentOS, Windows, and the
+  OpenSearch output.
 
 #### New user content
 
@@ -446,11 +448,9 @@ We evaluate on the following:
 - Does the default documentation match the current release of the project?
 
   Yes. The default variant is `5.2`, built from the `5.2` branch, and the
-  current release is v5.2.2 (2026-12-14). The Docker tag table on the
-  [Docker](https://docs.fluentbit.io/manual/installation/downloads/docker) page
-  lists 5.2.1 as the newest tag. The release workflow in `fluent/fluent-bit`
-  opens a PR that updates this table, and no such PR for 5.2.2 had been opened
-  when this analysis was written, one day after the release.
+  current release is v5.2.2 (2026-12-14). The release workflow in
+  `fluent/fluent-bit` opens a docs PR that updates the Docker tag table on the
+  [Docker](https://docs.fluentbit.io/manual/installation/downloads/docker) page.
 
 - Can readers select the documentation version that matches a supported release
   they use?
@@ -515,7 +515,7 @@ The freshness spot-check found these defects in pages a new user reads first:
   the Windows section uses the image `my-repo/fluent-bit:1.8.4`, Docker log
   paths from before the removal of dockershim, and the phrase "v1.5.0 and
   later".
-- [Running a logging pipeline locally](https://docs.fluentbit.io/manual/local-testing/logging-pipeline):
+- [Run a logging pipeline locally](https://docs.fluentbit.io/manual/local-testing/logging-pipeline):
   the Compose file uses the obsolete `version: "3.7"` key, an unpinned
   `fluent/fluent-bit` image, and `elasticsearch:7.17.6`. It mounts only
   `fluent-bit.conf`, so the YAML tab of the example doesn't work as written.
@@ -589,8 +589,8 @@ We evaluate on the following:
 - Does the project identify a person or team that owns the website?
 
   Yes. The website repository has a `MAINTAINERS.md` with five maintainers. One
-  of them (`paigerduty`) isn't in the `fluent/.project` `maintainers.yaml`,
-  which is the source of truth for project ownership (see
+  of them (`paigerduty`) isn't in the code repository `MAINTAINERS.md` or in
+  `fluent/.project` `maintainers.yaml` (see
   [Project governance documentation](#project-governance-documentation)).
 
 #### Inclusive language
@@ -682,10 +682,10 @@ contributors, and the code repository has governance, security, and maintainer
 documents. The gaps are in what connects these documents:
 
 - The website's community page and footer don't lead to the contributor guides,
-  the code of conduct, or GitHub Discussions, and several footer links are
-  placeholders.
+  the code of conduct, or GitHub Discussions.
 - The docs issue backlog has two open issues and no labels for beginners.
-- Three maintainer lists disagree with each other and with `fluent/.project`.
+- The four maintainer lists disagree, and the docs and website lists don't say
+  how they relate to the code repository list.
 
 The following sections contain brief assessments of each element of the
 Contributor Documentation rubric.
@@ -723,8 +723,7 @@ We evaluate on the following:
 
   Partly. GitHub Discussions is enabled on the code repository but not linked
   from the website or the docs. The newsletter sign-up on the community page
-  goes to a vendor page (`chronosphere.io/fluent-bit/#subscribe`), and the "News
-  Letter" link in the footer is a placeholder (`#`).
+  goes to a vendor page (`chronosphere.io/fluent-bit/#subscribe`).
 
 - If the project holds recurring community meetings, does the website explain
   how to find and join them?
@@ -811,9 +810,8 @@ We evaluate on the following:
 
 - Is the contributor guide linked from the website?
 
-  No. The "Contributing" link in the website footer is a placeholder (`#`), and
-  the community page doesn't link to any contributor guide. The docs site
-  doesn't link to `CONTRIBUTING.md` either.
+  No. Neither the visible website footer nor the community page links to a
+  contributor guide. The docs site doesn't link to `CONTRIBUTING.md` either.
 
 - Is there a community repository or a dedicated community section on the
   website?
@@ -845,19 +843,24 @@ We evaluate on the following:
 
 - Is there a list of current maintainers, such as a MAINTAINERS or OWNERS file?
 
-  Yes, but the lists disagree. `fluent/.project` `maintainers.yaml` is the
-  source of truth for project ownership, and lists 11 members in the
-  `fluent-bit-maintainers` team:
+  Yes, but the lists disagree. The `fluent-bit-maintainers` team in
+  `fluent/.project` `maintainers.yaml` is annotated with "Source of truth:
+  https://github.com/fluent/fluent-bit/blob/master/MAINTAINERS.md", so the code
+  repository file is the project's stated authority:
 
-  - The code repository `MAINTAINERS.md` lists 10 of them; it omits `eschabell`.
-  - The docs repository `MAINTAINERS.md` lists 5 of them.
+  - The code repository `MAINTAINERS.md` lists 10 people.
+  - `maintainers.yaml` lists 11: the same 10 and `eschabell`.
+  - The docs repository `MAINTAINERS.md` lists 5 of the 11.
   - The website repository `MAINTAINERS.md` lists 5 people, including
-    `paigerduty`, who isn't in `maintainers.yaml`. It misspells "Palo Alto
-    Networks" as "Pala Alto Networks" and keeps a "Documentation portion" column
-    copied from the docs file.
+    `paigerduty`, who is in neither the code repository file nor
+    `maintainers.yaml`. It misspells "Palo Alto Networks" as "Pala Alto
+    Networks" and keeps a "Documentation portion" column copied from the docs
+    file.
 
-  If the docs and website lists are meant to be subsets, they should say so and
-  link to `maintainers.yaml`.
+  This analysis doesn't decide which list is correct. The maintainers should
+  confirm whether `maintainers.yaml` should match the code repository file, and
+  whether the docs and website lists are subsets; if they are, they should say
+  so and link to the code repository file.
 
 - Is a code of conduct linked from the website?
 
@@ -895,9 +898,6 @@ We evaluate on the following:
   Community page.
 - Fix the community meeting entry: make the title and cadence agree, and link to
   a calendar invite or a page with the day, time, and meeting link.
-- Replace the placeholder footer links ("News Letter", "Contributing",
-  "Community List", "Feedback", "Related Projects") with real targets or remove
-  them.
 - Fix the `aria-label` of the homepage GitHub star button.
 
 #### Beginner friendly issue backlog
@@ -918,9 +918,10 @@ We evaluate on the following:
 
 #### Project governance documentation
 
-- Make the `MAINTAINERS.md` files in the code, docs, and website repositories
-  agree with `fluent/.project` `maintainers.yaml`, or state that they list a
-  subset and link to `maintainers.yaml`.
+- Ask the maintainers to confirm which maintainer list is correct, following the
+  code repository `MAINTAINERS.md` that `maintainers.yaml` names as its source
+  of truth, and to make the docs and website lists say whether they are subsets
+  of it.
 - Link the code of conduct from the website footer.
 - Update the supported versions table in `SECURITY.md`.
 - Consider adding a reviewer role to the contributor ladder, so that
@@ -953,8 +954,8 @@ The core requirements are where the project falls short:
 
 - The docs repository has no license file, which is a **must** fix.
 - The docs site has no copyright or trademark notice.
-- The website's copyright year is stale. Its footer has no trademark notice and
-  has 16 placeholder links, including "Privacy Policy" and "Terms & Conditions".
+- The website shows two copyright notices that disagree, and its footer has no
+  trademark notice and no Terms or Privacy link.
 
 The following sections contain brief assessments of each element of the Website
 and documentation infrastructure rubric.
@@ -1010,8 +1011,10 @@ We evaluate on the following:
   authors or CNCF rather than the origin company?
 
   Partly. The website footer reads "© 2015-2025 The Fluent Bit Authors", which
-  names the project authors but has a stale year. The docs site footer has no
-  copyright notice.
+  names the project authors but has a stale year. The navigation, rendered from
+  `layouts/partials/header.html`, also carries "© 2021 Fluent Bit. All rights
+  reserved", which doesn't name the authors and gives a different year. The docs
+  site footer has no copyright notice.
 
 - Does the footer include the trademark guidelines as a link to the Linux
   Foundation Trademark Usage page, directly through a "Terms of Service" page,
@@ -1019,9 +1022,10 @@ We evaluate on the following:
   uses trademarks."? (For a list of TLF trademarks, see
   [Trademark Usage](https://www.linuxfoundation.org/trademark-usage/)).
 
-  No. Neither footer has trademark text or a link. The website footer's "Terms &
-  Conditions", "Privacy Policy", "Sitemap", and "Disclaimer" links all point to
-  `#`.
+  No. Neither footer has trademark text or a link, and the visible website
+  footer has no Terms or Privacy link. `layouts/partials/footer.html` does
+  contain "Terms & Conditions", "Privacy Policy", "Sitemap", and "Disclaimer"
+  links to `#`, but they are inside a `d-none` container and aren't displayed.
 
 - Does the website repository contain a license file in its root?
 
@@ -1115,26 +1119,28 @@ contrast, focus order, and layout) weren't evaluated. Six pages were scanned:
 
 <!-- markdownlint-disable line-length -->
 
-| Page                                                                           | Violations                                              |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| [Docs landing page](https://docs.fluentbit.io/manual)                          | `aria-allowed-attr` (1 node: GitBook search box)        |
-| [Ubuntu](https://docs.fluentbit.io/manual/installation/downloads/linux/ubuntu) | `aria-allowed-attr` (1 node: GitBook search box)        |
-| [Tail input](https://docs.fluentbit.io/manual/pipeline/inputs/tail)            | `aria-allowed-attr` (1 node: GitBook search box)        |
-| [Website homepage](https://fluentbit.io/)                                      | `button-name` (1), `link-name` (2), `meta-viewport` (1) |
-| [Community](https://fluentbit.io/community/)                                   | `button-name` (1), `link-name` (2), `meta-viewport` (1) |
-| [How it works](https://fluentbit.io/how-it-works/)                             | `button-name` (1), `link-name` (2), `meta-viewport` (1) |
+| Page                                                                           | Violations                                       |
+| ------------------------------------------------------------------------------ | ------------------------------------------------ |
+| [Docs landing page](https://docs.fluentbit.io/manual)                          | `aria-allowed-attr` (1 node: GitBook search box) |
+| [Ubuntu](https://docs.fluentbit.io/manual/installation/downloads/linux/ubuntu) | `aria-allowed-attr` (1 node: GitBook search box) |
+| [Tail input](https://docs.fluentbit.io/manual/pipeline/inputs/tail)            | `aria-allowed-attr` (1 node: GitBook search box) |
+| [Website homepage](https://fluentbit.io/)                                      | `meta-viewport` (1)                              |
+| [Community](https://fluentbit.io/community/)                                   | `meta-viewport` (1)                              |
+| [How it works](https://fluentbit.io/how-it-works/)                             | `meta-viewport` (1)                              |
 
 <!-- markdownlint-enable line-length -->
 
 The docs violation is in GitBook's own search component and can only be fixed by
-GitBook. The website violations are in the shared footer and head templates, so
-one fix applies to every page:
+GitBook. The website violation, `maximum-scale=1` in
+`layouts/partials/head.html`, stops users from zooming and is in a shared
+template, so one fix applies to every page.
 
-- `button-name`: the submit button of the footer "Stay Updated" email form
-  contains only an icon.
-- `link-name`: the footer Slack and X links contain only an empty `<i>` element.
-- `meta-viewport`: `maximum-scale=1` in `layouts/partials/head.html` stops users
-  from zooming.
+Because jsdom loads no stylesheet, the first scan also reported `button-name`
+and `link-name` on the footer's hidden email form and icon-only links. Those
+elements are inside a Bootstrap `d-none` container and aren't displayed, so the
+results above come from a rerun with `.d-none{display:none!important}` added.
+The visible footer social links have `aria-label="social link"`, so both have
+the same uninformative name.
 
 We evaluate on the following:
 
@@ -1217,7 +1223,7 @@ We evaluate on the following:
 
   No. The website repository has a `data/testimonial.yml` file, but it holds
   placeholder entries ("John Source", "Sofware Engineer Lfyt") and isn't
-  rendered on any page. The footer link "User testimonials" points to `#`.
+  rendered on any page.
 
 - Does the website link to or embed community talks or presentations?
 
@@ -1281,8 +1287,8 @@ We evaluate on the following:
 
   Yes for the website. The docs site doesn't load Google Analytics; GitBook's
   built-in analytics may be in use, which this analysis couldn't check. Scarf
-  tracking pixels in the README, "Lab resources", and "Download and install"
-  pages count views.
+  tracking pixels in 21 Markdown files on `master`, including the README, count
+  views.
 
 - Is search-engine indexing disabled for website previews and builds of
   non-default branches?
@@ -1413,12 +1419,14 @@ We evaluate on the following:
 - **Must:** add a copyright notice and the Linux Foundation trademark text or
   link to the docs site footer (GitBook supports a custom footer) and the
   trademark text to the website footer. Update the website copyright year, or
-  generate it at build time.
-- Replace or remove the 16 placeholder (`#`) links in the website footer
-  (`data/footer.yml` and `layouts/partials/footer.html`). Link "Privacy Policy"
-  and "Terms & Conditions" to the Linux Foundation policies.
-- Connect the footer "Stay Updated" email form to a project-owned newsletter, or
-  remove it. The form has no `action`, so submitted addresses go nowhere.
+  generate it at build time, and remove the conflicting "© 2021 Fluent Bit"
+  notice from the navigation.
+- Add visible "Privacy Policy" and "Terms & Conditions" links to the website
+  footer that point to the Linux Foundation policies.
+- As lower-priority cleanup, remove the hidden (`d-none`) footer markup in
+  `layouts/partials/footer.html`: 16 links to `#`, an email form with no
+  `action`, and icon-only links. It isn't displayed, but it misleads anyone
+  editing the template and automated tools that ignore CSS.
 - Alphabetize or randomize the Enterprise list, document vetting, and point the
   "open a pull request" instruction to the website repository.
 - Link the Chronosphere tile to a page about its Fluent Bit support rather than
@@ -1427,8 +1435,8 @@ We evaluate on the following:
 
 #### Usability, accessibility, and devices
 
-- Fix the three website template defects found by the scan: the icon-only "Stay
-  Updated" button, the icon-only footer links, and `maximum-scale=1`.
+- Remove `maximum-scale=1` from the website's viewport tag, and give the visible
+  footer social links distinct names, such as "Slack" and "X".
 - Add `alt` text to docs images in the Markdown source.
 - Add an `h1` to the How it works page.
 - Run a full scan in a browser, including color contrast, keyboard, and mobile
@@ -1442,7 +1450,7 @@ We evaluate on the following:
 #### Case studies and social proof
 
 - Publish the testimonials that `data/testimonial.yml` is designed for, or
-  delete the placeholder data and the footer link.
+  delete the placeholder data.
 - Add a case studies page, starting with CNCF end-user case studies that name
   Fluent Bit.
 - Collect recorded talks on one page.

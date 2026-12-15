@@ -9,12 +9,8 @@ repo: https://github.com/fluent/fluent-bit-website/issues
 ## Description
 
 An axe-core 4.14.1 scan (WCAG 2.0 and 2.1 A and AA) of the homepage, Community,
-and How it works pages found the same defects on each page, because they come
-from shared templates:
+and How it works pages found one violation on each page, from a shared template:
 
-- `button-name`: the "Stay Updated" submit button contains only an icon
-  (`<i class="fa fa-send">`).
-- `link-name`: the footer Slack and X links contain only an empty `<i>` element.
 - `meta-viewport`: `maximum-scale=1` in `layouts/partials/head.html` stops users
   from zooming.
 
@@ -24,6 +20,8 @@ Inspection of the homepage found:
 - The GitHub star button's `aria-label` is "Star webuiprovider/fluent on
   GitHub".
 - How it works has no `h1`.
+- The visible footer Slack and X links both have `aria-label="social link"`, so
+  screen readers can't tell them apart.
 
 The scan ran on static HTML, so it didn't check color contrast or keyboard
 navigation.

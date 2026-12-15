@@ -13,8 +13,10 @@ HTML where they expect a text file.
 
 ## Completion criteria
 
-- Missing paths return HTTP 404 with the Hugo `404.html` page. On Cloudflare
-  Pages this works when `404.html` is at the root of the output directory.
+- The repository has a `layouts/404.html` template. It has none now, so Hugo
+  generates no `404.html`, which is the likely cause of the soft 404s.
+- Missing paths return HTTP 404 with that page. On Cloudflare Pages this works
+  when `404.html` is at the root of the output directory.
 - `/robots.txt` allows indexing and points to `sitemap.xml`.
 - `/llms.txt` describes the project and links to
   https://docs.fluentbit.io/manual/llms.txt.

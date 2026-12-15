@@ -38,8 +38,8 @@ The top-level documentation recommendations for this project are:
 3. Write down the docs version model and make the published versions match it.
 4. Repair the website's footer, community page, Enterprise page, accessibility
    defects, and HTTP status codes.
-5. Align the maintainer lists with `fluent/.project` and make contributor
-   material easy to find from the sites.
+5. Ask the maintainers to confirm which maintainer list is correct and make
+   contributor material easy to find from the sites.
 
 Each high-level action lists the issues in [issues.md](issues.md) that implement
 it. Actions that only maintainers can take, such as creating labels, are listed
@@ -63,10 +63,13 @@ trademark text or a link to its Trademark Usage page. This is a **must**.
 ### Issue 11: Fix the website footer
 
 The website footer has a stale copyright year (2015-2025), no trademark notice,
-16 placeholder links, and an email form that doesn't submit anywhere. Add the
-trademark text, generate the year at build time, link the legal links to the
-Linux Foundation policies, move the CNCF logo to the footer, and remove or fill
-in the placeholder links. The legal notice is a **must**.
+and no visible Terms or Privacy link, and the navigation shows a second,
+conflicting "© 2021 Fluent Bit" notice. Add the trademark text, generate the
+year at build time, remove the navigation notice, add Terms and Privacy links to
+the Linux Foundation policies, and move the CNCF logo to the footer. The legal
+notice is a **must**. At lower priority, remove the hidden (`d-none`) footer
+markup: placeholder links, an email form, and icon-only links that aren't
+displayed.
 
 ## High-level action 2: New user path
 
@@ -92,8 +95,9 @@ Add a page that lists every `fluent-bit` command-line flag, generated from
 
 ### Issue 7: Add a glossary, a FAQ, and "get help" information
 
-Add a glossary based on "Key concepts", a FAQ linked from Troubleshooting, and a
-"Get help" section that names Slack, GitHub issues, and GitHub Discussions.
+Add a glossary based on "Key concepts", a FAQ linked from Troubleshooting that
+consolidates the four page-level FAQ sections, and a "Get help" section that
+names Slack, GitHub issues, and GitHub Discussions.
 
 ## High-level action 3: Versioning
 
@@ -118,14 +122,15 @@ Fix the `processor/metrics_selector` redirect in `.gitbook.yaml` and add
 
 ### Issue 12: Fix accessibility defects found by the scan
 
-Fix the icon-only button, the icon-only footer links, the zoom restriction, the
-missing `h1` on How it works, the CNCF logo `alt` text, and the GitHub star
-button `aria-label`. Then run a full scan in a browser.
+Fix the zoom restriction, the missing `h1` on How it works, the CNCF logo `alt`
+text, the GitHub star button `aria-label`, and the identical "social link" names
+on the footer links. Then run a full scan in a browser.
 
 ### Issue 13: Return 404 for missing pages and add `robots.txt` and `llms.txt`
 
-Configure Cloudflare Pages to serve the Hugo `404.html` with HTTP 404, and add a
-`robots.txt` and an `llms.txt` that points to the docs.
+Add a `layouts/404.html` template, which the website repository doesn't have, so
+that Hugo generates a `404.html` that Cloudflare Pages serves with HTTP 404. Add
+a `robots.txt` and an `llms.txt` that points to the docs.
 
 ### Issue 14: Load Google Analytics only in production
 
@@ -144,11 +149,12 @@ link each company to a page about its Fluent Bit support, and document vetting.
 
 ## High-level action 5: Maintainers and contributors
 
-### Issue 10: Reconcile the maintainer lists with `fluent/.project`
+### Issue 10: Confirm which Fluent Bit maintainer list is correct
 
-Make the `MAINTAINERS.md` files in the docs, website, and code repositories
-agree with `fluent/.project` `maintainers.yaml`, or state that they are subsets
-and link to it.
+`fluent/.project` `maintainers.yaml` names the code repository `MAINTAINERS.md`
+as its source of truth, but lists one more person than that file. The docs and
+website lists differ from both. Ask the maintainers which list is correct and
+whether the docs and website lists are subsets, then align the files.
 
 ## Maintainer actions
 
