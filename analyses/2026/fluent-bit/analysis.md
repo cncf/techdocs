@@ -55,8 +55,7 @@ The content was generated on 2026-12-15 from a research pass over:
 
 The following tool results are cited:
 
-- [`afdocs check`](https://www.npmjs.com/package/afdocs) against
-  https://docs.fluentbit.io/manual
+- [`afdocs check`](https://afdocs.dev/) against https://docs.fluentbit.io/manual
 - [CLOMonitor](https://clomonitor.io/projects/cncf/fluentd) reports for the
   `fluentd` project
 - an automated accessibility scan with axe-core 4.14.1, run on static HTML in
@@ -524,7 +523,7 @@ The freshness spot-check found these defects in pages a new user reads first:
   the Podman example uses `-rm` instead of `--rm`.
 - The `.gitbook.yaml` redirect for `processor/metrics_selector` points to
   `metrics_selector.md`, but the file is `metrics-selector.md`, so
-  https://docs.fluentbit.io/manual/processor/metrics_selector returns a 404.
+  `https://docs.fluentbit.io/manual/processor/metrics_selector` returns a 404.
 
 #### Content creation processes
 

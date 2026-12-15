@@ -11,7 +11,7 @@ repo: https://github.com/fluent/fluent-bit-docs/issues
 - `.gitbook.yaml` redirects `processor/metrics_selector` to
   `./pipeline/processors/metrics_selector.md`, but the file is
   `metrics-selector.md`.
-  https://docs.fluentbit.io/manual/processor/metrics_selector returns 404, so
+  `https://docs.fluentbit.io/manual/processor/metrics_selector` returns 404, so
   old links to the page are broken.
 - `administration/configuring-fluent-bit/files-schema-structure.md` isn't listed
   in `SUMMARY.md`, so readers can't reach it from the navigation.
