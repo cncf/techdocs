@@ -954,8 +954,7 @@ The core requirements are where the project falls short:
 
 - The docs repository has no license file, which is a **must** fix.
 - The docs site has no copyright or trademark notice.
-- The website shows two copyright notices that disagree, and its footer has no
-  trademark notice and no Terms or Privacy link.
+- The website footer has no trademark notice.
 
 The following sections contain brief assessments of each element of the Website
 and documentation infrastructure rubric.
@@ -1011,10 +1010,11 @@ We evaluate on the following:
   authors or CNCF rather than the origin company?
 
   Partly. The website footer reads "© 2015-2025 The Fluent Bit Authors", which
-  names the project authors but has a stale year. The navigation, rendered from
-  `layouts/partials/header.html`, also carries "© 2021 Fluent Bit. All rights
-  reserved", which doesn't name the authors and gives a different year. The docs
-  site footer has no copyright notice.
+  meets checklist item 5: it is at the bottom of the page and names the project
+  authors. The docs site footer has no copyright notice. Separately, the
+  navigation, rendered from `layouts/partials/header.html`, carries "© 2021
+  Fluent Bit. All rights reserved". The checklist doesn't address a second
+  notice, but this one doesn't name the authors and disagrees with the footer.
 
 - Does the footer include the trademark guidelines as a link to the Linux
   Foundation Trademark Usage page, directly through a "Terms of Service" page,
@@ -1022,10 +1022,12 @@ We evaluate on the following:
   uses trademarks."? (For a list of TLF trademarks, see
   [Trademark Usage](https://www.linuxfoundation.org/trademark-usage/)).
 
-  No. Neither footer has trademark text or a link, and the visible website
-  footer has no Terms or Privacy link. `layouts/partials/footer.html` does
-  contain "Terms & Conditions", "Privacy Policy", "Sitemap", and "Disclaimer"
-  links to `#`, but they are inside a `d-none` container and aren't displayed.
+  No. Neither footer has trademark text or a link to Trademark Usage, which
+  checklist item 7 requires ("Must include trademark guidelines"). The visible
+  website footer also has no "Terms of service" page that could carry the link.
+  `layouts/partials/footer.html` does contain "Terms & Conditions", "Privacy
+  Policy", "Sitemap", and "Disclaimer" links to `#`, but they are inside a
+  `d-none` container and aren't displayed.
 
 - Does the website repository contain a license file in its root?
 
@@ -1049,8 +1051,10 @@ We evaluate on the following:
 - If the project has converted to the Series LLC model, does the footer use the
   statement "Copyright © $PROJECT_NAME a Series of LF Projects, LLC."?
 
-  Not applicable. Nothing in the repositories or sites indicates that Fluent Bit
-  has converted to the Series LLC model.
+  Unknown. The repositories and sites don't say whether Fluent Bit has converted
+  to the Series LLC model, and they wouldn't be expected to. CNCF staff need to
+  check. If it has converted, both footers need the statement from checklist
+  item 7.
 
 - If the website lists companies that offer support, is the list alphabetized or
   randomized on load?
@@ -1068,8 +1072,11 @@ We evaluate on the following:
 
 - Is the CNCF logo displayed near the bottom of the project homepage?
 
-  Partly. A CNCF logo is in the middle of the homepage, next to the GitHub star
-  button, with an empty `alt` attribute. The footer has no CNCF logo.
+  Partly. Checklist item 6 asks for the CNCF logo near the bottom of the project
+  homepage. The homepage has a CNCF logo, but it is in the middle of the page,
+  in the fourth of six content sections, next to the GitHub star button. The
+  features and call-to-action sections and the footer follow it. (Its empty
+  `alt` attribute is covered under accessibility.)
 
 - Is the website free of links or forms that capture enterprise support leads?
 
@@ -1416,13 +1423,19 @@ We evaluate on the following:
 
 - **Must:** add a `LICENSE` file to `fluent/fluent-bit-docs`. CNCF projects
   usually license documentation under CC BY 4.0.
-- **Must:** add a copyright notice and the Linux Foundation trademark text or
-  link to the docs site footer (GitBook supports a custom footer) and the
-  trademark text to the website footer. Update the website copyright year, or
-  generate it at build time, and remove the conflicting "© 2021 Fluent Bit"
-  notice from the navigation.
-- Add visible "Privacy Policy" and "Terms & Conditions" links to the website
-  footer that point to the Linux Foundation policies.
+- **Must:** add a copyright notice (checklist item 5) and the trademark
+  guidelines (checklist item 7) to the docs site footer. GitBook supports a
+  custom footer. For the trademark guidelines, either link to
+  [Trademark Usage](https://www.linuxfoundation.org/trademark-usage/), directly
+  or through a "Terms of service" page, or include the Linux Foundation
+  trademark text.
+- **Must:** add the trademark guidelines (checklist item 7) to the website
+  footer, by either route.
+- As a cleanup, not a requirement, remove the "© 2021 Fluent Bit" notice from
+  the website navigation. For new or updated notices, consider the year-less
+  form that the CNCF
+  [copyright notice guidance](https://github.com/cncf/foundation/blob/main/copyright-notices.md)
+  recommends, such as "Copyright The Fluent Bit Authors."
 - As lower-priority cleanup, remove the hidden (`d-none`) footer markup in
   `layouts/partials/footer.html`: 16 links to `#`, an email form with no
   `action`, and icon-only links. It isn't displayed, but it misleads anyone
@@ -1431,7 +1444,8 @@ We evaluate on the following:
   "open a pull request" instruction to the website repository.
 - Link the Chronosphere tile to a page about its Fluent Bit support rather than
   a contact form, and host the newsletter sign-up on a project-owned page.
-- Move the CNCF logo to the footer, with `alt` text.
+- Move the CNCF logo near the bottom of the homepage (checklist item 6), for
+  example to the last section before the footer.
 
 #### Usability, accessibility, and devices
 

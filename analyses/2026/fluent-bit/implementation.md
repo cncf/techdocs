@@ -32,7 +32,8 @@ copyright and licensing issues.
 The top-level documentation recommendations for this project are:
 
 1. Meet the legal requirements on both sites: a license for the docs repository,
-   and copyright and trademark notices in both footers (**must**).
+   a copyright notice in the docs site footer, and trademark guidelines in both
+   footers (**must**).
 2. Give new users a path through the docs: a "Getting started" page, correct
    installation pages, a CLI reference, and a glossary and FAQ.
 3. Write down the docs version model and make the published versions match it.
@@ -57,19 +58,21 @@ repository and to every maintained version branch. This is a **must**.
 ### Issue 2: Add copyright and trademark notices to the docs site footer
 
 The docs site footer is empty. Configure the GitBook site footer with a
-copyright notice that names the Fluent Bit Authors and with the Linux Foundation
-trademark text or a link to its Trademark Usage page. This is a **must**.
+copyright notice that names the Fluent Bit Authors (checklist item 5) and with
+the trademark guidelines (checklist item 7): either a link to the Linux
+Foundation Trademark Usage page, directly or through a "Terms of service" page,
+or the Linux Foundation trademark text. This is a **must**.
 
-### Issue 11: Fix the website footer
+### Issue 11: Add trademark guidelines to the website footer and move the CNCF logo
 
-The website footer has a stale copyright year (2015-2025), no trademark notice,
-and no visible Terms or Privacy link, and the navigation shows a second,
-conflicting "© 2021 Fluent Bit" notice. Add the trademark text, generate the
-year at build time, remove the navigation notice, add Terms and Privacy links to
-the Linux Foundation policies, and move the CNCF logo to the footer. The legal
-notice is a **must**. At lower priority, remove the hidden (`d-none`) footer
-markup: placeholder links, an email form, and icon-only links that aren't
-displayed.
+The website footer has no trademark guidelines. Add them (checklist item 7),
+either as a link to the Linux Foundation Trademark Usage page, directly or
+through a "Terms of service" page, or as the trademark text. This is a **must**.
+The footer copyright notice already meets checklist item 5. Move the CNCF logo
+near the bottom of the homepage (checklist item 6); it is now in the middle of
+the page. As cleanups, remove the second, conflicting "© 2021 Fluent Bit" notice
+from the navigation, and remove the hidden (`d-none`) footer markup: placeholder
+links, an email form, and icon-only links that aren't displayed.
 
 ## High-level action 2: New user path
 
