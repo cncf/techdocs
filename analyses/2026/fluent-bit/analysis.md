@@ -1051,10 +1051,9 @@ We evaluate on the following:
 - If the project has converted to the Series LLC model, does the footer use the
   statement "Copyright © $PROJECT_NAME a Series of LF Projects, LLC."?
 
-  Unknown. The repositories and sites don't say whether Fluent Bit has converted
-  to the Series LLC model, and they wouldn't be expected to. CNCF staff need to
-  check. If it has converted, both footers need the statement from checklist
-  item 7.
+  Not applicable. CNCF confirmed during review of this analysis that Fluent
+  isn't one of the Series LLC projects. Neither footer needs the Series LLC
+  copyright statement. Check this again if Fluent converts later.
 
 - If the website lists companies that offer support, is the list alphabetized or
   randomized on load?
