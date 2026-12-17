@@ -239,7 +239,7 @@ Example:
 
 ## Website and infrastructure
 
-<a id="minimal-website-requirements"></a> <a id="single-source-requirement"></a>
+<a id="minimal-website-requirements"></a> <a id="single-source-requirement"></a><a id="website"></a>
 
 ### Core website requirements
 
