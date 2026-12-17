@@ -29,7 +29,8 @@ expectations.
 
 - Are task pages titled with the goal that the user accomplishes?
 - Are tasks written as numbered, step-by-step instructions?
-- Can user-facing features have a corresponding task or tutorial be listed?
+- Which user-facing features were checked, and which lack a corresponding task
+  or tutorial?
 - Does the documentation include conceptual content that explains what the
   project does and how it works?
 - Does the documentation tell users where to get help when it does not answer
@@ -182,8 +183,7 @@ Example:
 - Are documentation issues distinguished from other issues, for example with a
   "documentation" label?
 - Are documentation issues labeled by effort level or required expertise?
-- Are open documentation issues kept current, with all issues in the last 12
-  months updated or closed?
+- Has every open documentation issue been updated within the last 12 months?
 - Do documentation issues describe what is missing or incorrect and suggest a
   fix?
 - Do documentation issues state how the problem affects readers of the
@@ -417,8 +417,9 @@ portable, and easier to maintain.
   appended or substituted for the extension?
 - Does the documentation site publish an `llms.txt` file at the site root or
   docs root?
-- If present, does `llms.txt` follow the llmstxt.org structure and its links
-  resolve successfully to Markdown versions of pages?
+- If present, does `llms.txt` follow the llmstxt.org structure?
+- If present, do all links in `llms.txt` resolve successfully?
+- If present, do all links in `llms.txt` point to Markdown versions of pages?
 - If present, does `robots.txt` allow AI agents and crawlers to access the
   documentation?
 - Are pages rendered server-side or statically generated, rather than assembled
