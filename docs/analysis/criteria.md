@@ -1,6 +1,6 @@
 ---
 title: Assessment criteria and examples
-Last revised: 12/10/2026
+Last revised: 12/16/2026
 ---
 
 We recommend reading the
@@ -29,21 +29,22 @@ expectations.
 
 - Are task pages titled with the goal that the user accomplishes?
 - Are tasks written as numbered, step-by-step instructions?
-- Does each user-facing feature have a corresponding task or tutorial?
+- Can user-facing features have a corresponding task or tutorial be listed?
 - Does the documentation include conceptual content that explains what the
   project does and how it works?
 - Does the documentation tell users where to get help when it does not answer
   their question?
-- Does the instructional content cover the project's major use cases?
-- Does the top-level navigation organize the documentation logically, so that no
-  high-level restructuring is needed?
+- Does the instructional content cover each use case that the project's homepage
+  or README names?
+- Does each top-level navigation section have a single, clearly named purpose,
+  with no page that fits better in a different section?
 - If the product builds on or incorporates another product, does the
   documentation link to instructions for installing and configuring that
   product?
 - If the product exposes an API, is there a complete API reference, whether
   written manually or generated automatically?
-- If the product provides a CLI, is there a complete CLI reference, whether
-  written manually or generated automatically?
+- If the product provides a CLI, does the CLI reference cover every command and
+  flag listed by the tool's --help output?
 - If the project serves more than one user role, are tasks organized by role or
   audience?
 - Is the documentation organized or labeled by content type (conceptual,
@@ -103,7 +104,7 @@ become large maintenance burdens if you don’t plan for them.
 - Does the site directory structure support localization, for example with one
   content folder per language?
 - Is release-specific information documented in release notes?
-- Is the documentation free of duplicate or near-duplicate sections?
+- Can any duplicate or near-duplicate sections be listed?
 - Is the information that graphics convey also available in the surrounding text
   or alt text?
 - Is the site generator's localization (i18n) support configured?
@@ -132,7 +133,8 @@ the same kind of review and approval processes as code.
   by the project?
 - Does the project identify a person or role that reviews documentation pull
   requests, for example in a CODEOWNERS file?
-- Does the project identify a person or team that owns the website?
+- Does the project identify a person or team (in the repo's MAINTAINERS,
+  CODEOWNERS, or README) who owns the website?
 
 Examples:
 
@@ -146,10 +148,10 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 #### Inclusive language questions
 
-- Are user-facing utility, endpoint, class, and feature names free of words that
-  the Inclusive Naming Initiative (inclusivenaming.org) recommends against?
-- Is the documentation free of subjective difficulty words such as "simple",
-  "easy", or "just"?
+- Are there any user-facing utility, endpoint, class, and feature names that the
+  Inclusive Naming Initiative (inclusivenaming.org) recommends against?
+- Are there any subjective difficulty words such as "simple", "easy", or "just"
+  in the documentation?
 
 ## Contributor documentation
 
@@ -180,8 +182,8 @@ Example:
 - Are documentation issues distinguished from other issues, for example with a
   "documentation" label?
 - Are documentation issues labeled by effort level or required expertise?
-- Are open documentation issues kept current, with stale issues updated or
-  closed?
+- Are open documentation issues kept current, with all issues in the last 12
+  months updated or closed?
 - Do documentation issues describe what is missing or incorrect and suggest a
   fix?
 - Do documentation issues state how the problem affects readers of the
@@ -235,7 +237,7 @@ Example:
 
 - https://github.com/envoyproxy/envoy/blob/main/GOVERNANCE.md
 
-## Website and infrastructure {#website}
+## Website and infrastructure
 
 <a id="minimal-website-requirements"></a> <a id="single-source-requirement"></a>
 
@@ -273,7 +275,7 @@ more information and context.
 - Do links to companies that offer support go to pages that mention support for
   the project?
 - Does each page have a copyright notice at the bottom that names the project
-  authors or CNCF rather than the origin company?
+  authors or CNCF?
 - Does the footer include the trademark guidelines as a link to the Linux
   Foundation Trademark Usage page, directly through a "Terms of Service" page,
   or as the text: "The Linux Foundation® (TLF) has registered trademarks and
@@ -288,8 +290,8 @@ more information and context.
   statement "Copyright © $PROJECT_NAME a Series of LF Projects, LLC."?
 - If the website lists companies that offer support, is the list alphabetized or
   randomized on load?
-- If the website lists companies that offer support, has their vetting been
-  completed?
+- If the website lists companies that offer support, is there a public record of
+  the vetting, such as a linked issue or document?
 - Is the CNCF logo displayed near the bottom of the project homepage?
 - Is the website free of links or forms that capture enterprise support leads?
 - Is the project homepage free of references to the origin company other than a
@@ -317,12 +319,12 @@ It is up to each project to set their own guidelines.
 
 - Are the top navigation, site search, and in-page table of contents available
   on a mobile device?
-- Do images have alt text?
 - Do pages use semantic HTML, such as ordered headings and landmarks, that
   screen readers and text-to-speech tools can navigate?
-- Are all essential website features usable with a keyboard alone?
-- Do text and interface controls have sufficient contrast against their
-  backgrounds?
+- Can the top navigation, site search, version selector, and in-page links be
+  used with only the keyboard?
+- Do text and interface controls meet WCAG 2.1 AA contrast ratios (4.5:1 for
+  body text)?
 - Is the website layout responsive, so that pages are readable on a mobile
   device without horizontal scrolling?
 
@@ -336,7 +338,6 @@ this is branding and marketing.
 - Are the logo, fonts, and colors applied consistently across the website?
 - Does the homepage state what the project does in one or two sentences?
 - Does the project have a distinct logo, font, and color scheme?
-- Is the body text easy to read, with an adequate font size and line length?
 
 Example:
 
@@ -392,7 +393,7 @@ project maintainers aren’t web developers.
 - Does the project recruit or mentor website maintainers from its community?
 - Is the procedure for building and deploying the website documented?
 - Is the website built on tooling that the community supports well, such as Hugo
-  with the Docsy theme or another CNCF-recommended stack?
+  with the Docsy theme?
 
 Example:
 
@@ -411,25 +412,22 @@ portable, and easier to maintain.
 
 #### AI agent readiness questions
 
-- Does the documentation site publish an `llms.txt` file at the site or docs
-  root that follows the llmstxt.org structure (H1 title, blockquote summary, H2
-  sections of link lists)?
-- Do all links in `llms.txt` resolve, point to Markdown versions of pages, and
-  stay in sync with the published site (for example, generated at build time)?
-- Do HTML and Markdown pages include a directive near the top pointing agents to
-  `llms.txt`?
-- Is a clean Markdown version of each page served at the same URL with `.md`
-  appended or substituted, with content matching the HTML version?
-- Are pages rendered server-side or statically generated, with the main content
-  starting near the top of the response rather than behind large navigation or
-  script payloads?
-- Are pages small enough to avoid truncation in an agent's context window, and
-  do tabbed components and code fences serialize cleanly to Markdown?
-- Is the documentation publicly reachable without authentication gates or CDN
-  bot challenges, and do pages use correct HTTP status codes and standard HTTP
-  redirects?
-- Does the project monitor its CLOMonitor "Agent readiness" checks or run
-  `afdocs check` against the site, ideally in CI?
+- Is a Markdown version of each page available at the page URL with `.md`
+  appended or substituted for the extension?
+- Does the documentation site publish an `llms.txt` file at the site root or
+  docs root?
+- If present, does `llms.txt` follow the llmstxt.org structure and its links
+  resolve successfully to Markdown versions of pages?
+- If present, does `robots.txt` allow AI agents and crawlers to access the
+  documentation?
+- Are pages rendered server-side or statically generated, rather than assembled
+  by client-side scripts?
+- Do missing pages return a 404 status code rather than a 200 response?
+- Is each page small enough for an agent to read without truncation (about 50K
+  or fewer characters)?
+- Does the main content of each page start near the top of the response rather
+  than behind navigation or script payloads?
+- Is the documentation reachable without CDN bot challenges?
 
 ## Appendix A - Maturity levels
 
@@ -482,7 +480,7 @@ maturity level: sandbox, incubating, graduated and archived.
 ### Graduated
 
 - Are follow-through actions from the Docs assessment complete?
-- Does **project documentation** fully addresses the needs of stakeholders?
+- Does **project documentation** fully address the needs of stakeholders?
 
 ### Archived
 
