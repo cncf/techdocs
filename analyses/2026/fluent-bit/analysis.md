@@ -327,15 +327,24 @@ We evaluate on the following:
   to the destination product's documentation. The local testing page installs
   Elasticsearch with Docker Compose.
 
-- If the product exposes an API, is there a complete API reference, whether
-  written manually or generated automatically?
+- If the product exposes an API, does the API reference cover every endpoint or
+  public interface that the API exposes, whether written manually or generated
+  automatically?
 
-  Yes. The
-  [Monitoring](https://docs.fluentbit.io/manual/administration/monitoring) page
-  has a table of all HTTP server endpoints (`/api/v1/*`, `/api/v2/*`, including
-  health and hot reload) with descriptions of their metrics. The "Fluent Bit for
-  developers" section documents the C library API and the Go and Wasm plugin
-  interfaces.
+  Partly. The HTTP server registers 12 endpoints in
+  [`src/http_server/`](https://github.com/fluent/fluent-bit/tree/da48bebbd878116853252914d9766491449e770f/src/http_server).
+  The [Monitoring](https://docs.fluentbit.io/manual/administration/monitoring)
+  page documents 9 of them (the `/api/v1/*` and `/api/v2/*` metrics, health,
+  storage, uptime, and reload endpoints), and
+  [Troubleshooting](https://docs.fluentbit.io/manual/administration/troubleshooting)
+  documents `/api/v1/trace`. No page documents `/api/v1/plugins`. The
+  [Library API](https://docs.fluentbit.io/manual/development/library_api) page
+  documents 10 of the 33 functions that
+  [`flb_lib.h`](https://github.com/fluent/fluent-bit/blob/da48bebbd878116853252914d9766491449e770f/include/fluent-bit/flb_lib.h)
+  exports. It covers the core lifecycle (`flb_create`, `flb_input`,
+  `flb_output`, `flb_lib_push`, `flb_start`, `flb_stop`) but not `flb_filter`,
+  `flb_filter_set`, `flb_lib_config_file`, or the processor functions. The Go
+  and Wasm plugin interfaces have their own pages.
 
 - If the product provides a CLI, does the CLI reference cover every command and
   flag listed by the tool's `--help` output?
@@ -504,11 +513,22 @@ We evaluate on the following:
   apart: the Ubuntu page gives "`focal` for Ubuntu 20.04" as its codename
   example while listing only 22.04, 24.04, and 26.04 as supported.
 
+  Pages checked: the six Linux package pages, compared side by side. A scan of
+  all 240 Markdown files on the `5.2` branch for paragraphs of 200 or more
+  characters repeated word for word found seven. All seven are short notes
+  shared by related plugin pages, such as the Elasticsearch and OpenSearch
+  outputs, and none is a duplicated section.
+
 - Is the information that graphics convey also available in the surrounding text
   or alt text?
 
-  Partly. Diagrams are explained by the surrounding text. The rendered images on
-  a sample page had empty `alt` attributes.
+  Yes. All 15 content images in the Markdown source on the `5.2` branch have alt
+  text. The only images without it are tracking pixels and one logo. GitBook
+  shows the alt text as a visible caption under the image and leaves the
+  rendered `alt` attribute empty. This was checked on
+  [Stream processing overview](https://docs.fluentbit.io/manual/stream-processing/overview)
+  and [Sampling](https://docs.fluentbit.io/manual/pipeline/processors/sampling).
+  The diagrams on those pages are also explained in the surrounding text.
 
 - Is the site generator's localization (i18n) support configured?
 
@@ -568,8 +588,10 @@ We evaluate on the following:
 - Does each documentation page give readers a way to send feedback, such as an
   "edit this page" link, a "file an issue" link, or a page rating?
 
-  Partly. Every page has a GitBook "Was this helpful?" rating. There is no
-  per-page "Edit on GitHub" or "file an issue" link.
+  Partly. Every page has a GitBook "Was this helpful?" rating, which the GitBook
+  site template adds. There is no per-page "Edit on GitHub" or "file an issue"
+  link. Pages checked: Ubuntu, Monitoring, Sampling, and Stream processing
+  overview.
 
 - Does each documentation pull request include a preview deployment of the site?
 
@@ -624,13 +646,27 @@ We evaluate on the following:
 - Are there any user-facing utility, endpoint, class, and feature names that the
   Inclusive Naming Initiative (inclusivenaming.org) recommends against?
 
-  No. No plugin, parameter, or endpoint name uses a Tier 1 term. In prose,
-  "Kubernetes Master/API Server" appears twice on the
-  [Kubernetes filter](https://docs.fluentbit.io/manual/pipeline/filters/kubernetes)
-  page; Kubernetes calls this the control plane. "End-of-life", a Tier 3 term,
-  appears on two installation pages. Other matches for "master" are the Git
-  branch name, and matches for "abort" are upstream API names (Amazon S3
-  `AbortMultipartUpload`, gRPC `ABORTED`).
+  Yes, one. The
+  [Record modifier](https://docs.fluentbit.io/manual/pipeline/filters/record-modifier)
+  filter keeps `whitelist_key` as a parameter alias of `allowlist_key` for
+  backward compatibility. The
+  [Head](https://docs.fluentbit.io/manual/pipeline/inputs/head) input page still
+  uses `whitelist_key` in its example. No plugin or endpoint name uses a Tier 1
+  term.
+
+  In prose:
+
+  - "Kubernetes Master/API Server" appears twice on the
+    [Kubernetes filter](https://docs.fluentbit.io/manual/pipeline/filters/kubernetes)
+    page. Kubernetes calls this the control plane.
+  - "Aborted", from the Tier 1 term "abort", appears on seven pages, mostly as
+    "the reload is aborted" in the hot reload and configuration pages.
+  - "End-of-life", a Tier 3 term, appears on two installation pages.
+
+  Other matches for "master" are the Git branch name, and other matches for
+  "abort" are upstream API names (Amazon S3 `AbortMultipartUpload`, gRPC
+  `ABORTED`). This answer is based on a search of all 240 Markdown files on the
+  `5.2` branch for the Tier 1 terms.
 
 - Are there any subjective difficulty words such as "simple", "easy", or "just"
   in the documentation?
@@ -645,6 +681,8 @@ We evaluate on the following:
 
 - Add a complete CLI reference page that lists every `fluent-bit` flag. Generate
   it from `fluent-bit --help` in the release workflow so that it stays current.
+- Document the `/api/v1/plugins` endpoint on the Monitoring page, and the
+  remaining `flb_lib.h` functions on the Library API page.
 - Add a glossary page, building on "Key concepts", and a FAQ, linked from
   Troubleshooting.
 - Add a "Get help" section to Troubleshooting and the landing page that names
@@ -684,6 +722,9 @@ We evaluate on the following:
   Kubernetes filter page.
 - Replace "end-of-life" with "unsupported" or "end of support" where it refers
   to Fluent Bit versions.
+- Use `allowlist_key` in the Head input example, and mark `whitelist_key` as
+  deprecated on the Record modifier page.
+- Replace "the reload is aborted" with "the reload stops" or "the reload fails".
 
 ## Contributor documentation
 
@@ -1029,15 +1070,20 @@ We evaluate on the following:
 
   The docs "Download and install" page also links to the Enterprise page.
 
-- Does each page have a copyright notice at the bottom that names the project
-  authors or CNCF?
+- Does each page have a copyright notice at the bottom?
 
-  Partly. The website footer reads "© 2015-2025 The Fluent Bit Authors", which
-  meets checklist item 5: it is at the bottom of the page and names the project
-  authors. The docs site footer has no copyright notice. Separately, the
-  navigation, rendered from `layouts/partials/header.html`, carries "© 2021
-  Fluent Bit. All rights reserved". The checklist doesn't address a second
-  notice, but this one doesn't name the authors and disagrees with the footer.
+  Partly. The website footer has one on every page, since every page renders the
+  same footer template. The docs site footer has no copyright notice. Checked on
+  the [website homepage](https://fluentbit.io/) and the
+  [docs landing page](https://docs.fluentbit.io/manual).
+
+- Does the copyright notice name the project authors or CNCF?
+
+  Yes. The website footer reads "© 2015-2025 The Fluent Bit Authors", which
+  meets checklist item 5. Separately, the navigation, rendered from
+  `layouts/partials/header.html`, carries "© 2021 Fluent Bit. All rights
+  reserved". The checklist doesn't address a second notice, but this one doesn't
+  name the authors and disagrees with the footer.
 
 - Does the footer include the trademark guidelines as a link to the Linux
   Foundation Trademark Usage page, directly through a "Terms of Service" page,
@@ -1205,9 +1251,10 @@ We evaluate on the following:
   `viewport` meta tag and use responsive frameworks.
 
 Image `alt` text: all 72 images on the website homepage have an `alt` attribute,
-and three are empty, including the CNCF logo. On the docs site, images on a
-sample page had empty `alt` attributes. Image `alt` text in the docs comes from
-the Markdown source, so it can be fixed in the docs repository.
+and three are empty, including the CNCF logo. On the docs site, the Markdown
+source has alt text for every content image, but GitBook renders it as a visible
+caption and leaves the `alt` attribute empty. The fix for that is in GitBook,
+not in the docs repository.
 
 #### Branding and design
 
@@ -1484,7 +1531,8 @@ Fluent Bit repository runs `afdocs check`.
 
 - Remove `maximum-scale=1` from the website's viewport tag, and give the visible
   footer social links distinct names, such as "Slack" and "X".
-- Add `alt` text to docs images in the Markdown source.
+- Ask GitBook to copy Markdown image alt text into the rendered `alt` attribute
+  as well as the caption.
 - Add an `h1` to the How it works page.
 - Run a full scan in a browser, including color contrast, keyboard, and mobile
   checks, and report the GitBook search box defect to GitBook.
