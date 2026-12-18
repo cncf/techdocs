@@ -3,8 +3,6 @@ title: Assessment criteria and examples
 Last revised: 12/17/2026
 ---
 
-import Link from '@docusaurus/Link';
-
 We recommend reading the
 [CNCF sandbox project documentation primer](../sandbox-doc-primer.md) before
 reviewing these criteria. The primer contains key definitions concepts that are
@@ -43,8 +41,9 @@ expectations.
 - If the product builds on or incorporates another product, does the
   documentation link to instructions for installing and configuring that
   product?
-- If the product exposes an API, is there a complete API reference, whether
-  written manually or generated automatically?
+- If the product exposes an API, does the API reference cover every endpoint or
+  public interface that the API exposes, whether written manually or generated
+  automatically?
 - If the product provides a CLI, does the CLI reference cover every command and
   flag listed by the tool's `--help` output?
 - If the project serves more than one user role, are tasks organized by role or
@@ -271,8 +270,8 @@ more information and context.
   new contributions?
 - Do links to companies that offer support go to pages that mention support for
   the project?
-- Does each page have a copyright notice at the bottom that names the project
-  authors or CNCF?
+- Does each page have a copyright notice at the bottom?
+- Does the copyright notice name the project authors or CNCF?
 - Does the footer include the trademark guidelines as a link to the Linux
   Foundation Trademark Usage page, directly through a "Terms of Service" page,
   or as the text: "The Linux Foundation® (TLF) has registered trademarks and

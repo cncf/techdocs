@@ -35,7 +35,7 @@ To use this template:
    Cite the URL or file that supports each answer. See
    [Formatting answers to criteria questions](#formatting-answers-to-criteria-questions).
    If a question's condition does not apply, answer 'Not applicable' and say
-   why.
+   why. For a question about the whole site, say which pages you checked.
 
 1. Optionally follow the questions with comments about the area, such as
    strengths and weaknesses.
