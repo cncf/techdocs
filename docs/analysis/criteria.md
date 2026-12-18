@@ -240,7 +240,9 @@ Example:
 
 ## Website and infrastructure
 
-<Link id="minimal-website-requirements" /> <Link id="single-source-requirement" />
+<Link id="minimal-website-requirements" />
+<Link id="single-source-requirement" />
+<Link id="website" />
 
 ### Core website requirements
 
