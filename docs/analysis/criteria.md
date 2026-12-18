@@ -3,6 +3,8 @@ title: Assessment criteria and examples
 Last revised: 12/16/2026
 ---
 
+import Link from '@docusaurus/Link';
+
 We recommend reading the
 [CNCF sandbox project documentation primer](../sandbox-doc-primer.md) before
 reviewing these criteria. The primer contains key definitions concepts that are
@@ -29,14 +31,13 @@ expectations.
 
 - Are task pages titled with the goal that the user accomplishes?
 - Are tasks written as numbered, step-by-step instructions?
-- Which user-facing features were checked, and which lack a corresponding task
-  or tutorial?
+- Are there any user-facing features that lack a corresponding task or tutorial?
 - Does the documentation include conceptual content that explains what the
   project does and how it works?
 - Does the documentation tell users where to get help when it does not answer
   their question?
-- Does the instructional content cover each use case that the project's homepage
-  or README names?
+- Does the instructional content cover each use case that the project identifies
+  on the site, such as on the homepage?
 - Does each top-level navigation section have a single, clearly named purpose,
   with no page that fits better in a different section?
 - If the product builds on or incorporates another product, does the
@@ -45,7 +46,7 @@ expectations.
 - If the product exposes an API, is there a complete API reference, whether
   written manually or generated automatically?
 - If the product provides a CLI, does the CLI reference cover every command and
-  flag listed by the tool's --help output?
+  flag listed by the tool's `--help` output?
 - If the project serves more than one user role, are tasks organized by role or
   audience?
 - Is the documentation organized or labeled by content type (conceptual,
@@ -102,10 +103,10 @@ become large maintenance burdens if you don’t plan for them.
 - Does the default documentation match the current release of the project?
 - Can readers select the documentation version that matches a supported release
   they use?
-- Does the site directory structure support localization, for example with one
-  content folder per language?
+- Does the site directory structure support localization, such as one content
+  folder per language?
 - Is release-specific information documented in release notes?
-- Can any duplicate or near-duplicate sections be listed?
+- Are there any duplicate or near-duplicate sections?
 - Is the information that graphics convey also available in the surrounding text
   or alt text?
 - Is the site generator's localization (i18n) support configured?
@@ -132,7 +133,7 @@ the same kind of review and approval processes as code.
   documentation?
 - Does the project have a documentation style guide, either adopted or written
   by the project?
-- Does the project identify a person or role that reviews documentation pull
+- Does the project identify a person or role who reviews documentation pull
   requests, for example in a CODEOWNERS file?
 - Does the project identify a person or team (in the repo's MAINTAINERS,
   CODEOWNERS, or README) who owns the website?
@@ -181,7 +182,7 @@ Example:
 #### Beginner friendly issue backlog questions
 
 - Are documentation issues distinguished from other issues, for example with a
-  "documentation" label?
+  `documentation` label?
 - Are documentation issues labeled by effort level or required expertise?
 - Has every open documentation issue been updated within the last 12 months?
 - Do documentation issues describe what is missing or incorrect and suggest a
@@ -239,8 +240,7 @@ Example:
 
 ## Website and infrastructure
 
-<a id="minimal-website-requirements"></a>
-<a id="single-source-requirement"></a><a id="website"></a>
+<Link id="minimal-website-requirements" /> <Link id="single-source-requirement" />
 
 ### Core website requirements
 
@@ -249,16 +249,10 @@ are applicable to all projects regardless of their maturity levels. See
 [Appendix A - Maturity Levels](#appendix-a---maturity-levels) for information on
 requirements needed for each level.
 
-Source files for _all website pages_ should reside in a single repo. Among other
-problems, keeping source files in two places:
-
-- confuses contributors
-- requires you to keep two sources in sync
-- increases the likelihood of errors
-- makes it more complicated to generate the documentation from source files
-
-Ideally, all website files should be in the **website repo** itself.
-Alternatively, files should be brought into the website repo via
+Source files for _all website pages_ should reside in a single repo. Doing so
+avoids problems such as keeping multiple sources in sync and generating content
+without errors. Ideally, all website files should be in the **website repo**
+itself. Alternatively, files should be brought into the website repo via
 [git submodules](https://www.git-scm.com/book/en/v2/Git-Tools-Submodules).
 
 If a project chooses to keep source files in multiple repos, they need a clearly
@@ -293,7 +287,7 @@ more information and context.
   randomized on load?
 - If the website lists companies that offer support, is there a public record of
   the vetting, such as a linked issue or document?
-- Is the CNCF logo displayed near the bottom of the project homepage?
+- Is the CNCF logo displayed on the project homepage?
 - Is the website free of links or forms that capture enterprise support leads?
 - Is the project homepage free of references to the origin company other than a
   statement of the project's origin?

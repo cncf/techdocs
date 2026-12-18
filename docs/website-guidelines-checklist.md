@@ -39,7 +39,7 @@ all projects
   - [ ] “We are a Cloud Native Computing Foundation project.” or “We are a Cloud
         Native Computing Foundation sandbox project.” present (depending on
         status)
-  - [ ] CNCF logo near the bottom of their project homepage
+  - [ ] CNCF logo displayed on their project homepage
   - [ ] _Optionally_ link to KubeCon + CloudNativeCon as the events approach
 - [ ] 7. Website footers:
   - Must include **trademark guidelines** by either linking to [Trademark
