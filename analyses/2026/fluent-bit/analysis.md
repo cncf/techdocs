@@ -2,14 +2,14 @@
 title: Fluent Bit Documentation Analysis
 tags: [Fluent Bit]
 created: 2026-12-15
-modified: 2026-12-15
+modified: 2026-12-17
 toc_max_heading_level: 4
 author: Quality Hive
 author GitHub handle: hivecommons-hive
 project website: https://fluentbit.io
 project docs main page: https://docs.fluentbit.io/manual
 project docs GitHub repo: https://github.com/fluent/fluent-bit-docs
-criteria last revised: 12/10/2026
+criteria last revised: 12/17/2026
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->
@@ -64,8 +64,13 @@ The following tool results are cited:
   [Usability, accessibility, and devices](#usability-accessibility-and-devices)
   for its limits)
 
-The criteria questions are copied from
-[criteria.md](../../../docs/analysis/criteria.md) (last revised 12/10/2026).
+The criteria questions are copied from the revision of `criteria.md` proposed in
+[cncf/techdocs#484](https://github.com/cncf/techdocs/pull/484) at commit
+[`28ec9af`](https://github.com/cncf/techdocs/blob/28ec9af3254e83f0fc7db0b03dff6b8c59f60cd6/docs/analysis/criteria.md)
+(last revised 12/17/2026), not from the merged
+[criteria.md](../../../docs/analysis/criteria.md). That pull request isn't
+merged yet. If its questions change before it merges, this analysis needs the
+same changes.
 
 This is a **draft**. A CNCF technical writer must review, correct, and sign off
 on the findings before they are considered final (see issue
@@ -254,14 +259,16 @@ We evaluate on the following:
   Most other procedures, such as the Kubernetes, Docker, and local testing
   pages, are a sequence of headings and code blocks without numbering.
 
-- Does each user-facing feature have a corresponding task or tutorial?
+- Are there any user-facing features that lack a corresponding task or tutorial?
 
-  Mostly yes. Each plugin has its own page with a configuration parameter table
-  and YAML and classic configuration examples. Administration features (hot
+  Yes, a few. Each plugin has its own page with a configuration parameter table
+  and YAML and classic configuration examples, and administration features (hot
   reload, monitoring, TLS, backpressure, multithreading, dead-letter queue) have
-  their own pages. Some section landing pages are stubs: `inputs.md` (19 lines),
-  `outputs.md` (21 lines), and `filters.md` (23 lines) only introduce the plugin
-  type.
+  their own pages. The gap is the command line: most `fluent-bit` flags have no
+  page (see the CLI question below). Some section landing pages are also stubs:
+  `inputs.md` (19 lines), `outputs.md` (21 lines), and `filters.md` (23 lines)
+  only introduce the plugin type. This answer is based on `SUMMARY.md` on the
+  `5.2` branch, not on a read of every page.
 
 - Does the documentation include conceptual content that explains what the
   project does and how it works?
@@ -281,23 +288,33 @@ We evaluate on the following:
   page explains diagnostic tools (Tap, dump internals, dead-letter queue) but
   doesn't point to Slack or GitHub issues.
 
-- Does the instructional content cover the project's major use cases?
+- Does the instructional content cover each use case that the project identifies
+  on the site, such as on the homepage?
 
-  Yes. Kubernetes log collection, forwarding to common backends, OpenTelemetry
-  ingestion and delivery, metrics collection, and stream processing are each
-  documented.
+  Yes. The [homepage](https://fluentbit.io/) names these use cases, and each has
+  pages in the `5.2`
+  [`SUMMARY.md`](https://github.com/fluent/fluent-bit-docs/blob/8c0f00221026ffd22d35b78cd69b87452690a501/SUMMARY.md):
 
-- Does the top-level navigation organize the documentation logically, so that no
-  high-level restructuring is needed?
+  - collecting, processing, and routing logs, metrics, and traces to chosen
+    backends: the input, output, and routing pages under Data pipeline
+  - OpenTelemetry (OTLP) ingestion and delivery: the OpenTelemetry input and
+    output pages and the OpenTelemetry envelope processor
+  - shaping telemetry with Fluent Typed Scripting (FTS): an FTS section with a
+    quickstart and recipes
+  - filtering and enrichment: the filter pages
+  - buffering for recovery: `pipeline/buffering.md`
+  - stream processing: the Stream processing section, with a tutorial
 
-  Mostly yes. The top-level sections (About, Concepts, Installation,
-  Administration, Local testing, Data pipeline, Stream processing, Fluent Bit
-  for developers) follow a reasonable user journey. Two changes would help:
+- Does each top-level navigation section have a single, clearly named purpose,
+  with no page that fits better in a different section?
 
-  - Add a "Getting started" entry between Concepts and Installation (see
-    [New user content](#new-user-content)).
-  - Move "What's new in Fluent Bit v5" and "Upgrade notes" out of Installation
-    to a release-related section, where readers who upgrade would look for them.
+  Partly. Each top-level section (About, Concepts, Installation, Administration,
+  Local testing, Data pipeline, Stream processing, Fluent Bit for developers)
+  has a single, clearly named purpose. Two pages fit better elsewhere: "What's
+  new in Fluent Bit v5" and "Upgrade notes" are in Installation, but readers who
+  upgrade would look for them in a release-related section. A "Getting started"
+  entry between Concepts and Installation would also help (see
+  [New user content](#new-user-content)).
 
   One page, `administration/configuring-fluent-bit/files-schema-structure.md`,
   isn't listed in `SUMMARY.md` and so isn't reachable from the navigation.
@@ -320,10 +337,12 @@ We evaluate on the following:
   developers" section documents the C library API and the Go and Wasm plugin
   interfaces.
 
-- If the product provides a CLI, is there a complete CLI reference, whether
-  written manually or generated automatically?
+- If the product provides a CLI, does the CLI reference cover every command and
+  flag listed by the tool's `--help` output?
 
-  No. The
+  No. The `--help` output, defined in `flb_help()` in
+  [`src/fluent-bit.c`](https://github.com/fluent/fluent-bit/blob/da48bebbd878116853252914d9766491449e770f/src/fluent-bit.c),
+  lists more than 30 options. The
   [Command line interface](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit#command-line-interface)
   section tells readers to run `fluent-bit --help` and documents only
   `--dry-run`, `--generate-config`, and `--enable-fips`. Other flags appear only
@@ -465,8 +484,8 @@ We evaluate on the following:
     unreleased features that readers of search results can mistake for the
     current release.
 
-- Does the site directory structure support localization, for example with one
-  content folder per language?
+- Does the site directory structure support localization, such as one content
+  folder per language?
 
   No. The content is English only, in a single tree. There is no stated plan to
   localize.
@@ -477,9 +496,9 @@ We evaluate on the following:
   ([Release notes](https://fluentbit.io/announcements/)), and the manual has
   "What's new in Fluent Bit v5" and "Upgrade notes" pages.
 
-- Is the documentation free of duplicate or near-duplicate sections?
+- Are there any duplicate or near-duplicate sections?
 
-  Partly. The Linux package pages for Debian, Ubuntu, Raspbian, Red Hat,
+  Yes. The Linux package pages for Debian, Ubuntu, Raspbian, Red Hat,
   Rocky/Alma, and Amazon Linux repeat the same GPG key, repository, install, and
   upgrade steps with small differences. The duplication has let the pages drift
   apart: the Ubuntu page gives "`focal` for Ubuntu 20.04" as its codename
@@ -579,18 +598,21 @@ We evaluate on the following:
   structure, configuration table order, key casing), and enforces many of them
   with Vale.
 
-- Does the project identify a person or role that reviews documentation pull
+- Does the project identify a person or role who reviews documentation pull
   requests, for example in a CODEOWNERS file?
 
   Yes. `CODEOWNERS` assigns all files to `@fluent/fluent-bit-maintainers`,
   `@eschabell`, and `@patrick-stephens`, and `MAINTAINERS.md` lists five docs
   maintainers.
 
-- Does the project identify a person or team that owns the website?
+- Does the project identify a person or team (in the repo's MAINTAINERS,
+  CODEOWNERS, or README) who owns the website?
 
-  Yes. The website repository has a `MAINTAINERS.md` with five maintainers. One
-  of them (`paigerduty`) isn't in the code repository `MAINTAINERS.md` or in
-  `fluent/.project` `maintainers.yaml` (see
+  Yes. The website repository has a
+  [`MAINTAINERS.md`](https://github.com/fluent/fluent-bit-website/blob/b146306b4f9a3521921202708441321b9d2b159a/MAINTAINERS.md)
+  with five maintainers. It has no `CODEOWNERS` file. One of them (`paigerduty`)
+  isn't in the code repository `MAINTAINERS.md` or in `fluent/.project`
+  `maintainers.yaml` (see
   [Project governance documentation](#project-governance-documentation)).
 
 #### Inclusive language
@@ -599,21 +621,21 @@ Creating inclusive project communities is a key goal for all CNCF projects.
 
 We evaluate on the following:
 
-- Are user-facing utility, endpoint, class, and feature names free of words that
-  the Inclusive Naming Initiative (inclusivenaming.org) recommends against?
+- Are there any user-facing utility, endpoint, class, and feature names that the
+  Inclusive Naming Initiative (inclusivenaming.org) recommends against?
 
-  Mostly yes. No plugin, parameter, or endpoint name uses a Tier 1 term. In
-  prose, "Kubernetes Master/API Server" appears twice on the
+  No. No plugin, parameter, or endpoint name uses a Tier 1 term. In prose,
+  "Kubernetes Master/API Server" appears twice on the
   [Kubernetes filter](https://docs.fluentbit.io/manual/pipeline/filters/kubernetes)
   page; Kubernetes calls this the control plane. "End-of-life", a Tier 3 term,
   appears on two installation pages. Other matches for "master" are the Git
   branch name, and matches for "abort" are upstream API names (Amazon S3
   `AbortMultipartUpload`, gRPC `ABORTED`).
 
-- Is the documentation free of subjective difficulty words such as "simple",
-  "easy", or "just"?
+- Are there any subjective difficulty words such as "simple", "easy", or "just"
+  in the documentation?
 
-  Mostly yes. Across 240 pages there are six uses of "simple", one of "easily",
+  Yes, a few. Across 240 pages there are six uses of "simple", one of "easily",
   and one of "just". The Vale style package includes `Simplicity`, `Gender`, and
   `GenderBias` rules that catch new uses.
 
@@ -738,7 +760,7 @@ We evaluate on the following:
 We evaluate on the following:
 
 - Are documentation issues distinguished from other issues, for example with a
-  "documentation" label?
+  `documentation` label?
 
   Yes, by repository. All issues in `fluent/fluent-bit-docs` are documentation
   issues. The code repository has a `docs issue` label (three open issues).
@@ -750,15 +772,20 @@ We evaluate on the following:
   `waiting-on-release`), type (`bug`, `enhancement`, `question`), and release
   version.
 
-- Are open documentation issues kept current, with stale issues updated or
-  closed?
+- Has every open documentation issue been updated within the last 12 months?
 
-  Yes. A stale workflow marks issues after 90 days of inactivity and closes them
-  five days later. On 2026-12-15 the docs repository had two open issues
-  ([#2349](https://github.com/fluent/fluent-bit-docs/issues/2349) and
-  [#2673](https://github.com/fluent/fluent-bit-docs/issues/2673)), both updated
-  in 2026, and 415 closed issues, 51 of which carry the `Stale` label. The
-  website repository had no open issues.
+  Partly. In the docs repository, yes: a stale workflow marks issues after 90
+  days of inactivity and closes them five days later. On 2026-12-15 it had two
+  open issues, [#2349](https://github.com/fluent/fluent-bit-docs/issues/2349)
+  (last updated 2026-06-12) and
+  [#2673](https://github.com/fluent/fluent-bit-docs/issues/2673) (2026-11-19),
+  and 415 closed issues, 51 of which carry the `Stale` label. The website
+  repository had no open issues. In the code repository, none of the three open
+  issues with the `docs issue` label has been updated in the last 12 months:
+  [#7271](https://github.com/fluent/fluent-bit/issues/7271) (last updated
+  2024-05-01), [#10212](https://github.com/fluent/fluent-bit/issues/10212)
+  (2025-09-19), and [#5612](https://github.com/fluent/fluent-bit/issues/5612)
+  (2025-10-22).
 
   The short backlog also means there is little queued work for a new contributor
   to pick up.
@@ -905,6 +932,8 @@ We evaluate on the following:
 - Create `good first issue` and `documentation` labels in
   `fluent/fluent-bit-docs` and apply them to the issues filed from this
   analysis.
+- Triage the three open `docs issue` issues in `fluent/fluent-bit`: update, move
+  to the docs repository, or close them.
 - Add issue templates for documentation bugs and requests that ask how the
   problem affects readers.
 
@@ -962,14 +991,8 @@ and documentation infrastructure rubric.
 #### Core website requirements
 
 The core, or minimal, set of requirements include a check that source files for
-_all website pages_ should reside in a single repo. Among other problems,
-keeping source files in two places:
-
-- confuses contributors
-- requires you to keep two sources in sync
-- increases the likelihood of errors
-- makes it more complicated to generate the documentation from source files
-
+_all website pages_ should reside in a single repo. Doing so avoids problems
+such as keeping multiple sources in sync and generating content without errors.
 Ideally, all website files should be in the **website repo** itself.
 Alternatively, files should be brought into the website repo via git submodules.
 
@@ -1007,7 +1030,7 @@ We evaluate on the following:
   The docs "Download and install" page also links to the Enterprise page.
 
 - Does each page have a copyright notice at the bottom that names the project
-  authors or CNCF rather than the origin company?
+  authors or CNCF?
 
   Partly. The website footer reads "© 2015-2025 The Fluent Bit Authors", which
   meets checklist item 5: it is at the bottom of the page and names the project
@@ -1063,17 +1086,18 @@ We evaluate on the following:
   in the primary Fluent Bit GitHub repository", but the list is in the website
   repository.
 
-- If the website lists companies that offer support, has their vetting been
-  completed?
+- If the website lists companies that offer support, is there a public record of
+  the vetting, such as a linked issue or document?
 
-  Unknown. The repositories don't document vetting criteria or a record of
-  vetting.
+  No. The [Enterprise](https://fluentbit.io/enterprise/) page doesn't link to
+  one, and neither `fluent/fluent-bit-website` nor `fluent/fluent-bit` documents
+  vetting criteria or a record of vetting.
 
-- Is the CNCF logo displayed near the bottom of the project homepage?
+- Is the CNCF logo displayed on the project homepage?
 
-  Yes. The homepage shows a CNCF logo, next to the GitHub star button. A CNCF
-  logo anywhere on the homepage meets checklist item 6. (Its empty `alt`
-  attribute is covered under accessibility.)
+  Yes. The [homepage](https://fluentbit.io/) shows a CNCF logo, next to the
+  GitHub star button. (Its empty `alt` attribute is covered under
+  accessibility.)
 
 - Is the website free of links or forms that capture enterprise support leads?
 
@@ -1156,13 +1180,6 @@ We evaluate on the following:
   this page" table of contents. The website uses the Bootstrap 4 responsive
   grid.
 
-- Do images have alt text?
-
-  Mostly yes. All 72 images on the website homepage have an `alt` attribute;
-  three are empty, including the CNCF logo. On the docs site, images on a sample
-  page had empty `alt` attributes. Image `alt` text in the docs comes from the
-  Markdown source, so it can be fixed in the docs repository.
-
 - Do pages use semantic HTML, such as ordered headings and landmarks, that
   screen readers and text-to-speech tools can navigate?
 
@@ -1170,12 +1187,14 @@ We evaluate on the following:
   `footer` landmarks. Website pages have one `h1`, except
   [How it works](https://fluentbit.io/how-it-works/), which has none.
 
-- Are all essential website features usable with a keyboard alone?
+- Can the top navigation, site search, version selector, and in-page links be
+  used with only the keyboard?
 
-  Not assessed. Keyboard navigation wasn't tested.
+  Not assessed. Keyboard navigation wasn't tested. The site search and version
+  selector exist only on the docs site.
 
-- Do text and interface controls have sufficient contrast against their
-  backgrounds?
+- Do text and interface controls meet WCAG 2.1 AA contrast ratios (4.5:1 for
+  body text)?
 
   Not assessed. The scan couldn't evaluate color contrast.
 
@@ -1184,6 +1203,11 @@ We evaluate on the following:
 
   Not verified, for the same reason as the first question. Both sites set a
   `viewport` meta tag and use responsive frameworks.
+
+Image `alt` text: all 72 images on the website homepage have an `alt` attribute,
+and three are empty, including the CNCF logo. On the docs site, images on a
+sample page had empty `alt` attributes. Image `alt` text in the docs comes from
+the Markdown source, so it can be fixed in the docs repository.
 
 #### Branding and design
 
@@ -1206,11 +1230,6 @@ We evaluate on the following:
 
   Yes. The Fluent Bit logo, the Rubik font, and a blue-to-purple gradient are
   used throughout the website.
-
-- Is the body text easy to read, with an adequate font size and line length?
-
-  Yes, on inspection of the page styles. Font size and line length weren't
-  measured.
 
 #### Case studies and social proof
 
@@ -1328,12 +1347,12 @@ We evaluate on the following:
   explains that GitBook builds the site from the repository.
 
 - Is the website built on tooling that the community supports well, such as Hugo
-  with the Docsy theme or another CNCF-recommended stack?
+  with the Docsy theme?
 
-  Partly. The website uses Hugo with a custom theme rather than Docsy. The docs
-  use GitBook, a commercial hosted platform. The project depends on GitBook for
-  rendering, previews, search, and agent features, and contributors can't build
-  the docs locally.
+  Partly. The website uses Hugo, but with a custom theme rather than Docsy. The
+  docs use GitBook, a commercial hosted platform. The project depends on GitBook
+  for rendering, previews, search, and agent features, and contributors can't
+  build the docs locally.
 
 #### AI agent readiness
 
@@ -1347,72 +1366,91 @@ such as serving clean Markdown, rendering content server-side, and publishing an
 portable, and easier to maintain.
 
 `afdocs check` was run against https://docs.fluentbit.io/manual on 2026-12-15:
-21 checks passed, 5 returned warnings, 2 were skipped, and none failed. The
-warnings are listed in the answers that follow.
+21 checks passed, 5 returned warnings, 2 were skipped, and none failed. It was
+run again with afdocs 0.24.0 on 2026-12-17, when the questions in this section
+changed: 21 passed, 4 returned warnings, 1 failed, and 2 were skipped. afdocs
+checks a random sample of 50 pages, so the two runs saw different pages. The
+answers name the run they use.
 
 We evaluate on the following:
 
-- Does the documentation site publish an `llms.txt` file at the site or docs
-  root that follows the llmstxt.org structure (H1 title, blockquote summary, H2
-  sections of link lists)?
+- Is a Markdown version of each page available at the page URL with `.md`
+  appended or substituted for the extension?
 
-  Yes. https://docs.fluentbit.io/manual/llms.txt has an H1, a blockquote, and a
-  section of links for each version. GitBook also publishes `llms-full.txt`. At
-  97,922 characters, `llms.txt` is above the size that afdocs recommends
-  (warning `llms-txt-size`), mostly because it lists every version. The website
-  has no `llms.txt`.
+  Yes. All 50 sampled pages serve Markdown at the `.md` URL in both runs
+  (`markdown-url-support`). The Markdown and HTML versions differ slightly on 15
+  of 49 pages in the 2026-12-17 run (warning `markdown-content-parity`).
 
-- Do all links in `llms.txt` resolve, point to Markdown versions of pages, and
-  stay in sync with the published site (for example, generated at build time)?
+- Does the documentation site publish an `llms.txt` file at the site root or
+  docs root?
 
-  Yes. GitBook generates the file, and the links point to `.md` pages. afdocs
-  found that it covers 98% of the 889 pages in the sitemap (warning
-  `llms-txt-coverage`).
+  Yes, at the docs root: https://docs.fluentbit.io/manual/llms.txt. GitBook also
+  publishes `llms-full.txt`. The website, https://fluentbit.io, has no
+  `llms.txt`.
 
-- Do HTML and Markdown pages include a directive near the top pointing agents to
-  `llms.txt`?
+- If present, does `llms.txt` follow the llmstxt.org structure?
 
-  Yes. Each page starts with "For the complete documentation index, see
-  llms.txt", and the Markdown version also points to the MCP server.
+  Yes. It has an H1, a blockquote, and a section of links for each version
+  (`llms-txt-valid`). At 97,922 characters, it is above the size that afdocs
+  recommends (warning `llms-txt-size`), mostly because it lists every version.
 
-- Is a clean Markdown version of each page served at the same URL with `.md`
-  appended or substituted, with content matching the HTML version?
+- If present, do all links in `llms.txt` resolve successfully?
 
-  Yes. afdocs found minor differences between the Markdown and HTML versions on
-  18 of 50 sampled pages (warning `markdown-content-parity`).
+  Yes, for the 50 sampled links of 1,074 (`llms-txt-links-resolve`). GitBook
+  generates the file, and it covers 98% of the 889 docs pages in the sitemap
+  (`llms-txt-coverage`).
 
-- Are pages rendered server-side or statically generated, with the main content
-  starting near the top of the response rather than behind large navigation or
-  script payloads?
+- If present, do all links in `llms.txt` point to Markdown versions of pages?
 
-  Partly. Pages are server-rendered, but the HTML is large: the largest sampled
-  page was 1,496 KB, of which 98% was navigation and script (warning
-  `page-size-html`). Four of 50 sampled pages transferred more than 1 MB
-  (warning `page-size-transfer`).
+  Yes. All 50 sampled links point to `.md` pages (`llms-txt-links-markdown`).
 
-- Are pages small enough to avoid truncation in an agent's context window, and
-  do tabbed components and code fences serialize cleanly to Markdown?
+- If present, does `robots.txt` allow AI agents and crawlers to access the
+  documentation?
 
-  Mostly yes. One Markdown page was 76 KB (warning `page-size-markdown`). The
-  YAML and classic configuration tabs serialize as GitBook template tags
-  (`{% tab title="fluent-bit.yaml" %}`) around standard code fences. The tags
-  label each block but aren't standard Markdown.
+  Yes. [`robots.txt`](https://docs.fluentbit.io/manual/robots.txt) allows all
+  user agents and sets `Content-Signal: ai-train=yes, search=yes, ai-input=yes`.
+  The website has no `robots.txt` (see
+  [SEO, analytics and site-local search](#seo-analytics-and-site-local-search)).
 
-- Is the documentation publicly reachable without authentication gates or CDN
-  bot challenges, and do pages use correct HTTP status codes and standard HTTP
-  redirects?
+- Are pages rendered server-side or statically generated, rather than assembled
+  by client-side scripts?
 
-  Mostly yes. The docs site has no gates and returns 404 for missing HTML pages.
-  A missing `.md` URL returns HTTP 200 with a "Page Not Found" body. The website
-  returns 200 for every missing path.
+  Yes. All 50 sampled pages contain server-rendered content
+  (`rendering-strategy`).
 
-- Does the project monitor its CLOMonitor "Agent readiness" checks or run
-  `afdocs check` against the site, ideally in CI?
+- Do missing pages return a 404 status code rather than a 200 response?
 
-  No. CLOMonitor's agent readiness score for the `fluentd` project (64.29) is
-  computed for https://www.fluentd.org, the website listed in `fluent/.project`.
-  Neither docs.fluentbit.io nor fluentbit.io is scanned, and no Fluent Bit
-  repository runs `afdocs check`.
+  Partly. Missing docs HTML pages return 404 (`http-status-codes`, and checked
+  with `curl` on 2026-12-17). A missing `.md` URL, such as
+  `https://docs.fluentbit.io/manual/no-such-page-xyz.md`, returns HTTP 200 with
+  a "Page Not Found" body. The website returns 200 for every missing path.
+
+- Is each page small enough for an agent to read without truncation (about 50K
+  or fewer characters)?
+
+  Mostly yes. In the 2026-12-15 run, one Markdown page was 76 KB (warning
+  `page-size-markdown`). In the 2026-12-17 run, all 50 sampled Markdown pages
+  were under 50K characters (median 7K, largest 34K). The HTML pages are much
+  larger, a median of 670 KB, mostly navigation and script, and 2 of 50 sampled
+  pages transferred more than 1 MB (warning `page-size-transfer`).
+
+- Does the main content of each page start near the top of the response rather
+  than behind navigation or script payloads?
+
+  Yes. In the 2026-12-17 run, content started at a median of 0% of the response
+  (`content-start-position`). The check's one failure was GitBook's MCP
+  endpoint, `https://docs.fluentbit.io/manual/~gitbook/mcp`, which isn't a
+  documentation page.
+
+- Is the documentation reachable without CDN bot challenges?
+
+  Yes. afdocs saw no bot-protection interference across 686 requests and no
+  authentication gates (`bot-protection-interference`, `auth-gate-detection`).
+
+Monitoring: CLOMonitor's agent readiness score for the `fluentd` project (64.29)
+is computed for https://www.fluentd.org, the website listed in
+`fluent/.project`. Neither docs.fluentbit.io nor fluentbit.io is scanned, and no
+Fluent Bit repository runs `afdocs check`.
 
 ### Recommendations
 
